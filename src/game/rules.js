@@ -1,4 +1,6 @@
 // 대결 규칙 (숫자만 바꾸면 게임 규칙이 바뀐다)
+import { findBadWord } from './nicknameFilter.js';
+
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 4;
 export const NICK_MAX = 10;
@@ -33,6 +35,7 @@ export function cleanNickname(raw) {
   const nick = String(raw ?? '').replace(/\s+/g, ' ').trim();
   if (!nick) return { error: '닉네임을 입력하세요.' };
   if ([...nick].length > NICK_MAX) return { error: `닉네임은 ${NICK_MAX}글자까지입니다.` };
+  if (findBadWord(nick)) return { error: '사용할 수 없는 말이 들어 있어요. 다른 닉네임을 써주세요.' };
   return { nick };
 }
 

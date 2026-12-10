@@ -96,6 +96,34 @@ describe('대결 규칙', () => {
   });
 });
 
+describe('닉네임 금지어', () => {
+  const blocked = (n) => !!cleanNickname(n).error;
+  test('욕설·성적인 말·비하 표현은 거부 (안내 문구 포함)', () => {
+    for (const n of ['씨발', '개새끼', '병신123', '섹스왕', '야동러', '한남충', 'fuck', 'BITCH', '김씨발놈']) {
+      assert.ok(blocked(n), `${n} 은(는) 막혀야 함`);
+    }
+    assert.match(cleanNickname('병신').error, /사용할 수 없는 말/);
+  });
+
+  test('띄어쓰기·숫자·기호·초성·숫자 바꿔쓰기로 피해 가도 거부', () => {
+    for (const n of ['시 발', '시1발', '씨.발', 'ㅅㅂ', 'ㅅ1ㅂ', 'ㅄ', 'f.u.c.k', 'F U C K', 's3x', 'sh1t', 'ㅗㅗ', '凸']) {
+      assert.ok(blocked(n), `${n} 은(는) 막혀야 함`);
+    }
+  });
+
+  test('평범한 닉네임과 금지어를 품은 멀쩡한 말은 통과', () => {
+    for (const n of ['개붕이', '철수', '영희', '퀴즈왕', 'Claude', '시바견러버', '젖소', '야스오장인', 'grape', '김치찌개', '개구리', '18번']) {
+      assert.equal(blocked(n), false, `${n} 은(는) 통과해야 함`);
+    }
+  });
+
+  test('방 입장 때도 적용', () => {
+    const { room } = makeRoom();
+    assert.match(room.addPlayer('a', '씨 발').error, /사용할 수 없는 말/);
+    assert.equal(room.players.size, 0);
+  });
+});
+
 describe('문제 고르기', () => {
   test('쉬움 3 · 보통 4 · 어려움 3 순서로 10문제, 겹치지 않음, 나온 횟수 기록', () => {
     const db = openDb(':memory:');
