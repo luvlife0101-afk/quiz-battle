@@ -2,13 +2,14 @@
 //  - 난이도별 개수는 ROUND_PLAN 대로. 덜 나온 문제(used 가 작은 것)부터, 같으면 무작위.
 //  - 어떤 난이도가 모자라면 다른 난이도에서 채운다.
 //  - 고른 문제는 used 를 1 올린다 (다음 판에 덜 나오게).
-import { ROUND_PLAN } from './rules.js';
+//  - 신고가 REPORT_HIDE_AT 번 쌓인 문제는 내지 않는다.
+import { ROUND_PLAN, REPORT_HIDE_AT } from './rules.js';
 
 const SELECT = `SELECT id, question, choices, answer_index, explanation, difficulty, category
-  FROM questions WHERE difficulty = ? AND id NOT IN (SELECT value FROM json_each(?))
+  FROM questions WHERE difficulty = ? AND report_count < ${REPORT_HIDE_AT} AND id NOT IN (SELECT value FROM json_each(?))
   ORDER BY used ASC, random() LIMIT ?`;
 const SELECT_ANY = `SELECT id, question, choices, answer_index, explanation, difficulty, category
-  FROM questions WHERE id NOT IN (SELECT value FROM json_each(?))
+  FROM questions WHERE report_count < ${REPORT_HIDE_AT} AND id NOT IN (SELECT value FROM json_each(?))
   ORDER BY used ASC, random() LIMIT ?`;
 
 const toQuestion = (r) => ({ ...r, choices: JSON.parse(r.choices) });

@@ -3,7 +3,7 @@ import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { io as connect } from 'socket.io-client';
 import { openDb } from '../src/db/index.js';
-import { insertQuestion } from '../src/db/questionStore.js';
+import { insertQuestion, reportQuestion, reportedQuestions, clearReports } from '../src/db/questionStore.js';
 import { prepareCandidate } from '../src/factory/codeCheck.js';
 import { scoreFor, cleanNickname, QUESTIONS_PER_GAME } from '../src/game/rules.js';
 import { pickQuestions } from '../src/game/questionPicker.js';
@@ -296,6 +296,48 @@ describe('방 번호 관리', () => {
   });
 });
 
+describe('문제 신고', () => {
+  test('정답이 공개된 문제만, 한 사람당 한 번 신고 → 창고 기록용 알림', () => {
+    const reported = [];
+    const clock = fakeClock();
+    const room = new Room({
+      code: '1234',
+      getQuestions: () => [Q(11), Q(12)],
+      broadcast: () => {},
+      onReport: (id) => reported.push(id),
+      timing: TIMING,
+      clock,
+    });
+    room.addPlayer('a', '철수');
+    room.addPlayer('b', '영희');
+    room.start('a');
+    clock.advance(3000); // 1번 문제 진행 중
+    assert.match(room.report('a', 0).error, /공개된 뒤/);
+    clock.advance(10000); // 1번 정답 공개
+    assert.ok(room.report('a', 0).ok);
+    assert.match(room.report('a', 0).error, /이미/);
+    assert.ok(room.report('b', 0).ok);
+    assert.match(room.report('a', 1).error, /공개된 뒤/);
+    for (const bad of [-1, 2, '0', null]) assert.ok(room.report('a', bad).error);
+    assert.match(room.report('x', 0).error, /방에 없는/);
+    clock.advance(5000 + 10000); // 2번 공개
+    assert.ok(room.report('a', 1).ok);
+    assert.deepEqual(reported, [11, 11, 12]); // 문제의 창고 번호로 알림
+  });
+
+  test('창고: 신고 횟수 기록·목록·지우기, 2번 쌓인 문제는 대결에 안 나옴', () => {
+    const db = openDb(':memory:');
+    fillDb(db, { easy: 4, normal: 4, hard: 3 });
+    const target = db.prepare("SELECT id FROM questions WHERE difficulty = 'easy' ORDER BY id LIMIT 1").get().id;
+    reportQuestion(db, target);
+    assert.deepEqual(reportedQuestions(db).map((q) => [q.id, q.report_count]), [[target, 1]]);
+    reportQuestion(db, target);
+    for (let i = 0; i < 5; i++) assert.ok(!pickQuestions(db).some((q) => q.id === target), '신고 2번이면 빠져야 함');
+    assert.ok(clearReports(db, target));
+    assert.equal(reportedQuestions(db).length, 0);
+  });
+});
+
 describe('끊겼다 다시 들어오기', () => {
   function makeManager() {
     const clock = fakeClock();
@@ -443,6 +485,12 @@ describe('실제 서버로 대결 한 판', () => {
       assert.deepEqual(standings.map((s) => [s.nick, s.rank]), [['철수', 1], ['영희', 2]]);
       assert.ok(standings[0].score > 5000 && standings[0].score <= 10000);
       assert.equal(standings[1].score, 0);
+
+      // 끝난 뒤 '이 문제 이상해요' 신고 → 창고에 기록
+      assert.ok((await call(A, 'report', { index: 0 })).ok);
+      assert.match((await call(A, 'report', { index: 0 })).error, /이미/);
+      assert.ok((await call(B, 'report', { index: 0 })).ok);
+      assert.equal(reportedQuestions(db)[0].report_count, 2);
 
       // 한 명이 끊기면 자리는 남고 '연결 끊김'으로 표시됨
       const update = new Promise((res) => A.once('room', res));

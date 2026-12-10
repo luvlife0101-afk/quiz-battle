@@ -195,6 +195,7 @@
     $('choices').replaceChildren();
     $('explain').hidden = true;
     $('q-status').textContent = '곧 시작합니다!';
+    $('btn-report').hidden = true;
     $('score-board').replaceChildren();
     $('countdown').hidden = false;
     let left = Math.round(ms / 1000);
@@ -210,6 +211,7 @@
     show('game');
     current = q;
     myChoice = null;
+    $('btn-report').hidden = true;
     $('countdown').hidden = true;
     $('explain').hidden = true;
     $('q-progress').textContent = `${q.index + 1} / ${q.total}`;
@@ -277,8 +279,23 @@
         : `아쉬워요. 정답은 ${r.answerIndex + 1}번`;
     $('explain').hidden = false;
     $('explain').textContent = r.explanation;
+    showReportButton(r.index);
     renderScoreBoard(r.results);
   });
+
+  /** '이 문제 이상해요' 신고 (정답·해설이 틀렸거나 애매할 때) */
+  function showReportButton(index) {
+    const b = $('btn-report');
+    b.hidden = false;
+    b.disabled = false;
+    b.textContent = '🚩 이 문제 이상해요';
+    b.onclick = () => {
+      b.disabled = true;
+      socket.emit('report', { index }, (res) => {
+        b.textContent = res?.ok ? '신고했어요. 고마워요!' : res?.error || '신고하지 못했어요.';
+      });
+    };
+  }
 
   /** 점수판: results 가 있으면 이번 문제 득점도 표시 */
   function renderScoreBoard(results) {

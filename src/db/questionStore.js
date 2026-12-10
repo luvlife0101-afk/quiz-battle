@@ -130,6 +130,21 @@ export function demoteQuestion(db, q, stage, reasons) {
   }
 }
 
+/** 대결 중 신고: 신고 횟수 +1 */
+export function reportQuestion(db, id) {
+  db.prepare('UPDATE questions SET report_count = report_count + 1 WHERE id = ?').run(id);
+}
+
+/** 신고된 문제 (많이 신고된 것부터) */
+export function reportedQuestions(db) {
+  return db.prepare('SELECT * FROM questions WHERE report_count > 0 ORDER BY report_count DESC, id').all().map(rowToQuestion);
+}
+
+/** 신고가 잘못된 경우: 신고 횟수를 0으로 */
+export function clearReports(db, id) {
+  return db.prepare('UPDATE questions SET report_count = 0 WHERE id = ?').run(id).changes === 1;
+}
+
 /** 중복 검사용: 창고의 모든 문제 (가벼운 항목만) */
 export function loadDuplicateIndex(db) {
   return db.prepare('SELECT id, question, question_norm, answer_norm, category FROM questions').all();
@@ -178,7 +193,8 @@ export function getStats(db) {
   const rejectedByReason = db
     .prepare('SELECT stage, reason_code, COUNT(*) AS n FROM rejected GROUP BY stage, reason_code ORDER BY n DESC')
     .all();
-  return { byDifficulty, byCategory, byModel, rejectedTotal, rejectedByStage, rejectedByReason };
+  const reported = db.prepare('SELECT COUNT(*) AS n FROM questions WHERE report_count > 0').get().n;
+  return { byDifficulty, byCategory, byModel, rejectedTotal, rejectedByStage, rejectedByReason, reported };
 }
 
 export function sampleQuestions(db, difficulty, limit) {

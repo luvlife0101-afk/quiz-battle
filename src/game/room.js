@@ -13,8 +13,9 @@ export class Room {
    * @param getQuestions () => 문제 배열 (게임 시작 때마다 부름)
    * @param broadcast    (이벤트이름, 내용) => 방 안 모두에게 보내기
    */
-  constructor({ code, getQuestions, broadcast, timing = TIMING, clock = realClock }) {
-    Object.assign(this, { code, getQuestions, broadcast, timing, clock });
+  constructor({ code, getQuestions, broadcast, onReport = () => {}, timing = TIMING, clock = realClock }) {
+    Object.assign(this, { code, getQuestions, broadcast, onReport, timing, clock });
+    this.reports = new Set(); // '문제번호:사람' — 한 사람이 같은 문제를 여러 번 신고하지 못하게
     this.players = new Map(); // id → { id, nick, score, answer, connected }
     this.hostId = null;
     this.phase = 'lobby';
@@ -100,6 +101,7 @@ export class Room {
     if (!questions.length) return { error: '창고에 문제가 없습니다. 먼저 npm run make 로 문제를 만드세요.' };
     this.questions = questions;
     this.index = -1;
+    this.reports.clear();
     for (const p of this.players.values()) Object.assign(p, { score: 0, answer: null });
     this.phase = 'countdown';
     this.countdownEndsAt = this.clock.now() + this.timing.countdownMs;
@@ -139,6 +141,19 @@ export class Room {
     p.answer = { choice, elapsedMs: this.clock.now() - this.startedAt };
     if (this.allAnswered()) this.reveal(); // 모두 골랐으면 시간 안 기다리고 바로 공개
     else this.sendState();
+    return { ok: true };
+  }
+
+  /** '이 문제 이상해요' 신고: 정답이 공개된 문제만, 한 사람당 한 번 */
+  report(id, index) {
+    if (!this.players.has(id)) return { error: '방에 없는 사람입니다.' };
+    if (!Number.isInteger(index) || index < 0 || index >= this.questions.length) return { error: '신고할 문제가 없습니다.' };
+    const lastRevealed = this.phase === 'question' || this.phase === 'countdown' ? this.index - 1 : this.index;
+    if (index > lastRevealed) return { error: '정답이 공개된 뒤에 신고할 수 있어요.' };
+    const key = `${index}:${id}`;
+    if (this.reports.has(key)) return { error: '이미 신고했어요.' };
+    this.reports.add(key);
+    this.onReport(this.questions[index].id);
     return { ok: true };
   }
 

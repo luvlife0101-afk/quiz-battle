@@ -31,6 +31,8 @@ if (s.byModel.length) {
   for (const r of s.byModel) console.log(`    ${r.model} → ${r.checked_by}: ${r.n}개`);
 }
 
+if (s.reported > 0) console.log(`\n🚩 대결 중 신고된 문제 ${s.reported}개 → npm run reported 로 확인`);
+
 console.log(`\n❌ 탈락: 총 ${s.rejectedTotal}개`);
 if (s.rejectedTotal > 0) {
   console.log('  단계별: ' + s.rejectedByStage.map((r) => `${STAGE_LABEL[r.stage] ?? r.stage} ${r.n}`).join(' / '));

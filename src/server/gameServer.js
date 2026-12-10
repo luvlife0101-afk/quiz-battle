@@ -5,6 +5,7 @@ import path from 'node:path';
 import { Server } from 'socket.io';
 import { RoomManager } from '../game/roomManager.js';
 import { pickQuestions } from '../game/questionPicker.js';
+import { reportQuestion } from '../db/questionStore.js';
 import { TIMING, publicRules } from '../game/rules.js';
 import { ROOT } from '../config.js';
 
@@ -54,6 +55,10 @@ export function createGameServer({ db, timing = TIMING, log = console.log }) {
     makeRoomDeps: (code) => ({
       getQuestions: () => pickQuestions(db),
       broadcast: (event, data) => io.to(code).emit(event, data),
+      onReport: (questionId) => {
+        reportQuestion(db, questionId);
+        log(`🚩 문제 #${questionId} 신고됨 (npm run reported 로 확인)`);
+      },
       timing,
     }),
   });
@@ -101,6 +106,10 @@ export function createGameServer({ db, timing = TIMING, log = console.log }) {
     socket.on('answer', (data, ack) => {
       const s = mine();
       reply(ack, s ? s.room.answer(s.playerId, data?.choice) : { error: '방에 들어가 있지 않습니다.' });
+    });
+    socket.on('report', (data, ack) => {
+      const s = mine();
+      reply(ack, s ? s.room.report(s.playerId, data?.index) : { error: '방에 들어가 있지 않습니다.' });
     });
     socket.on('leave_room', (_data, ack) => {
       const code = manager.leave(socket.id);

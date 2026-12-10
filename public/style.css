@@ -52,6 +52,8 @@ button.link { border: none; background: none; color: var(--muted); text-decorati
 .choices button.picked { background: var(--pick); border-color: #e0b84a; }
 .choices button.correct { background: var(--good-bg); border-color: var(--good); }
 .choices button.wrong { background: var(--bad-bg); border-color: var(--bad); }
+button.report { align-self: flex-end; font-size: 13px; padding: 6px 10px; color: var(--muted); }
+button.report[hidden] { display: none; }
 .explain { background: #f2f4fb; border-radius: 10px; padding: 12px; line-height: 1.5; }
 .scores li .gain { color: var(--good); font-weight: 700; margin-left: 6px; }
 .scores li .done { color: var(--good); }
