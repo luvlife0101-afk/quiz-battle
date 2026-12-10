@@ -1,0 +1,22 @@
+{
+  "name": "quiz-battle",
+  "version": "0.1.0",
+  "private": true,
+  "description": "실시간 상식 퀴즈 대결 게임 - 1단계 문제 공장 (Gemini 출제 → 3겹 검수 → SQLite 창고)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "make": "node --disable-warning=ExperimentalWarning src/cli/make.js",
+    "stats": "node --disable-warning=ExperimentalWarning src/cli/stats.js",
+    "sample": "node --disable-warning=ExperimentalWarning src/cli/sample.js",
+    "rejected": "node --disable-warning=ExperimentalWarning src/cli/rejected.js",
+    "recheck": "node --disable-warning=ExperimentalWarning src/cli/recheck.js",
+    "review": "node --disable-warning=ExperimentalWarning src/cli/review.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec test/factory.test.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0"
+  }
+}
