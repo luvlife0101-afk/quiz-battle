@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0820">
   <title>퀴즈 배틀</title>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <main id="app">
     <header class="top">
-      <h1>퀴즈 배틀</h1>
+      <h1 class="logo"><span class="logo-en">QUIZ<i>⚡</i>BATTLE</span><span class="logo-ko">퀴즈 배틀</span></h1>
       <span id="conn" class="conn">연결 중…</span>
     </header>
     <div id="banner" class="banner" role="status" hidden>연결이 끊겼어요. 다시 연결하는 중… (자리는 1분 동안 맡아 둬요)</div>
@@ -62,7 +63,7 @@
 
     <!-- 4. 결과 -->
     <section id="screen-result" class="screen" hidden>
-      <h2>최종 결과</h2>
+      <h2 class="result-title">🏆 최종 결과</h2>
       <ol id="standings" class="standings"></ol>
       <button id="btn-again" class="primary" hidden>한 판 더</button>
       <p id="result-hint" class="muted"></p>
@@ -70,6 +71,7 @@
       <button id="btn-leave2" class="link">방 나가기</button>
     </section>
   </main>
+  <div id="fx" class="fx" aria-hidden="true"></div>
   <script src="/socket.io/socket.io.js"></script>
   <script src="/app.js"></script>
 </body>

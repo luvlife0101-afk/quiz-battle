@@ -28,6 +28,38 @@
   function nickLabel(p) {
     return p.nick + (p.id === me ? ' (나)' : '');
   }
+  /** 사람마다 정해진 색의 동그란 첫 글자 */
+  const AVATAR_COLORS = ['#ff4d6d', '#3b82f6', '#f5b301', '#10c47a', '#8b5cff', '#22d3ee', '#ff8a3d', '#ff3d9a'];
+  function avatar(p) {
+    let h = 0;
+    for (const ch of String(p.id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const a = el('span', 'avatar', [...p.nick][0] ?? '?');
+    a.style.background = AVATAR_COLORS[h % AVATAR_COLORS.length];
+    return a;
+  }
+  /** 이름 칸: 아바타 + 닉네임 (+ 연결 끊김) */
+  function nameCell(p, connInfo = p) {
+    const span = el('span');
+    span.append(avatar(p), el('span', '', nickLabel(p)), offBadge(connInfo));
+    return span;
+  }
+  /** 축하 꽃가루 */
+  function confetti(n = 120) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const fx = $('fx');
+    const colors = ['#ff3d9a', '#8b5cff', '#22d3ee', '#ffd23f', '#22e584', '#ff4d6d'];
+    for (let i = 0; i < n; i++) {
+      const c = el('i');
+      c.style.left = `${Math.random() * 100}vw`;
+      c.style.background = colors[i % colors.length];
+      c.style.setProperty('--dx', `${(Math.random() - 0.5) * 200}px`);
+      c.style.setProperty('--rot', `${Math.random() * 1080 - 540}deg`);
+      c.style.animationDuration = `${2.2 + Math.random() * 2}s`;
+      c.style.animationDelay = `${Math.random() * 0.6}s`;
+      fx.append(c);
+      c.addEventListener('animationend', () => c.remove());
+    }
+  }
   /** 연결이 끊긴 사람 표시 */
   function offBadge(p) {
     return p.connected === false ? el('span', 'off', ' 연결 끊김') : document.createTextNode('');
@@ -169,9 +201,7 @@
     ul.replaceChildren();
     for (const p of room.players) {
       const li = el('li', p.id === me ? 'me' : '');
-      const name = el('span', '', nickLabel(p));
-      name.append(offBadge(p));
-      li.append(name);
+      li.append(nameCell(p));
       if (p.id === room.hostId) li.append(el('span', 'badge', '방장'));
       ul.append(li);
     }
@@ -195,15 +225,23 @@
     $('choices').replaceChildren();
     $('explain').hidden = true;
     $('q-status').textContent = '곧 시작합니다!';
+    $('q-status').className = 'muted';
     $('btn-report').hidden = true;
     $('score-board').replaceChildren();
     $('countdown').hidden = false;
     let left = Math.round(ms / 1000);
-    $('countdown').textContent = left;
+    const popNum = (n) => {
+      const c = $('countdown');
+      c.textContent = n;
+      c.classList.remove('pop');
+      void c.offsetWidth; // 같은 효과를 다시 틀기 위해
+      c.classList.add('pop');
+    };
+    popNum(left);
     const t = setInterval(() => {
       left--;
       if (left <= 0) return clearInterval(t);
-      $('countdown').textContent = left;
+      popNum(left);
     }, 1000);
   });
 
@@ -218,6 +256,7 @@
     $('q-tag').textContent = `${q.category} · ${DIFF[q.difficulty] ?? q.difficulty}`;
     $('q-text').textContent = q.question;
     $('q-status').textContent = '정답을 골라주세요. 빨리 맞힐수록 점수가 높아요!';
+    $('q-status').className = 'muted';
     const box = $('choices');
     box.replaceChildren();
     q.choices.forEach((c, i) => {
@@ -257,6 +296,7 @@
     const tick = () => {
       const left = Math.max(0, end - performance.now());
       bar.style.width = `${(left / ms) * 100}%`;
+      bar.parentElement.classList.toggle('danger', left > 0 && left <= 3000);
       if (left > 0) timerRaf = requestAnimationFrame(tick);
     };
     tick();
@@ -265,6 +305,7 @@
   socket.on('reveal', (r) => {
     cancelAnimationFrame(timerRaf);
     $('timer-bar').style.width = '0%';
+    $('timer-bar').parentElement.classList.remove('danger');
     const buttons = [...$('choices').children];
     buttons.forEach((b, j) => {
       b.disabled = true;
@@ -277,6 +318,8 @@
       : mine?.choice == null
         ? `시간 초과! 정답은 ${r.answerIndex + 1}번`
         : `아쉬워요. 정답은 ${r.answerIndex + 1}번`;
+    $('q-status').className = `muted ${mine?.correct ? 'win' : 'lose'}`;
+    if (mine?.correct) $('q-status').textContent = `🎉 정답! +${mine.gain}점`;
     $('explain').hidden = false;
     $('explain').textContent = r.explanation;
     showReportButton(r.index);
@@ -308,8 +351,7 @@
     ul.replaceChildren();
     for (const p of players) {
       const li = el('li', p.id === me ? 'me' : '');
-      const left = el('span', '', nickLabel(p));
-      left.append(offBadge(room.players.find((x) => x.id === p.id) ?? p));
+      const left = nameCell(p, room.players.find((x) => x.id === p.id) ?? p);
       const g = gains.get(p.id);
       // 정답 공개 때: 각자 몇 초 만에 골랐는지 모두에게 보여줌
       if (g) {
@@ -320,7 +362,7 @@
         left.append(time);
       }
       li.append(left);
-      const right = el('span', '', `${p.score}점`);
+      const right = el('span', 'score', `${p.score}점`);
       if (g && g.gain > 0) right.append(el('span', 'gain', `+${g.gain}`));
       if (!results && p.answered) right.prepend(el('span', 'done', '✔ '));
       li.append(right);
@@ -334,9 +376,13 @@
     ol.replaceChildren();
     for (const s of standings) {
       const li = el('li', [s.rank === 1 ? 'first' : '', s.id === me ? 'me' : ''].join(' ').trim());
-      li.append(el('span', '', `${s.rank}등  ${s.nick}${s.id === me ? ' (나)' : ''}`), el('span', '', `${s.score}점`));
+      const name = el('span');
+      name.append(el('span', 'medal', ['🥇', '🥈', '🥉'][s.rank - 1] ?? `${s.rank}등`), document.createTextNode(`${s.nick}${s.id === me ? ' (나)' : ''}`));
+      li.append(name, el('span', 'pts', `${s.score}점`));
       ol.append(li);
     }
+    const mineRank = standings.find((s) => s.id === me)?.rank;
+    confetti(mineRank === 1 ? 160 : 60);
     renderResultButtons();
   });
 
