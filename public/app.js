@@ -240,9 +240,18 @@
     ul.replaceChildren();
     for (const p of players) {
       const li = el('li', p.id === me ? 'me' : '');
-      li.append(el('span', '', p.nick + (p.id === me ? ' (나)' : '')));
-      const right = el('span', '', `${p.score}점`);
+      const left = el('span', '', p.nick + (p.id === me ? ' (나)' : ''));
       const g = gains.get(p.id);
+      // 정답 공개 때: 각자 몇 초 만에 골랐는지 모두에게 보여줌
+      if (g) {
+        const time =
+          g.ms == null
+            ? el('span', 'time none', '시간 초과')
+            : el('span', `time ${g.correct ? 'ok' : 'no'}`, `${g.correct ? '⭕' : '❌'} ${(g.ms / 1000).toFixed(1)}초`);
+        left.append(time);
+      }
+      li.append(left);
+      const right = el('span', '', `${p.score}점`);
       if (g && g.gain > 0) right.append(el('span', 'gain', `+${g.gain}`));
       if (!results && p.answered) right.prepend(el('span', 'done', '✔ '));
       li.append(right);

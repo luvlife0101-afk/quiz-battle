@@ -52,6 +52,9 @@ button.link { border: none; background: none; color: var(--muted); text-decorati
 .explain { background: #f2f4fb; border-radius: 10px; padding: 12px; line-height: 1.5; }
 .scores li .gain { color: var(--good); font-weight: 700; margin-left: 6px; }
 .scores li .done { color: var(--good); }
+.scores li .time { font-size: 14px; margin-left: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.scores li .time.ok { color: var(--good); }
+.scores li .time.no { color: var(--bad); }
 .standings { padding-left: 0; list-style: none; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .standings li { display: flex; justify-content: space-between; padding: 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 18px; }
 .standings li.first { background: var(--pick); border-color: #e0b84a; font-weight: 800; }

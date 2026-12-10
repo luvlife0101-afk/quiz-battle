@@ -167,6 +167,7 @@ describe('대결 방 진행', () => {
     const r = last('reveal'); // 둘 다 골라서 바로 공개
     assert.equal(r.answerIndex, 2);
     assert.deepEqual(r.results.map((x) => [x.nick, x.correct, x.gain]), [['철수', true, 900], ['영희', false, 0]]);
+    assert.deepEqual(r.results.map((x) => x.ms), [2000, 5000]); // 몇 초 만에 골랐는지 모두에게 공개
   });
 
   test('시간이 다 되면 안 고른 사람은 0점으로 공개 → 다음 문제 → 끝나면 순위', () => {
@@ -178,6 +179,7 @@ describe('대결 방 진행', () => {
     room.answer('b', 0); // 영희 0초 정답 1000점, 철수는 안 고름
     clock.advance(10000);
     assert.deepEqual(last('reveal').results.map((x) => x.gain), [0, 1000]);
+    assert.deepEqual(last('reveal').results.map((x) => x.ms), [null, 0]); // 안 고른 사람은 시간 없음
     clock.advance(5000);
     assert.equal(last('question').index, 1);
     room.answer('a', 0);

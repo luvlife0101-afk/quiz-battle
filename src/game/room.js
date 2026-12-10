@@ -106,7 +106,15 @@ export class Room {
       const correct = p.answer?.choice === q.answer_index;
       const gain = scoreFor(correct, p.answer?.elapsedMs ?? Infinity, this.timing.questionMs);
       p.score += gain;
-      results.push({ id: p.id, nick: p.nick, choice: p.answer?.choice ?? null, correct, gain, score: p.score });
+      results.push({
+        id: p.id,
+        nick: p.nick,
+        choice: p.answer?.choice ?? null,
+        ms: p.answer?.elapsedMs ?? null, // 몇 밀리초 만에 골랐는지 (안 골랐으면 null) — 모두에게 공개
+        correct,
+        gain,
+        score: p.score,
+      });
     }
     this.phase = 'reveal';
     this.sendState();
