@@ -20,6 +20,9 @@ export const TIMING = {
   revealMs: 5000, // 정답·해설 보여주는 시간
 };
 
+// 연결이 끊긴 사람의 자리를 맡아 두는 시간. 이 안에 다시 들어오면 점수·방장 그대로 이어서.
+export const RECONNECT_GRACE_MS = 60000;
+
 // 점수: 맞히면 기본 500점 + 남은 시간 비율만큼 최대 500점. 틀리거나 안 풀면 0점.
 export const SCORE_BASE = 500;
 export const SCORE_SPEED = 500;

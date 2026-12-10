@@ -1,15 +1,26 @@
-// 여러 방 관리: 방 번호 만들기, 누가 어느 방에 있는지
+// 여러 방 관리: 방 번호 만들기, 누가 어느 방에 있는지, 끊겼다 다시 들어오기
+//
+// 들어온 사람에게는 '입장권(token)'을 준다. 화면이 이걸 기억해 두었다가
+// 새로고침·잠깐 끊김 뒤에 다시 보내면 같은 자리(점수·방장)로 돌아온다.
+// 끊긴 자리는 RECONNECT_GRACE_MS 동안 맡아 두고, 그동안 안 돌아오면 지운다.
+// '방 나가기'를 직접 누르면 바로 지운다.
+import { randomBytes } from 'node:crypto';
 import { Room } from './room.js';
+import { RECONNECT_GRACE_MS } from './rules.js';
+
+const realClock = { now: () => Date.now(), setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout: (t) => clearTimeout(t) };
+const randomToken = () => randomBytes(18).toString('base64url'); // 남이 짐작할 수 없는 입장권
+const randomId = () => randomBytes(6).toString('hex'); // 화면에 보이는 사람 번호 (입장권과 별개)
 
 export class RoomManager {
   /**
    * @param makeRoomDeps (code) => Room 에 넘길 { getQuestions, broadcast, timing, clock }
    */
-  constructor({ makeRoomDeps, random = Math.random }) {
-    this.makeRoomDeps = makeRoomDeps;
-    this.random = random;
+  constructor({ makeRoomDeps, random = Math.random, clock = realClock, graceMs = RECONNECT_GRACE_MS, newToken = randomToken, newId = randomId }) {
+    Object.assign(this, { makeRoomDeps, random, clock, graceMs, newToken, newId });
     this.rooms = new Map(); // code → Room
-    this.where = new Map(); // playerId → code
+    this.sessions = new Map(); // token → { code, playerId, socketId, graceTimer }
+    this.bySocket = new Map(); // socketId → token
   }
 
   newCode() {
@@ -20,39 +31,102 @@ export class RoomManager {
     }
   }
 
-  create(playerId, nick) {
-    this.leave(playerId);
+  create(socketId, nick) {
+    this.leave(socketId);
     const code = this.newCode();
     const room = new Room({ code, ...this.makeRoomDeps(code) });
+    const playerId = this.newId();
     const res = room.addPlayer(playerId, nick);
     if (res.error) {
       room.dispose();
       return res;
     }
     this.rooms.set(code, room);
-    this.where.set(playerId, code);
-    return { ok: true, code };
+    return this.bind(socketId, code, playerId);
   }
 
-  join(playerId, code, nick) {
+  join(socketId, code, nick) {
     const room = this.rooms.get(String(code ?? '').trim());
     if (!room) return { error: '그런 방 번호가 없습니다. 번호를 다시 확인하세요.' };
-    if (this.where.get(playerId) === room.code) return { ok: true, code: room.code };
-    this.leave(playerId);
+    const mine = this.sessions.get(this.bySocket.get(socketId));
+    if (mine?.code === room.code) return { ok: true, code: room.code, token: this.bySocket.get(socketId), playerId: mine.playerId };
+    this.leave(socketId);
+    const playerId = this.newId();
     const res = room.addPlayer(playerId, nick);
     if (res.error) return res;
-    this.where.set(playerId, room.code);
-    return { ok: true, code: room.code };
+    return this.bind(socketId, room.code, playerId);
   }
 
-  roomOf(playerId) {
-    return this.rooms.get(this.where.get(playerId));
+  bind(socketId, code, playerId) {
+    const token = this.newToken();
+    this.sessions.set(token, { code, playerId, socketId, graceTimer: null });
+    this.bySocket.set(socketId, token);
+    return { ok: true, code, token, playerId };
   }
 
-  leave(playerId) {
-    const room = this.roomOf(playerId);
-    this.where.delete(playerId);
-    if (room && room.removePlayer(playerId)) this.rooms.delete(room.code);
-    return room?.code ?? null;
+  /**
+   * 입장권으로 다시 들어오기
+   * @returns { ok, code, token, playerId, replacedSocketId } 또는 { error }
+   */
+  resume(socketId, token, code) {
+    const s = this.sessions.get(String(token ?? ''));
+    const room = s && this.rooms.get(s.code);
+    if (!s || !room || s.code !== String(code ?? '') || !room.players.has(s.playerId)) {
+      return { error: '다시 들어갈 자리가 없습니다. 방 번호로 새로 들어와 주세요.' };
+    }
+    const mine = this.bySocket.get(socketId);
+    if (mine && mine !== token) this.leave(socketId); // 이 연결이 다른 자리를 갖고 있었다면 정리
+    this.clock.clearTimeout(s.graceTimer);
+    s.graceTimer = null;
+    const replacedSocketId = s.socketId && s.socketId !== socketId ? s.socketId : null;
+    if (replacedSocketId) this.bySocket.delete(replacedSocketId); // 예전 연결은 더 이상 이 자리가 아님
+    s.socketId = socketId;
+    this.bySocket.set(socketId, token);
+    room.setConnected(s.playerId, true);
+    return { ok: true, code: s.code, token, playerId: s.playerId, replacedSocketId };
+  }
+
+  /** 연결이 끊김: 자리는 잠시 맡아 둔다 */
+  disconnect(socketId) {
+    const token = this.bySocket.get(socketId);
+    this.bySocket.delete(socketId);
+    const s = token && this.sessions.get(token);
+    if (!s || s.socketId !== socketId) return; // 이미 새 연결로 옮겨간 자리
+    s.socketId = null;
+    this.rooms.get(s.code)?.setConnected(s.playerId, false);
+    s.graceTimer = this.clock.setTimeout(() => this.removeSession(token), this.graceMs);
+  }
+
+  /** '방 나가기': 자리를 바로 지운다 */
+  leave(socketId) {
+    const token = this.bySocket.get(socketId);
+    return token ? this.removeSession(token) : null;
+  }
+
+  removeSession(token) {
+    const s = this.sessions.get(token);
+    if (!s) return null;
+    this.sessions.delete(token);
+    this.clock.clearTimeout(s.graceTimer);
+    if (s.socketId) this.bySocket.delete(s.socketId);
+    const room = this.rooms.get(s.code);
+    if (room && room.removePlayer(s.playerId)) this.rooms.delete(s.code);
+    return s.code;
+  }
+
+  /** 이 연결이 들어가 있는 방과 그 안에서의 사람 번호 */
+  sessionOf(socketId) {
+    const s = this.sessions.get(this.bySocket.get(socketId));
+    const room = s && this.rooms.get(s.code);
+    return room ? { room, playerId: s.playerId } : null;
+  }
+
+  roomOf(socketId) {
+    return this.sessionOf(socketId)?.room;
+  }
+
+  dispose() {
+    for (const s of this.sessions.values()) this.clock.clearTimeout(s.graceTimer);
+    for (const room of this.rooms.values()) room.dispose();
   }
 }

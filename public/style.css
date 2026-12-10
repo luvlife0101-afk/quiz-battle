@@ -11,6 +11,9 @@ body { margin: 0; background: var(--bg); color: var(--ink);
 .top h1 { font-size: 22px; margin: 0; }
 .conn { font-size: 13px; color: var(--muted); }
 .conn.ok { color: var(--good); }
+.banner { background: var(--pick); border: 1px solid #e0b84a; border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; text-align: center; }
+.banner[hidden] { display: none; }
+.off { color: var(--muted); font-size: 13px; margin-left: 6px; }
 .screen { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px;
   display: flex; flex-direction: column; gap: 12px; }
 .screen[hidden] { display: none; }

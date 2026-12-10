@@ -61,13 +61,17 @@ export function createGameServer({ db, timing = TIMING, log = console.log }) {
   io.on('connection', (socket) => {
     socket.emit('rules', publicRules(timing)); // 첫 화면 '게임 방법' 안내용
     const reply = (ack, value) => typeof ack === 'function' && ack(value);
+    const joinChannel = (code) => {
+      for (const r of socket.rooms) if (r !== socket.id) socket.leave(r);
+      socket.join(code);
+    };
+    // 입장 성공: 화면에 내 번호(you)와 입장권(token)을 알려준다. 입장권은 다시 들어올 때 씀.
+    const welcome = (res, ack) => reply(ack, { ok: true, code: res.code, you: res.playerId, token: res.token });
     const enter = (res, ack) => {
-      if (res.ok) {
-        for (const r of socket.rooms) if (r !== socket.id) socket.leave(r);
-        socket.join(res.code);
-        manager.roomOf(socket.id)?.sendState(); // 방 입장 직후 본인에게도 상태가 가도록
-      }
-      reply(ack, res.ok ? { ok: true, code: res.code, you: socket.id } : res);
+      if (!res.ok) return reply(ack, res);
+      joinChannel(res.code);
+      welcome(res, ack);
+      manager.roomOf(socket.id)?.sendState(); // 방 입장 직후 본인에게도 상태가 가도록
     };
 
     socket.on('create_room', (data, ack) => {
@@ -76,23 +80,34 @@ export function createGameServer({ db, timing = TIMING, log = console.log }) {
       enter(res, ack);
     });
     socket.on('join_room', (data, ack) => enter(manager.join(socket.id, data?.code, data?.nick), ack));
-    socket.on('start_game', (_data, ack) => {
+
+    // 새로고침·잠깐 끊김 뒤 같은 자리로 돌아오기
+    socket.on('resume', (data, ack) => {
+      const res = manager.resume(socket.id, data?.token, data?.code);
+      if (!res.ok) return reply(ack, res);
+      if (res.replacedSocketId) io.sockets.sockets.get(res.replacedSocketId)?.leave(res.code);
+      joinChannel(res.code);
+      welcome(res, ack);
       const room = manager.roomOf(socket.id);
-      reply(ack, room ? room.start(socket.id) : { error: '방에 들어가 있지 않습니다.' });
+      socket.emit('room', room.publicState());
+      for (const [event, payload] of room.snapshotFor(res.playerId)) socket.emit(event, payload); // 지금 문제·정답 공개·결과
+    });
+
+    const mine = () => manager.sessionOf(socket.id);
+    socket.on('start_game', (_data, ack) => {
+      const s = mine();
+      reply(ack, s ? s.room.start(s.playerId) : { error: '방에 들어가 있지 않습니다.' });
     });
     socket.on('answer', (data, ack) => {
-      const room = manager.roomOf(socket.id);
-      reply(ack, room ? room.answer(socket.id, data?.choice) : { error: '방에 들어가 있지 않습니다.' });
+      const s = mine();
+      reply(ack, s ? s.room.answer(s.playerId, data?.choice) : { error: '방에 들어가 있지 않습니다.' });
     });
-    const leave = () => {
+    socket.on('leave_room', (_data, ack) => {
       const code = manager.leave(socket.id);
       if (code) socket.leave(code);
-    };
-    socket.on('leave_room', (_data, ack) => {
-      leave();
       reply(ack, { ok: true });
     });
-    socket.on('disconnect', leave);
+    socket.on('disconnect', () => manager.disconnect(socket.id)); // 자리는 잠시 맡아 둠
   });
 
   return {
@@ -102,7 +117,7 @@ export function createGameServer({ db, timing = TIMING, log = console.log }) {
     listen: (port, host) => new Promise((resolve) => httpServer.listen(port, host, () => resolve(httpServer.address().port))),
     close: () =>
       new Promise((resolve) => {
-        for (const room of manager.rooms.values()) room.dispose();
+        manager.dispose();
         io.close(() => resolve());
       }),
   };

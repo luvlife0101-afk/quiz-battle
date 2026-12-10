@@ -25,6 +25,25 @@
   function setError(id, msg) {
     $(id).textContent = msg || '';
   }
+  function nickLabel(p) {
+    return p.nick + (p.id === me ? ' (나)' : '');
+  }
+  /** 연결이 끊긴 사람 표시 */
+  function offBadge(p) {
+    return p.connected === false ? el('span', 'off', ' 연결 끊김') : document.createTextNode('');
+  }
+
+  // ───── 입장권: 새로고침해도 같은 자리로 돌아오기 위해 이 창(탭)에만 기억 ─────
+  const SESSION_KEY = 'quiz-session';
+  const loadSession = () => {
+    try {
+      return JSON.parse(sessionStorage.getItem(SESSION_KEY));
+    } catch {
+      return null;
+    }
+  };
+  const saveSession = (code, token) => sessionStorage.setItem(SESSION_KEY, JSON.stringify({ code, token }));
+  const clearSession = () => sessionStorage.removeItem(SESSION_KEY);
 
   // ───── 첫 화면 ─────
   $('nick').value = localStorage.getItem('quiz-nick') || '';
@@ -39,6 +58,7 @@
   function entered(res, errId) {
     if (!res?.ok) return setError(errId, res?.error || '실패했습니다.');
     me = res.you;
+    saveSession(res.code, res.token);
     setError(errId, '');
     if (room) renderLobby(); // 방 상태가 답장보다 먼저 왔으면 '나' 표시를 위해 다시 그림
     history.replaceState(null, '', `?room=${res.code}`);
@@ -59,6 +79,7 @@
   // ───── 대기실 / 결과 화면 버튼 ─────
   function leave() {
     socket.emit('leave_room', null, () => {});
+    clearSession();
     room = null;
     current = null;
     history.replaceState(null, '', location.pathname);
@@ -102,13 +123,35 @@
   socket.on('connect', () => {
     $('conn').textContent = '연결됨';
     $('conn').className = 'conn ok';
+    const saved = loadSession();
+    if (!saved) return;
+    // 들어가 있던 방이 있으면 같은 자리로 돌아가기 (새로고침·잠깐 끊김 뒤)
+    socket.emit('resume', saved, (res) => {
+      $('banner').hidden = true;
+      if (res?.ok) {
+        me = res.you;
+        saveSession(res.code, res.token);
+        history.replaceState(null, '', `?room=${res.code}`);
+        return;
+      }
+      clearSession();
+      room = null;
+      show('home');
+      setError('home-error', res?.error || '방에 다시 들어가지 못했습니다.');
+    });
   });
   socket.on('disconnect', () => {
-    $('conn').textContent = '연결 끊김 — 새로고침 하세요';
+    $('conn').textContent = '다시 연결하는 중…';
     $('conn').className = 'conn';
+    cancelAnimationFrame(timerRaf);
+    if (loadSession()) {
+      // 화면은 그대로 두고 알림만. 연결이 돌아오면 자동으로 같은 자리로 돌아감
+      $('banner').hidden = false;
+      return;
+    }
     room = null;
     show('home');
-    setError('home-error', '서버와 연결이 끊겼습니다. 서버가 켜져 있는지 확인하고 새로고침 하세요.');
+    setError('home-error', '서버와 연결이 끊겼습니다. 잠시 뒤 다시 시도해 주세요.');
   });
 
   socket.on('room', (state) => {
@@ -126,7 +169,9 @@
     ul.replaceChildren();
     for (const p of room.players) {
       const li = el('li', p.id === me ? 'me' : '');
-      li.append(el('span', '', p.nick + (p.id === me ? ' (나)' : '')));
+      const name = el('span', '', nickLabel(p));
+      name.append(offBadge(p));
+      li.append(name);
       if (p.id === room.hostId) li.append(el('span', 'badge', '방장'));
       ul.append(li);
     }
@@ -179,27 +224,33 @@
       b.onclick = () => pick(i);
       box.append(b);
     });
-    startTimer(q.timeLimitMs);
+    // 다시 들어온 경우: 남은 시간만큼만, 이미 고른 답은 표시
+    startTimer(q.timeLimitMs, q.remainingMs ?? q.timeLimitMs);
+    if (q.myChoice != null) markPicked(q.myChoice);
     renderScoreBoard(null);
   });
 
   function pick(i) {
     if (myChoice !== null || !current) return;
-    myChoice = i;
-    const buttons = [...$('choices').children];
-    buttons.forEach((b, j) => {
-      b.disabled = true;
-      if (j === i) b.classList.add('picked');
-    });
-    $('q-status').textContent = '답을 골랐어요. 다른 사람을 기다리는 중…';
+    markPicked(i);
     socket.emit('answer', { choice: i }, (res) => {
       if (res?.error) $('q-status').textContent = res.error;
     });
   }
 
-  function startTimer(ms) {
+  function markPicked(i) {
+    myChoice = i;
+    [...$('choices').children].forEach((b, j) => {
+      b.disabled = true;
+      if (j === i) b.classList.add('picked');
+    });
+    $('q-status').textContent = '답을 골랐어요. 다른 사람을 기다리는 중…';
+  }
+
+  /** @param ms 문제 전체 시간  @param remaining 남은 시간 */
+  function startTimer(ms, remaining = ms) {
     cancelAnimationFrame(timerRaf);
-    const end = performance.now() + ms;
+    const end = performance.now() + remaining;
     const bar = $('timer-bar');
     const tick = () => {
       const left = Math.max(0, end - performance.now());
@@ -240,7 +291,8 @@
     ul.replaceChildren();
     for (const p of players) {
       const li = el('li', p.id === me ? 'me' : '');
-      const left = el('span', '', p.nick + (p.id === me ? ' (나)' : ''));
+      const left = el('span', '', nickLabel(p));
+      left.append(offBadge(room.players.find((x) => x.id === p.id) ?? p));
       const g = gains.get(p.id);
       // 정답 공개 때: 각자 몇 초 만에 골랐는지 모두에게 보여줌
       if (g) {

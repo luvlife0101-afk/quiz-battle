@@ -296,6 +296,100 @@ describe('방 번호 관리', () => {
   });
 });
 
+describe('끊겼다 다시 들어오기', () => {
+  function makeManager() {
+    const clock = fakeClock();
+    let n = 0;
+    const m = new RoomManager({
+      makeRoomDeps: () => ({ getQuestions: () => [Q(1), Q(2)], broadcast: () => {}, timing: TIMING, clock }),
+      clock,
+      graceMs: 60000,
+      newToken: () => `token${++n}`,
+      newId: () => `id${n}`,
+    });
+    return { m, clock };
+  }
+
+  test('방 규칙: 끊긴 사람은 답을 기다리지 않고, 다시 들어오면 지금 문제·남은 시간·고른 답을 받음', () => {
+    const { room, clock, last } = makeRoom([Q(1), Q(2)]);
+    room.addPlayer('a', '철수');
+    room.addPlayer('b', '영희');
+    room.addPlayer('c', '민수');
+    room.start('a');
+    clock.advance(3000);
+    clock.advance(4000);
+    room.answer('a', 0);
+    const snap = room.snapshotFor('a');
+    assert.equal(snap[0][0], 'question');
+    assert.equal(snap[0][1].remainingMs, 6000);
+    assert.equal(snap[0][1].myChoice, 0);
+    assert.equal('answer_index' in snap[0][1], false);
+    room.setConnected('c', false);
+    assert.equal(last('room').players.find((p) => p.nick === '민수').connected, false);
+    room.answer('b', 1); // 연결된 사람(철수·영희)이 다 골랐으므로 바로 공개
+    assert.equal(room.phase, 'reveal');
+    assert.equal(last('reveal').results.find((r) => r.nick === '민수').gain, 0);
+    assert.deepEqual(room.snapshotFor('c').map(([e]) => e), ['question', 'reveal']);
+  });
+
+  test('1분 안에 다시 들어오면 같은 자리(점수·방장) 그대로', () => {
+    const { m, clock } = makeManager();
+    const a = m.create('s1', '철수');
+    m.join('s2', a.code, '영희');
+    const room = m.rooms.get(a.code);
+    room.players.get(a.playerId).score = 1234;
+    m.disconnect('s1'); // 방장이 끊김
+    assert.equal(room.players.get(a.playerId).connected, false);
+    clock.advance(30000);
+    const back = m.resume('s9', a.token, a.code); // 새 연결로 돌아옴
+    assert.ok(back.ok);
+    assert.equal(back.playerId, a.playerId);
+    assert.equal(room.players.get(a.playerId).connected, true);
+    assert.equal(room.players.get(a.playerId).score, 1234);
+    assert.equal(room.hostId, a.playerId);
+    clock.advance(120000); // 맡아 두기 타이머가 취소되어 지워지지 않아야 함
+    assert.equal(room.players.size, 2);
+    assert.equal(m.sessionOf('s9').playerId, a.playerId);
+  });
+
+  test('1분 넘게 안 돌아오면 자리를 지우고 방장은 다음 사람에게', () => {
+    const { m, clock } = makeManager();
+    const a = m.create('s1', '철수');
+    const b = m.join('s2', a.code, '영희');
+    m.disconnect('s1');
+    clock.advance(60000);
+    const room = m.rooms.get(a.code);
+    assert.equal(room.players.size, 1);
+    assert.equal(room.hostId, b.playerId);
+    assert.match(m.resume('s9', a.token, a.code).error, /자리가 없습니다/);
+    m.disconnect('s2');
+    clock.advance(60000);
+    assert.equal(m.rooms.size, 0); // 모두 떠난 방은 정리
+  });
+
+  test('"방 나가기"는 바로 지움, 엉뚱한 입장권·방 번호로는 못 들어옴', () => {
+    const { m } = makeManager();
+    const a = m.create('s1', '철수');
+    const b = m.join('s2', a.code, '영희');
+    assert.match(m.resume('s3', 'wrong-token', a.code).error, /자리가 없습니다/);
+    assert.match(m.resume('s3', b.token, '0000').error, /자리가 없습니다/);
+    m.leave('s2');
+    assert.equal(m.rooms.get(a.code).players.size, 1);
+    assert.match(m.resume('s3', b.token, a.code).error, /자리가 없습니다/);
+  });
+
+  test('새로고침 때 예전 연결이 늦게 끊겨도 새 연결의 자리는 그대로', () => {
+    const { m } = makeManager();
+    const a = m.create('s1', '철수');
+    m.join('s2', a.code, '영희');
+    const back = m.resume('s1b', a.token, a.code); // 새 창이 먼저 들어오고
+    assert.equal(back.replacedSocketId, 's1');
+    m.disconnect('s1'); // 예전 연결이 나중에 끊김
+    assert.equal(m.rooms.get(a.code).players.get(a.playerId).connected, true);
+    assert.equal(m.sessionOf('s1b').playerId, a.playerId);
+  });
+});
+
 // ───── 진짜 서버 + 가짜 플레이어 2명 ─────
 describe('실제 서버로 대결 한 판', () => {
   test('방 만들기 → 입장 → 시작 → 10문제 → 결과 (빨리 맞힌 사람이 1등)', async () => {
@@ -350,14 +444,64 @@ describe('실제 서버로 대결 한 판', () => {
       assert.ok(standings[0].score > 5000 && standings[0].score <= 10000);
       assert.equal(standings[1].score, 0);
 
-      // 한 명이 끊기면 남은 사람에게 방 상태가 갱신됨
+      // 한 명이 끊기면 자리는 남고 '연결 끊김'으로 표시됨
       const update = new Promise((res) => A.once('room', res));
       B.disconnect();
       const state = await update;
-      assert.deepEqual(state.players.map((p) => p.nick), ['철수']);
+      assert.deepEqual(state.players.map((p) => [p.nick, p.connected]), [['철수', true], ['영희', false]]);
     } finally {
       A.disconnect();
       B.disconnect();
+      await server.close();
+      db.close();
+    }
+  });
+
+  test('게임 도중 끊겼다가 입장권으로 다시 들어와 끝까지 함께', async () => {
+    const db = openDb(':memory:');
+    fillDb(db);
+    const server = createGameServer({ db, timing: { countdownMs: 30, questionMs: 600, revealMs: 60 }, log: () => {} });
+    const port = await server.listen(0, '127.0.0.1');
+    const url = `http://127.0.0.1:${port}`;
+    const opts = { transports: ['websocket'], forceNew: true };
+    const A = connect(url, opts);
+    const B = connect(url, opts);
+    let B2;
+    const call = (s, ev, data) => new Promise((res) => s.emit(ev, data, res));
+    const answerOf = (text) => db.prepare('SELECT answer_index FROM questions WHERE question = ?').get(text).answer_index;
+    try {
+      const made = await call(A, 'create_room', { nick: '철수' });
+      const joined = await call(B, 'join_room', { code: made.code, nick: '영희' });
+      assert.ok(joined.token && joined.you);
+      A.on('question', (q) => A.emit('answer', { choice: answerOf(q.question) }, () => {}));
+      const firstQ = new Promise((res) => B.once('question', res));
+      const over = new Promise((res) => A.once('game_over', res));
+      await call(A, 'start_game');
+      await firstQ;
+      B.disconnect(); // 영희가 문제 도중 끊김
+
+      // 새 연결로 돌아오기 (새로고침과 같음)
+      B2 = connect(url, opts);
+      const gotQuestion = new Promise((res) => B2.once('question', res));
+      const gotRoom = new Promise((res) => B2.once('room', res));
+      await new Promise((res) => B2.once('connect', res));
+      const back = await call(B2, 'resume', { code: made.code, token: joined.token });
+      assert.ok(back.ok, back.error);
+      assert.equal(back.you, joined.you); // 같은 자리
+      const state = await gotRoom;
+      assert.ok(state.players.every((p) => p.connected));
+      const q = await gotQuestion; // 지금 진행 중인 문제를 바로 받음
+      assert.ok(q.remainingMs >= 0 && q.remainingMs <= 600);
+      assert.equal('answer_index' in q, false);
+      B2.on('question', (nq) => B2.emit('answer', { choice: answerOf(nq.question) }, () => {}));
+
+      const { standings } = await over;
+      assert.deepEqual(standings.map((s) => s.nick).sort(), ['영희', '철수']);
+      assert.ok(standings.find((s) => s.nick === '영희').score > 0); // 돌아온 뒤 맞힌 점수가 쌓임
+    } finally {
+      A.disconnect();
+      B.disconnect();
+      B2?.disconnect();
       await server.close();
       db.close();
     }
