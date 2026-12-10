@@ -79,6 +79,25 @@
     setTimeout(() => ($('btn-copy').textContent = '초대 링크 복사'), 2000);
   };
 
+  // ───── 첫 화면 '게임 방법' (숫자는 서버 규칙 파일에서 받음) ─────
+  socket.on('rules', (r) => {
+    const plan = r.plan.map((p) => `${DIFF[p.difficulty] ?? p.difficulty} ${p.count}`).join(' · ');
+    const lines = [
+      [`${r.minPlayers}~${r.maxPlayers}명`, '이 4자리 방 번호로 모여서 대결해요.'],
+      [`한 판 ${r.total}문제`, ` (${plan}), 쉬운 문제부터 나와요.`],
+      [`문제당 ${r.questionSec}초`, '. 모두 답을 고르면 바로 정답이 공개돼요.'],
+      [`맞히면 ${r.scoreBase}~${r.scoreMax}점`, '. 빨리 맞힐수록 점수가 높아요. 틀리거나 시간이 지나면 0점.'],
+      ['점수가 가장 높은 사람이 1등', '! 방장이 "한 판 더"를 누르면 같은 방에서 다시 해요.'],
+    ];
+    const ul = $('rules-list');
+    ul.replaceChildren();
+    for (const [strong, rest] of lines) {
+      const li = el('li');
+      li.append(el('b', '', strong), document.createTextNode(rest));
+      ul.append(li);
+    }
+  });
+
   // ───── 서버 → 화면 ─────
   socket.on('connect', () => {
     $('conn').textContent = '연결됨';

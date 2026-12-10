@@ -5,7 +5,7 @@ import path from 'node:path';
 import { Server } from 'socket.io';
 import { RoomManager } from '../game/roomManager.js';
 import { pickQuestions } from '../game/questionPicker.js';
-import { TIMING } from '../game/rules.js';
+import { TIMING, publicRules } from '../game/rules.js';
 import { ROOT } from '../config.js';
 
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -59,6 +59,7 @@ export function createGameServer({ db, timing = TIMING, log = console.log }) {
   });
 
   io.on('connection', (socket) => {
+    socket.emit('rules', publicRules(timing)); // 첫 화면 '게임 방법' 안내용
     const reply = (ack, value) => typeof ack === 'function' && ack(value);
     const enter = (res, ack) => {
       if (res.ok) {

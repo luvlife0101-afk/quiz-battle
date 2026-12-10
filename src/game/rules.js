@@ -35,3 +35,16 @@ export function cleanNickname(raw) {
   if ([...nick].length > NICK_MAX) return { error: `닉네임은 ${NICK_MAX}글자까지입니다.` };
   return { nick };
 }
+
+/** 화면 첫 페이지 '게임 방법'에 보여줄 규칙 (이 파일 숫자를 바꾸면 안내도 같이 바뀜) */
+export function publicRules(timing = TIMING) {
+  return {
+    minPlayers: MIN_PLAYERS,
+    maxPlayers: MAX_PLAYERS,
+    plan: ROUND_PLAN,
+    total: QUESTIONS_PER_GAME,
+    questionSec: Math.round(timing.questionMs / 1000),
+    scoreBase: SCORE_BASE,
+    scoreMax: SCORE_BASE + SCORE_SPEED,
+  };
+}

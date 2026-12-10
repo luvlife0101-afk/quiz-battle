@@ -275,6 +275,7 @@ describe('실제 서버로 대결 한 판', () => {
     const port = await server.listen(0, '127.0.0.1');
     const url = `http://127.0.0.1:${port}`;
     const A = connect(url, { transports: ['websocket'], forceNew: true });
+    const rulesArrived = new Promise((res) => A.once('rules', res));
     const B = connect(url, { transports: ['websocket'], forceNew: true });
     const call = (s, ev, data) => new Promise((res) => s.emit(ev, data, res));
     const answerOf = (text) => db.prepare('SELECT choices, answer_index FROM questions WHERE question = ?').get(text);
@@ -283,6 +284,12 @@ describe('실제 서버로 대결 한 판', () => {
       const page = await fetch(url).then((r) => r.text());
       assert.match(page, /퀴즈 배틀/);
       assert.equal((await fetch(`${url}/../package.json`)).status, 404);
+
+      // 접속하자마자 첫 화면 '게임 방법'용 규칙이 옴 (실제 설정 숫자 그대로)
+      const rules = await rulesArrived;
+      assert.deepEqual([rules.minPlayers, rules.maxPlayers, rules.total, rules.scoreBase, rules.scoreMax], [2, 4, 10, 500, 1000]);
+      assert.equal(rules.questionSec, 0); // 이 테스트는 문제당 0.4초로 돌리므로 0초로 반올림
+      assert.deepEqual(rules.plan.map((p) => p.count), [3, 4, 3]);
 
       const made = await call(A, 'create_room', { nick: '철수' });
       assert.ok(made.ok);

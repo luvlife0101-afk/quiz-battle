@@ -26,6 +26,10 @@ button.link { border: none; background: none; color: var(--muted); text-decorati
 .join-row { display: flex; gap: 8px; }
 .join-row input { letter-spacing: 4px; text-align: center; }
 .join-row button { white-space: nowrap; }
+.rules { background: #f2f4fb; border-radius: 10px; padding: 14px 16px; }
+.rules h2 { font-size: 16px; margin: 0 0 8px; }
+.rules ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; line-height: 1.5; }
+.rules b { color: var(--accent); }
 .error { color: var(--bad); min-height: 1em; margin: 0; }
 .muted { color: var(--muted); margin: 0; text-align: center; }
 .big-code { font-size: 56px; font-weight: 800; letter-spacing: 10px; text-align: center; }

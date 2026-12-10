@@ -12,3 +12,6 @@ node_modules/
 
 # 저장소 전체 설정(*.html 제외)과 달리 대결 화면은 포함
 !public/index.html
+
+# 터널 프로그램 등 내려받은 실행 파일
+tools/
