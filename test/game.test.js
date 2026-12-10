@@ -1,0 +1,328 @@
+// 2단계 대결판 자동 테스트 (Gemini 키 불필요, 실제 창고 파일은 건드리지 않음 — 메모리 창고 사용)
+import { test, describe } from 'node:test';
+import assert from 'node:assert/strict';
+import { io as connect } from 'socket.io-client';
+import { openDb } from '../src/db/index.js';
+import { insertQuestion } from '../src/db/questionStore.js';
+import { prepareCandidate } from '../src/factory/codeCheck.js';
+import { scoreFor, cleanNickname, QUESTIONS_PER_GAME } from '../src/game/rules.js';
+import { pickQuestions } from '../src/game/questionPicker.js';
+import { Room } from '../src/game/room.js';
+import { RoomManager } from '../src/game/roomManager.js';
+import { createGameServer } from '../src/server/gameServer.js';
+
+// ───── 도우미 ─────
+function fakeClock() {
+  let t = 0;
+  let next = 1;
+  const timers = new Map();
+  return {
+    now: () => t,
+    setTimeout: (fn, ms) => (timers.set(next, { at: t + ms, fn }), next++),
+    clearTimeout: (id) => timers.delete(id),
+    advance(ms) {
+      const end = t + ms;
+      for (;;) {
+        const due = [...timers.entries()].filter(([, v]) => v.at <= end).sort((a, b) => a[1].at - b[1].at)[0];
+        if (!due) break;
+        timers.delete(due[0]);
+        t = due[1].at;
+        due[1].fn();
+      }
+      t = end;
+    },
+  };
+}
+
+const Q = (i, difficulty = 'easy', answer_index = 0) => ({
+  id: i,
+  question: `테스트 문제 ${i}번`,
+  choices: ['가', '나', '다', '라'],
+  answer_index,
+  explanation: `해설 ${i}`,
+  difficulty,
+  category: '과학',
+});
+
+const TIMING = { countdownMs: 3000, questionMs: 10000, revealMs: 5000 };
+
+function makeRoom(questions = [Q(1), Q(2)]) {
+  const clock = fakeClock();
+  const events = [];
+  const room = new Room({
+    code: '1234',
+    getQuestions: () => questions,
+    broadcast: (e, d) => events.push([e, d]),
+    timing: TIMING,
+    clock,
+  });
+  const last = (name) => events.filter(([e]) => e === name).at(-1)?.[1];
+  return { room, clock, events, last };
+}
+
+function fillDb(db, perDifficulty = { easy: 4, normal: 5, hard: 4 }) {
+  let n = 0;
+  for (const [difficulty, count] of Object.entries(perDifficulty)) {
+    for (let i = 0; i < count; i++) {
+      n++;
+      const q = {
+        question: `${difficulty} 창고 문제 ${n}번은 무엇일까요?`,
+        choices: [`정답${n}`, `오답${n}가`, `오답${n}나`, `오답${n}다`],
+        answer_index: 0,
+        explanation: `테스트 해설 ${n}`,
+        difficulty,
+        category: '과학',
+      };
+      insertQuestion(db, prepareCandidate(q), 'test', 'test');
+    }
+  }
+}
+
+// ───── 규칙 ─────
+describe('대결 규칙', () => {
+  test('점수: 맞히면 500~1000점, 빠를수록 높음, 틀리면 0점', () => {
+    assert.equal(scoreFor(true, 0, 10000), 1000);
+    assert.equal(scoreFor(true, 5000, 10000), 750);
+    assert.equal(scoreFor(true, 10000, 10000), 500);
+    assert.equal(scoreFor(true, 99999, 10000), 500);
+    assert.equal(scoreFor(false, 0, 10000), 0);
+  });
+
+  test('닉네임: 공백 정리, 빈 값·너무 긴 값 거부', () => {
+    assert.equal(cleanNickname('  개  붕이 ').nick, '개 붕이');
+    assert.ok(cleanNickname('   ').error);
+    assert.ok(cleanNickname('가'.repeat(11)).error);
+    assert.equal(cleanNickname('가'.repeat(10)).nick.length, 10);
+  });
+});
+
+describe('문제 고르기', () => {
+  test('쉬움 3 · 보통 4 · 어려움 3 순서로 10문제, 겹치지 않음, 나온 횟수 기록', () => {
+    const db = openDb(':memory:');
+    fillDb(db);
+    const qs = pickQuestions(db);
+    assert.equal(qs.length, QUESTIONS_PER_GAME);
+    assert.deepEqual(qs.map((q) => q.difficulty).join(','), 'easy,easy,easy,normal,normal,normal,normal,hard,hard,hard');
+    assert.equal(new Set(qs.map((q) => q.id)).size, 10);
+    assert.equal(db.prepare('SELECT SUM(used) n FROM questions').get().n, 10);
+  });
+
+  test('덜 나온 문제부터 고름 (두 판째엔 첫 판에 안 나온 문제가 먼저)', () => {
+    const db = openDb(':memory:');
+    fillDb(db);
+    const first = new Set(pickQuestions(db).map((q) => q.id));
+    const second = pickQuestions(db);
+    const fresh = second.filter((q) => !first.has(q.id)).length;
+    assert.equal(fresh, 3); // 남은 새 문제 3개(쉬움1·보통1·어려움1)가 모두 들어감
+  });
+
+  test('어떤 난이도가 모자라면 다른 난이도로 채움', () => {
+    const db = openDb(':memory:');
+    fillDb(db, { easy: 12, normal: 0, hard: 1 });
+    const qs = pickQuestions(db);
+    assert.equal(qs.length, 10);
+    assert.equal(qs.filter((q) => q.difficulty === 'hard').length, 1);
+  });
+});
+
+// ───── 방 진행 ─────
+describe('대결 방 진행', () => {
+  test('입장 규칙: 같은 닉네임 거부, 4명 초과 거부, 첫 사람이 방장', () => {
+    const { room } = makeRoom();
+    assert.ok(room.addPlayer('a', '철수').ok);
+    assert.match(room.addPlayer('b', '철수').error, /같은 닉네임/);
+    room.addPlayer('b', '영희');
+    room.addPlayer('c', '민수');
+    room.addPlayer('d', '지수');
+    assert.match(room.addPlayer('e', '오번').error, /꽉 찼/);
+    assert.equal(room.hostId, 'a');
+  });
+
+  test('시작 규칙: 방장만, 2명 이상일 때만', () => {
+    const { room } = makeRoom();
+    room.addPlayer('a', '철수');
+    assert.match(room.start('a').error, /2명 이상/);
+    room.addPlayer('b', '영희');
+    assert.match(room.start('b').error, /방장만/);
+    assert.ok(room.start('a').ok);
+    assert.match(room.addPlayer('c', '늦은사람').error, /진행 중/);
+  });
+
+  test('문제를 낼 때는 정답을 보내지 않고, 공개 때 점수 계산', () => {
+    const { room, clock, last } = makeRoom([Q(1, 'easy', 2)]);
+    room.addPlayer('a', '철수');
+    room.addPlayer('b', '영희');
+    room.start('a');
+    clock.advance(3000);
+    const q = last('question');
+    assert.equal(q.question, '테스트 문제 1번');
+    assert.equal('answer_index' in q, false);
+    assert.equal('explanation' in q, false);
+    clock.advance(2000);
+    assert.ok(room.answer('a', 2).ok); // 2초 만에 정답 → 900점
+    assert.match(room.answer('a', 1).error, /이미/);
+    assert.equal(last('reveal'), undefined); // 아직 한 명 남음
+    clock.advance(3000);
+    room.answer('b', 0); // 오답
+    const r = last('reveal'); // 둘 다 골라서 바로 공개
+    assert.equal(r.answerIndex, 2);
+    assert.deepEqual(r.results.map((x) => [x.nick, x.correct, x.gain]), [['철수', true, 900], ['영희', false, 0]]);
+  });
+
+  test('시간이 다 되면 안 고른 사람은 0점으로 공개 → 다음 문제 → 끝나면 순위', () => {
+    const { room, clock, last, events } = makeRoom([Q(1), Q(2)]);
+    room.addPlayer('a', '철수');
+    room.addPlayer('b', '영희');
+    room.start('a');
+    clock.advance(3000);
+    room.answer('b', 0); // 영희 0초 정답 1000점, 철수는 안 고름
+    clock.advance(10000);
+    assert.deepEqual(last('reveal').results.map((x) => x.gain), [0, 1000]);
+    clock.advance(5000);
+    assert.equal(last('question').index, 1);
+    room.answer('a', 0);
+    room.answer('b', 0); // 둘 다 0초 정답
+    clock.advance(5000);
+    const over = last('game_over');
+    assert.deepEqual(over.standings.map((s) => [s.nick, s.score, s.rank]), [['영희', 2000, 1], ['철수', 1000, 2]]);
+    assert.equal(room.phase, 'finished');
+    assert.equal(events.filter(([e]) => e === 'question').length, 2);
+  });
+
+  test('같은 점수는 같은 등수', () => {
+    const { room, clock, last } = makeRoom([Q(1)]);
+    room.addPlayer('a', '철수');
+    room.addPlayer('b', '영희');
+    room.start('a');
+    clock.advance(3000);
+    room.answer('a', 0);
+    room.answer('b', 0);
+    clock.advance(5000);
+    assert.deepEqual(last('game_over').standings.map((s) => s.rank), [1, 1]);
+  });
+
+  test('한 판 더: 끝난 뒤 방장이 다시 시작하면 점수 0부터', () => {
+    const { room, clock, last } = makeRoom([Q(1)]);
+    room.addPlayer('a', '철수');
+    room.addPlayer('b', '영희');
+    room.start('a');
+    clock.advance(3000);
+    room.answer('a', 0);
+    room.answer('b', 1);
+    clock.advance(5000);
+    assert.equal(room.phase, 'finished');
+    assert.ok(room.start('a').ok);
+    assert.ok(last('room').players.every((p) => p.score === 0));
+  });
+
+  test('나가기: 방장이 나가면 다음 사람이 방장, 남은 사람이 다 골랐으면 바로 공개, 다 나가면 방 정리', () => {
+    const { room, clock, last } = makeRoom([Q(1), Q(2)]);
+    room.addPlayer('a', '철수');
+    room.addPlayer('b', '영희');
+    room.addPlayer('c', '민수');
+    room.start('a');
+    clock.advance(3000);
+    room.answer('b', 0);
+    room.answer('c', 0);
+    assert.equal(room.removePlayer('a'), false); // 안 고른 철수가 나감 → 바로 공개
+    assert.equal(room.hostId, 'b');
+    assert.equal(last('reveal').results.length, 2);
+    room.removePlayer('b');
+    assert.equal(room.removePlayer('c'), true);
+    assert.equal(room.phase, 'closed');
+    clock.advance(60000); // 남은 타이머가 없어야 함
+    assert.equal(last('question').index, 0);
+  });
+
+  test('이상한 보기 번호는 거부', () => {
+    const { room, clock } = makeRoom();
+    room.addPlayer('a', '철수');
+    room.addPlayer('b', '영희');
+    assert.match(room.answer('a', 0).error, /지금은/);
+    room.start('a');
+    clock.advance(3000);
+    for (const bad of [-1, 4, 1.5, '1', null]) assert.match(room.answer('a', bad).error, /올바르지/);
+  });
+});
+
+describe('방 번호 관리', () => {
+  test('4자리 번호, 겹치지 않음, 없는 번호는 안내, 빈 방은 지움', () => {
+    let i = 0;
+    const seq = [0.1, 0.1, 0.2]; // 두 번째 방은 첫 번호와 겹쳐서 다시 뽑음
+    const m = new RoomManager({
+      makeRoomDeps: () => ({ getQuestions: () => [], broadcast: () => {}, timing: TIMING, clock: fakeClock() }),
+      random: () => seq[i++ % seq.length],
+    });
+    const a = m.create('p1', '철수');
+    const b = m.create('p2', '영희');
+    assert.match(a.code, /^\d{4}$/);
+    assert.notEqual(a.code, b.code);
+    assert.match(m.join('p3', '0000', '민수').error, /없습니다/);
+    assert.ok(m.join('p3', a.code, '민수').ok);
+    m.leave('p1');
+    m.leave('p3');
+    assert.equal(m.rooms.has(a.code), false);
+    assert.equal(m.rooms.size, 1);
+  });
+});
+
+// ───── 진짜 서버 + 가짜 플레이어 2명 ─────
+describe('실제 서버로 대결 한 판', () => {
+  test('방 만들기 → 입장 → 시작 → 10문제 → 결과 (빨리 맞힌 사람이 1등)', async () => {
+    const db = openDb(':memory:');
+    fillDb(db);
+    const server = createGameServer({ db, timing: { countdownMs: 30, questionMs: 400, revealMs: 30 }, log: () => {} });
+    const port = await server.listen(0, '127.0.0.1');
+    const url = `http://127.0.0.1:${port}`;
+    const A = connect(url, { transports: ['websocket'], forceNew: true });
+    const B = connect(url, { transports: ['websocket'], forceNew: true });
+    const call = (s, ev, data) => new Promise((res) => s.emit(ev, data, res));
+    const answerOf = (text) => db.prepare('SELECT choices, answer_index FROM questions WHERE question = ?').get(text);
+    try {
+      // 화면 파일도 잘 나오는지
+      const page = await fetch(url).then((r) => r.text());
+      assert.match(page, /퀴즈 배틀/);
+      assert.equal((await fetch(`${url}/../package.json`)).status, 404);
+
+      const made = await call(A, 'create_room', { nick: '철수' });
+      assert.ok(made.ok);
+      assert.match((await call(B, 'join_room', { code: '9999', nick: '영희' })).error ?? '', /없습니다/);
+      assert.ok((await call(B, 'join_room', { code: made.code, nick: '영희' })).ok);
+      assert.match((await call(B, 'start_game')).error, /방장만/);
+
+      const leaked = [];
+      const reveals = [];
+      // 철수: 문제 오자마자 정답 / 영희: 조금 있다 오답
+      A.on('question', (q) => {
+        if ('answer_index' in q) leaked.push(q);
+        const row = answerOf(q.question);
+        A.emit('answer', { choice: row.answer_index }, () => {});
+      });
+      B.on('question', (q) => {
+        const row = answerOf(q.question);
+        setTimeout(() => B.emit('answer', { choice: (row.answer_index + 1) % 4 }, () => {}), 50);
+      });
+      B.on('reveal', (r) => reveals.push(r));
+      const over = new Promise((res) => B.once('game_over', res));
+      assert.ok((await call(A, 'start_game')).ok);
+      const { standings } = await over;
+
+      assert.equal(leaked.length, 0, '문제를 낼 때 정답이 새면 안 됨');
+      assert.equal(reveals.length, 10);
+      assert.deepEqual(standings.map((s) => [s.nick, s.rank]), [['철수', 1], ['영희', 2]]);
+      assert.ok(standings[0].score > 5000 && standings[0].score <= 10000);
+      assert.equal(standings[1].score, 0);
+
+      // 한 명이 끊기면 남은 사람에게 방 상태가 갱신됨
+      const update = new Promise((res) => A.once('room', res));
+      B.disconnect();
+      const state = await update;
+      assert.deepEqual(state.players.map((p) => p.nick), ['철수']);
+    } finally {
+      A.disconnect();
+      B.disconnect();
+      await server.close();
+      db.close();
+    }
+  });
+});

@@ -1,0 +1,37 @@
+// 대결 규칙 (숫자만 바꾸면 게임 규칙이 바뀐다)
+export const MIN_PLAYERS = 2;
+export const MAX_PLAYERS = 4;
+export const NICK_MAX = 10;
+
+// 한 판 문제 구성: 쉬운 것부터
+export const ROUND_PLAN = [
+  { difficulty: 'easy', count: 3 },
+  { difficulty: 'normal', count: 4 },
+  { difficulty: 'hard', count: 3 },
+];
+export const QUESTIONS_PER_GAME = ROUND_PLAN.reduce((a, r) => a + r.count, 0);
+
+// 시간 (밀리초)
+export const TIMING = {
+  countdownMs: 3000, // 게임 시작 전 3·2·1
+  questionMs: 10000, // 문제당 제한 시간
+  revealMs: 5000, // 정답·해설 보여주는 시간
+};
+
+// 점수: 맞히면 기본 500점 + 남은 시간 비율만큼 최대 500점. 틀리거나 안 풀면 0점.
+export const SCORE_BASE = 500;
+export const SCORE_SPEED = 500;
+
+export function scoreFor(correct, elapsedMs, limitMs) {
+  if (!correct) return 0;
+  const left = Math.min(Math.max(limitMs - elapsedMs, 0), limitMs);
+  return SCORE_BASE + Math.round((SCORE_SPEED * left) / limitMs);
+}
+
+/** 닉네임 정리: 앞뒤 공백 제거, 연속 공백 하나로. 틀리면 이유 문자열 반환 */
+export function cleanNickname(raw) {
+  const nick = String(raw ?? '').replace(/\s+/g, ' ').trim();
+  if (!nick) return { error: '닉네임을 입력하세요.' };
+  if ([...nick].length > NICK_MAX) return { error: `닉네임은 ${NICK_MAX}글자까지입니다.` };
+  return { nick };
+}

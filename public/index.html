@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>퀴즈 배틀</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="app">
+    <header class="top">
+      <h1>퀴즈 배틀</h1>
+      <span id="conn" class="conn">연결 중…</span>
+    </header>
+
+    <!-- 1. 첫 화면: 닉네임 + 방 만들기 / 들어가기 -->
+    <section id="screen-home" class="screen">
+      <label class="field">닉네임
+        <input id="nick" maxlength="10" placeholder="예) 개붕이" autocomplete="off">
+      </label>
+      <button id="btn-create" class="primary">새 방 만들기</button>
+      <div class="or">또는</div>
+      <div class="join-row">
+        <input id="code" inputmode="numeric" maxlength="4" placeholder="방 번호 4자리" autocomplete="off">
+        <button id="btn-join">들어가기</button>
+      </div>
+      <p id="home-error" class="error" role="alert"></p>
+    </section>
+
+    <!-- 2. 대기실 -->
+    <section id="screen-lobby" class="screen" hidden>
+      <p class="muted">방 번호</p>
+      <div id="lobby-code" class="big-code">----</div>
+      <button id="btn-copy" class="small">초대 링크 복사</button>
+      <ul id="lobby-players" class="players"></ul>
+      <p id="lobby-hint" class="muted"></p>
+      <button id="btn-start" class="primary" hidden>게임 시작</button>
+      <p id="lobby-error" class="error" role="alert"></p>
+      <button id="btn-leave" class="link">방 나가기</button>
+    </section>
+
+    <!-- 3. 게임 (카운트다운 / 문제 / 정답 공개) -->
+    <section id="screen-game" class="screen" hidden>
+      <div class="game-head">
+        <span id="q-progress">1 / 10</span>
+        <span id="q-tag" class="tag"></span>
+      </div>
+      <div class="timer"><div id="timer-bar"></div></div>
+      <div id="countdown" class="countdown" hidden>3</div>
+      <h2 id="q-text" class="question"></h2>
+      <div id="choices" class="choices"></div>
+      <p id="q-status" class="muted"></p>
+      <div id="explain" class="explain" hidden></div>
+      <ul id="score-board" class="players scores"></ul>
+    </section>
+
+    <!-- 4. 결과 -->
+    <section id="screen-result" class="screen" hidden>
+      <h2>최종 결과</h2>
+      <ol id="standings" class="standings"></ol>
+      <button id="btn-again" class="primary" hidden>한 판 더</button>
+      <p id="result-hint" class="muted"></p>
+      <p id="result-error" class="error" role="alert"></p>
+      <button id="btn-leave2" class="link">방 나가기</button>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

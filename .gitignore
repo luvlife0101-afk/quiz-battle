@@ -9,3 +9,6 @@ node_modules/
 
 # 기타
 *.log
+
+# 저장소 전체 설정(*.html 제외)과 달리 대결 화면은 포함
+!public/index.html

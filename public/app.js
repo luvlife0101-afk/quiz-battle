@@ -1,0 +1,257 @@
+// 퀴즈 배틀 화면. 서버가 알려주는 대로 화면만 바꾼다 (정답 판정·점수는 모두 서버가 함).
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const socket = io();
+  const LETTERS = ['1', '2', '3', '4'];
+  const DIFF = { easy: '쉬움', normal: '보통', hard: '어려움' };
+
+  let me = null; // 내 id
+  let room = null; // 서버가 보낸 방 상태
+  let current = null; // 지금 문제
+  let myChoice = null;
+  let timerRaf = null;
+
+  // ───── 화면 전환 ─────
+  const SCREENS = ['home', 'lobby', 'game', 'result'];
+  function show(name) {
+    for (const s of SCREENS) $(`screen-${s}`).hidden = s !== name;
+  }
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text; // 닉네임 등은 항상 글자로만 넣는다
+    return e;
+  }
+  function setError(id, msg) {
+    $(id).textContent = msg || '';
+  }
+
+  // ───── 첫 화면 ─────
+  $('nick').value = localStorage.getItem('quiz-nick') || '';
+  const urlCode = new URLSearchParams(location.search).get('room');
+  if (urlCode) $('code').value = urlCode;
+
+  function nick() {
+    const v = $('nick').value.trim();
+    localStorage.setItem('quiz-nick', v);
+    return v;
+  }
+  function entered(res, errId) {
+    if (!res?.ok) return setError(errId, res?.error || '실패했습니다.');
+    me = res.you;
+    setError(errId, '');
+    if (room) renderLobby(); // 방 상태가 답장보다 먼저 왔으면 '나' 표시를 위해 다시 그림
+    history.replaceState(null, '', `?room=${res.code}`);
+  }
+  $('btn-create').onclick = () => {
+    if (!nick()) return setError('home-error', '닉네임을 입력하세요.');
+    socket.emit('create_room', { nick: nick() }, (res) => entered(res, 'home-error'));
+  };
+  $('btn-join').onclick = () => {
+    if (!nick()) return setError('home-error', '닉네임을 입력하세요.');
+    const code = $('code').value.trim();
+    if (!/^\d{4}$/.test(code)) return setError('home-error', '방 번호 4자리를 입력하세요.');
+    socket.emit('join_room', { code, nick: nick() }, (res) => entered(res, 'home-error'));
+  };
+  $('code').addEventListener('keydown', (e) => e.key === 'Enter' && $('btn-join').click());
+  $('nick').addEventListener('keydown', (e) => e.key === 'Enter' && ($('code').value ? $('btn-join') : $('btn-create')).click());
+
+  // ───── 대기실 / 결과 화면 버튼 ─────
+  function leave() {
+    socket.emit('leave_room', null, () => {});
+    room = null;
+    current = null;
+    history.replaceState(null, '', location.pathname);
+    show('home');
+  }
+  $('btn-leave').onclick = leave;
+  $('btn-leave2').onclick = leave;
+  $('btn-start').onclick = () => socket.emit('start_game', null, (res) => setError('lobby-error', res?.error));
+  $('btn-again').onclick = () => socket.emit('start_game', null, (res) => setError('result-error', res?.error));
+  $('btn-copy').onclick = async () => {
+    const link = `${location.origin}/?room=${room.code}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      $('btn-copy').textContent = '복사했습니다!';
+    } catch {
+      $('btn-copy').textContent = link;
+    }
+    setTimeout(() => ($('btn-copy').textContent = '초대 링크 복사'), 2000);
+  };
+
+  // ───── 서버 → 화면 ─────
+  socket.on('connect', () => {
+    $('conn').textContent = '연결됨';
+    $('conn').className = 'conn ok';
+  });
+  socket.on('disconnect', () => {
+    $('conn').textContent = '연결 끊김 — 새로고침 하세요';
+    $('conn').className = 'conn';
+    room = null;
+    show('home');
+    setError('home-error', '서버와 연결이 끊겼습니다. 서버가 켜져 있는지 확인하고 새로고침 하세요.');
+  });
+
+  socket.on('room', (state) => {
+    room = state;
+    if (state.phase === 'lobby') renderLobby();
+    // 결과 화면을 못 본 사람(게임이 끝난 뒤 들어온 사람)은 대기실로 보여준다
+    else if (state.phase === 'finished') $('screen-result').hidden ? renderLobby() : renderResultButtons();
+    else if (state.phase === 'question') renderScoreBoard(null);
+  });
+
+  function renderLobby() {
+    show('lobby');
+    $('lobby-code').textContent = room.code;
+    const ul = $('lobby-players');
+    ul.replaceChildren();
+    for (const p of room.players) {
+      const li = el('li', p.id === me ? 'me' : '');
+      li.append(el('span', '', p.nick + (p.id === me ? ' (나)' : '')));
+      if (p.id === room.hostId) li.append(el('span', 'badge', '방장'));
+      ul.append(li);
+    }
+    const isHost = room.hostId === me;
+    $('btn-start').hidden = !isHost;
+    $('btn-start').disabled = room.players.length < 2;
+    $('lobby-hint').textContent =
+      room.players.length < 2
+        ? '친구에게 방 번호를 알려주세요. 2명 이상 모이면 시작할 수 있어요.'
+        : isHost
+          ? `${room.players.length}명 모였어요. 준비되면 시작하세요.`
+          : '방장이 시작하기를 기다리는 중…';
+  }
+
+  socket.on('countdown', ({ ms, total }) => {
+    show('game');
+    current = null;
+    $('q-progress').textContent = `0 / ${total}`;
+    $('q-tag').textContent = '';
+    $('q-text').textContent = '';
+    $('choices').replaceChildren();
+    $('explain').hidden = true;
+    $('q-status').textContent = '곧 시작합니다!';
+    $('score-board').replaceChildren();
+    $('countdown').hidden = false;
+    let left = Math.round(ms / 1000);
+    $('countdown').textContent = left;
+    const t = setInterval(() => {
+      left--;
+      if (left <= 0) return clearInterval(t);
+      $('countdown').textContent = left;
+    }, 1000);
+  });
+
+  socket.on('question', (q) => {
+    show('game');
+    current = q;
+    myChoice = null;
+    $('countdown').hidden = true;
+    $('explain').hidden = true;
+    $('q-progress').textContent = `${q.index + 1} / ${q.total}`;
+    $('q-tag').textContent = `${q.category} · ${DIFF[q.difficulty] ?? q.difficulty}`;
+    $('q-text').textContent = q.question;
+    $('q-status').textContent = '정답을 골라주세요. 빨리 맞힐수록 점수가 높아요!';
+    const box = $('choices');
+    box.replaceChildren();
+    q.choices.forEach((c, i) => {
+      const b = el('button');
+      b.append(el('span', 'num', LETTERS[i]), document.createTextNode(c));
+      b.onclick = () => pick(i);
+      box.append(b);
+    });
+    startTimer(q.timeLimitMs);
+    renderScoreBoard(null);
+  });
+
+  function pick(i) {
+    if (myChoice !== null || !current) return;
+    myChoice = i;
+    const buttons = [...$('choices').children];
+    buttons.forEach((b, j) => {
+      b.disabled = true;
+      if (j === i) b.classList.add('picked');
+    });
+    $('q-status').textContent = '답을 골랐어요. 다른 사람을 기다리는 중…';
+    socket.emit('answer', { choice: i }, (res) => {
+      if (res?.error) $('q-status').textContent = res.error;
+    });
+  }
+
+  function startTimer(ms) {
+    cancelAnimationFrame(timerRaf);
+    const end = performance.now() + ms;
+    const bar = $('timer-bar');
+    const tick = () => {
+      const left = Math.max(0, end - performance.now());
+      bar.style.width = `${(left / ms) * 100}%`;
+      if (left > 0) timerRaf = requestAnimationFrame(tick);
+    };
+    tick();
+  }
+
+  socket.on('reveal', (r) => {
+    cancelAnimationFrame(timerRaf);
+    $('timer-bar').style.width = '0%';
+    const buttons = [...$('choices').children];
+    buttons.forEach((b, j) => {
+      b.disabled = true;
+      if (j === r.answerIndex) b.classList.add('correct');
+      else if (j === myChoice) b.classList.add('wrong');
+    });
+    const mine = r.results.find((x) => x.id === me);
+    $('q-status').textContent = mine?.correct
+      ? `정답! +${mine.gain}점`
+      : mine?.choice == null
+        ? `시간 초과! 정답은 ${r.answerIndex + 1}번`
+        : `아쉬워요. 정답은 ${r.answerIndex + 1}번`;
+    $('explain').hidden = false;
+    $('explain').textContent = r.explanation;
+    renderScoreBoard(r.results);
+  });
+
+  /** 점수판: results 가 있으면 이번 문제 득점도 표시 */
+  function renderScoreBoard(results) {
+    if (!room) return;
+    const gains = new Map((results ?? []).map((x) => [x.id, x]));
+    const players = results
+      ? [...results].sort((a, b) => b.score - a.score)
+      : [...room.players].sort((a, b) => b.score - a.score);
+    const ul = $('score-board');
+    ul.replaceChildren();
+    for (const p of players) {
+      const li = el('li', p.id === me ? 'me' : '');
+      li.append(el('span', '', p.nick + (p.id === me ? ' (나)' : '')));
+      const right = el('span', '', `${p.score}점`);
+      const g = gains.get(p.id);
+      if (g && g.gain > 0) right.append(el('span', 'gain', `+${g.gain}`));
+      if (!results && p.answered) right.prepend(el('span', 'done', '✔ '));
+      li.append(right);
+      ul.append(li);
+    }
+  }
+
+  socket.on('game_over', ({ standings }) => {
+    show('result');
+    const ol = $('standings');
+    ol.replaceChildren();
+    for (const s of standings) {
+      const li = el('li', [s.rank === 1 ? 'first' : '', s.id === me ? 'me' : ''].join(' ').trim());
+      li.append(el('span', '', `${s.rank}등  ${s.nick}${s.id === me ? ' (나)' : ''}`), el('span', '', `${s.score}점`));
+      ol.append(li);
+    }
+    renderResultButtons();
+  });
+
+  function renderResultButtons() {
+    if (!room) return;
+    const isHost = room.hostId === me;
+    $('btn-again').hidden = !isHost;
+    $('btn-again').disabled = room.players.length < 2;
+    $('result-hint').textContent = isHost
+      ? room.players.length < 2
+        ? '다른 사람이 모두 나갔어요. 2명 이상이어야 다시 할 수 있어요.'
+        : '방장이 "한 판 더"를 누르면 같은 방에서 다시 시작합니다.'
+      : '방장이 "한 판 더"를 누르기를 기다리는 중…';
+  }
+})();
