@@ -18,6 +18,7 @@ import { redact } from '../src/config.js';
 import { buildGeneratePrompt, HARD_GUIDE } from '../src/factory/prompts.js';
 import { exportStore, importStore, seedIfEmpty } from '../src/db/backup.js';
 import { checkReported } from '../src/factory/reportCheck.js';
+import { importQuestions } from '../src/factory/importer.js';
 import { REPORT_CHECK_AT } from '../src/game/rules.js';
 
 // ───────── 가짜 문제 데이터 ─────────
@@ -549,6 +550,41 @@ describe('어려움 문제 출제 지시', () => {
     assert.ok(hard.includes(HARD_GUIDE) && /모나리자/.test(hard));
     assert.ok(!normal.includes(HARD_GUIDE));
     assert.match(hard, /정확히 3개/);
+  });
+});
+
+describe('문제 들여오기 (Claude 등이 쓴 문제)', () => {
+  test('형식·중복·Gemini 채점을 거쳐 통과만 저장, 출제자 이름 기록, 탈락은 이유와 함께', async () => {
+    const db = openDb(':memory:');
+    insertQuestion(db, prepareCandidate(H1), 'lite', 'flash'); // 이미 창고에 있는 문제
+    const badFormat = { ...G1, choices: ['파리', '런던', '베를린'] };
+    const genai = fakeGenai({ answers: answerMap(G1, S1, AI_WRONG), wrongOn: [AI_WRONG.question], difficultyOn: { [S1.question]: 'normal' } });
+    const { client } = await makeClient(genai, { model: 'flash' });
+    const s = await importQuestions({ db, questions: [G1, H1, badFormat, S1, AI_WRONG], model: 'claude-test', checkClient: client, log: quiet });
+    assert.equal(s.saved, 1); // G1
+    assert.equal(s.relabeled, 1); // S1: 난이도만 달라 normal 로 저장
+    assert.deepEqual(s.rejected, { code_check: 1, duplicate: 1, ai_check: 1 });
+    assert.equal(genai.calls.length, 1);
+    const g = db.prepare('SELECT model, checked_by FROM questions WHERE question = ?').get(G1.question);
+    assert.deepEqual({ ...g }, { model: 'claude-test', checked_by: 'flash' });
+    assert.equal(db.prepare('SELECT difficulty FROM questions WHERE question = ?').get(S1.question).difficulty, 'normal');
+    const rej = recentRejected(db, 10);
+    assert.ok(rej.every((r) => r.model === 'claude-test'));
+  });
+
+  test('한 번에 30개까지만 검사, 채점 한도 초과면 저장 없이 채점못함으로 남김', async () => {
+    const db = openDb(':memory:');
+    // 서로 전혀 다른 글자로 만든 문제 32개 (중복 검사에 안 걸리게)
+    const word = (i, k) => Array.from({ length: 8 }, (_, j) => String.fromCharCode(0xac00 + ((i * 7919 + k * 104729 + j * 31337) % 11172))).join('');
+    const many = Array.from({ length: 32 }, (_, i) => ({ ...G1, question: `${word(i, 0)} ${word(i, 1)}?`, choices: [0, 1, 2, 3].map((k) => word(i, k + 2)) }));
+    const daily = Object.assign(new Error('quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier'), { status: 429 });
+    const { client } = await makeClient(fakeGenai({ failPlan: () => daily }), { model: 'flash' });
+    const s = await importQuestions({ db, questions: many, model: 'claude-test', checkClient: client, log: quiet });
+    assert.equal(s.used, 30);
+    assert.equal(s.saved, 0);
+    assert.equal(s.rejected.ai_check, 30);
+    assert.match(s.stoppedReason, /하루 요청 수/);
+    assert.equal(db.prepare('SELECT COUNT(*) n FROM questions').get().n, 0);
   });
 });
 

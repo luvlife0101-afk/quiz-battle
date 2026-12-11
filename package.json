@@ -18,6 +18,7 @@
     "rescue": "node --disable-warning=ExperimentalWarning src/cli/rescue.js",
     "backup": "node --disable-warning=ExperimentalWarning src/cli/backup.js",
     "restore": "node --disable-warning=ExperimentalWarning src/cli/restore.js",
+    "import": "node --disable-warning=ExperimentalWarning src/cli/import.js",
     "serve": "node --disable-warning=ExperimentalWarning src/cli/serve.js",
     "test": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec test/factory.test.js test/game.test.js"
   },

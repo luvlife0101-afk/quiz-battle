@@ -60,6 +60,7 @@ GEMINI_CHECK_MODEL=gemini-3.8-flash
 |---|---|---|
 | 문제 만들기 | `npm run make -- easy 10` | 난이도(easy/normal/hard)와 개수. **한 번에 최대 30개** |
 | | `npm run make -- hard 10 --gen=gemini-3.6-flash --check=gemini-3.5-flash` | 이번 한 번만 출제(`--gen`)·채점(`--check`) 모델을 바꿈. 채점 모델의 하루 한도를 다 썼을 때 다른 모델로 이어서 만들 수 있음 |
+| 문제 들여오기 | `npm run import -- data/import/파일.json` | **Claude 등 Gemini가 아닌 곳에서 쓴 문제**를 받아 공장과 같은 검사(형식·중복·Gemini 채점)를 거쳐 통과한 것만 저장. 출제자는 파일의 `model`(예: `claude-opus-5-5`)로 기록. 한 번에 최대 30개. `--check=모델`로 이번만 채점 모델 바꾸기 |
 | 창고 현황 | `npm run stats` | 난이도별 저장 수·미사용 수, 탈락 수와 탈락 이유별 개수 |
 | 샘플 보기 | `npm run sample` | 난이도별로 3개씩 무작위로 정답·해설까지 보기 |
 | | `npm run sample -- 5` | 난이도별 5개씩 |
@@ -67,6 +68,7 @@ GEMINI_CHECK_MODEL=gemini-3.8-flash
 | 탈락 문제 보기 | `npm run rejected` | 최근 탈락한 문제 10개와 이유 |
 | | `npm run rejected -- 20` | 20개 |
 | 재채점 | `npm run recheck` | 한도 초과 등으로 **채점을 못 받고 탈락한 문제(채점못함)** 만 다시 채점해서, 통과하면 창고로 옮김. 새로 출제하지 않아 호출을 아낌 (10문제당 1번) |
+| | `npm run recheck -- --check=gemini-3.6-flash` | 이번만 다른 채점 모델로 재채점 (평소 채점 모델의 하루 한도를 다 썼을 때) |
 | 되살리기 | `npm run rescue` | **난이도만** 안 맞아 탈락한 문제를 맞는 난이도로 옮길 목록 미리 보기 (Gemini 호출 없음) |
 | | `npm run rescue -- apply` | 실제로 창고에 옮김. 옮긴 문제는 다음 `npm run review` 때 채점 모델이 한 번 더 확인 |
 | 창고 백업 | `npm run backup` | 창고 전체(문제·탈락 기록·출제 횟수·신고)를 `backup/quiz-store.json` 글자 파일로 꺼냄. **커밋해서 GitHub에 올려 두면** 컴퓨터가 고장 나도 안전 |

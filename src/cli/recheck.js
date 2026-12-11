@@ -1,5 +1,7 @@
 // 명령어: 재채점   npm run recheck
 // 한도 초과 등으로 "채점못함"이 된 탈락 문제를 다시 채점해서, 통과하면 창고로 옮긴다.
+//   npm run recheck -- --check=gemini-3.6-flash   (이번만 채점 모델 바꾸기: 평소 채점 모델 한도를 다 썼을 때)
+const checkFlag = process.argv.slice(2).find((a) => a.startsWith('--check='))?.split('=')[1]?.trim();
 import { config, redact } from '../config.js';
 import { openDb } from '../db/index.js';
 import { countPendingRechecks } from '../db/questionStore.js';
@@ -29,8 +31,9 @@ async function main() {
     db.close();
     return;
   }
-  console.log(`🔁 재채점 시작 — 대상 ${pending}개 (한 번에 최대 30개), 채점 모델 ${config.checkModel}`);
-  const client = await createGeminiClient({ apiKey: config.apiKey, model: config.checkModel, intervalMs: config.callIntervalMs });
+  const checkModel = checkFlag || config.checkModel;
+  console.log(`🔁 재채점 시작 — 대상 ${pending}개 (한 번에 최대 30개), 채점 모델 ${checkModel}`);
+  const client = await createGeminiClient({ apiKey: config.apiKey, model: checkModel, intervalMs: config.callIntervalMs });
 
   const summary = {};
   process.once('SIGINT', () => {
