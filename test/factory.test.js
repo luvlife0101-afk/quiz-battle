@@ -16,6 +16,7 @@ import { distributeCategories } from '../src/factory/generator.js';
 import { decideDifficulty, rescueDifficultyRejects } from '../src/factory/rescue.js';
 import { redact } from '../src/config.js';
 import { buildGeneratePrompt, HARD_GUIDE } from '../src/factory/prompts.js';
+import { exportStore, importStore } from '../src/db/backup.js';
 
 // ───────── 가짜 문제 데이터 ─────────
 const Q = (category, question, choices, answer_index, explanation = '테스트용 가짜 해설입니다.', difficulty = 'easy') => ({
@@ -546,6 +547,27 @@ describe('어려움 문제 출제 지시', () => {
     assert.ok(hard.includes(HARD_GUIDE) && /모나리자/.test(hard));
     assert.ok(!normal.includes(HARD_GUIDE));
     assert.match(hard, /정확히 3개/);
+  });
+});
+
+describe('창고 백업·복원', () => {
+  test('백업 → 빈 창고에 복원하면 번호·출제 횟수·신고·탈락 기록까지 똑같음, 비어 있지 않은 창고에는 안 넣음', () => {
+    const db = openDb(':memory:');
+    const id = insertQuestion(db, prepareCandidate(G1), 'gen', 'chk');
+    insertQuestion(db, prepareCandidate(H1), 'gen', null);
+    db.prepare('UPDATE questions SET used = 3, report_count = 1 WHERE id = ?').run(id);
+    insertRejected(db, prepareCandidate(S1), 'ai_check', [{ code: '사실오류', detail: '틀림' }], 'gen');
+    const data = exportStore(db);
+    assert.deepEqual(data.counts, { questions: 2, rejected: 1 });
+    assert.ok(Array.isArray(data.questions[0].choices) && data.questions[0].choices.length === 4); // 보기는 배열로 풀어서
+    assert.equal(typeof data.rejected[0].raw_json, 'object'); // 읽기 쉽게 풀어서 저장
+
+    const copy = openDb(':memory:');
+    const text = JSON.stringify(data); // 실제로는 파일에 글자로 저장됨
+    assert.ok(importStore(copy, JSON.parse(text)).ok);
+    assert.deepEqual(exportStore(copy), data);
+    assert.match(importStore(copy, data).error, /비어 있지 않습니다/);
+    assert.match(importStore(openDb(':memory:'), { hello: 1 }).error, /백업 파일이 아닙니다/);
   });
 });
 

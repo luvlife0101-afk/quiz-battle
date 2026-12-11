@@ -69,6 +69,8 @@ GEMINI_CHECK_MODEL=gemini-3.8-flash
 | 재채점 | `npm run recheck` | 한도 초과 등으로 **채점을 못 받고 탈락한 문제(채점못함)** 만 다시 채점해서, 통과하면 창고로 옮김. 새로 출제하지 않아 호출을 아낌 (10문제당 1번) |
 | 되살리기 | `npm run rescue` | **난이도만** 안 맞아 탈락한 문제를 맞는 난이도로 옮길 목록 미리 보기 (Gemini 호출 없음) |
 | | `npm run rescue -- apply` | 실제로 창고에 옮김. 옮긴 문제는 다음 `npm run review` 때 채점 모델이 한 번 더 확인 |
+| 창고 백업 | `npm run backup` | 창고 전체(문제·탈락 기록·출제 횟수·신고)를 `backup/quiz-store.json` 글자 파일로 꺼냄. **커밋해서 GitHub에 올려 두면** 컴퓨터가 고장 나도 안전 |
+| 창고 복원 | `npm run restore` | `backup/quiz-store.json`을 창고로 되돌림. **창고가 비어 있을 때만** 넣음 (지금 창고를 덮어쓰지 않음). 기존 창고 파일은 지우지 말고 다른 곳으로 옮긴 뒤 실행 |
 | 신고 확인 | `npm run reported` | 대결 중 "🚩 이 문제 이상해요"로 신고된 문제 목록 (많이 신고된 것부터) |
 | | `npm run reported -- remove 12` | 12번이 정말 틀렸으면 창고에서 빼서 탈락함으로 옮김 |
 | | `npm run reported -- keep 12` | 12번이 멀쩡하면 신고를 지움 (다시 대결에 나옴) |

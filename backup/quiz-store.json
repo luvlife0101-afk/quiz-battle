@@ -1,0 +1,6374 @@
+{
+  "version": 1,
+  "counts": {
+    "questions": 199,
+    "rejected": 91
+  },
+  "questions": [
+    {
+      "id": 1,
+      "question": "훈민정음을 창제하여 백성들이 쉽게 글을 익히도록 한 조선의 왕은 누구일까요?",
+      "choices": [
+        "태종",
+        "정조",
+        "성종",
+        "세종"
+      ],
+      "answer_index": 3,
+      "explanation": "세종대왕은 1443년에 우리 글자인 훈민정음을 창제하였습니다.",
+      "difficulty": "easy",
+      "category": "역사",
+      "question_norm": "훈민정음을창제하여백성들이쉽게글을익히도록한조선의왕",
+      "answer_norm": "세종",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 13:53:24",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 2,
+      "question": "식물이 햇빛, 물, 이산화 탄소를 이용하여 스스로 양분을 만드는 작용은 무엇일까요?",
+      "choices": [
+        "호흡 작용",
+        "소화 작용",
+        "광합성",
+        "증산 작용"
+      ],
+      "answer_index": 2,
+      "explanation": "식물은 엽록체에서 햇빛 에너지를 받아 양분을 만드는 광합성을 합니다.",
+      "difficulty": "easy",
+      "category": "과학",
+      "question_norm": "식물이햇빛물이산화탄소를이용하여스스로양분을만드는작용",
+      "answer_norm": "광합성",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 13:53:25",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 3,
+      "question": "이탈리아의 예술가 레오나르도 다빈치가 그린 신비로운 미소의 여인 초상화는 무엇일까요?",
+      "choices": [
+        "최후의 만찬",
+        "모나리자",
+        "별이 빛나는 밤",
+        "절규"
+      ],
+      "answer_index": 1,
+      "explanation": "모나리자는 레오나르도 다빈치가 그린 대표적인 르네상스 명화입니다.",
+      "difficulty": "easy",
+      "category": "문화·예술",
+      "question_norm": "이탈리아의예술가레오나르도다빈치가그린신비로운미소의여인초상화",
+      "answer_norm": "모나리자",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 13:53:25",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 4,
+      "question": "축구 정규 경기에서 한 팀이 경기장에 출전시키는 선수는 골키퍼를 포함하여 몇 명일까요?",
+      "choices": [
+        "10명",
+        "9명",
+        "11명",
+        "12명"
+      ],
+      "answer_index": 2,
+      "explanation": "축구는 한 팀당 골키퍼를 포함해 총 11명의 선수가 출전하여 경기합니다.",
+      "difficulty": "easy",
+      "category": "스포츠",
+      "question_norm": "축구정규경기에서한팀이경기장에출전시키는선수는골키퍼를포함하여",
+      "answer_norm": "11명",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 13:53:25",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 5,
+      "question": "화재가 발생하거나 응급 환자가 생겼을 때 신고하는 긴급구조 전화번호는 몇 번일까요?",
+      "choices": [
+        "112",
+        "1339",
+        "114",
+        "119"
+      ],
+      "answer_index": 3,
+      "explanation": "119는 소방청에서 화재 및 재난, 구조·구급 상황을 접수하는 전화번호입니다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "화재가발생하거나응급환자가생겼을때신고하는긴급구조전화번호",
+      "answer_norm": "119",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 13:53:25",
+      "used": 1,
+      "report_count": 1
+    },
+    {
+      "id": 7,
+      "question": "원소 기호 H로 표기되며 주기율표의 가장 첫 번째에 위치하는 원소는 무엇일까요?",
+      "choices": [
+        "산소",
+        "헬륨",
+        "탄소",
+        "수소"
+      ],
+      "answer_index": 3,
+      "explanation": "원자 번호 1번인 수소는 기호 H로 나타내며 우주에서 가장 풍부한 원소입니다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "원소기호h로표기되며주기율표의가장첫번째에위치하는원소",
+      "answer_norm": "수소",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 13:54:56",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 8,
+      "question": "빛이 공기 중에서 물속으로 들어갈 때처럼 매질의 속도 차이로 인해 진행 방향이 꺾이는 현상은?",
+      "choices": [
+        "분산",
+        "반사",
+        "굴절",
+        "간섭"
+      ],
+      "answer_index": 2,
+      "explanation": "빛이 서로 다른 매질의 경계면을 통과할 때 속도가 달라져 진행 방향이 꺾이는 현상을 굴절이라고 합니다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "빛이공기중에서물속으로들어갈때처럼매질의속도차이로인해진행방향이꺾이는현상은",
+      "answer_norm": "굴절",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 13:54:56",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 9,
+      "question": "유럽 대륙과 아시아 대륙을 자연적으로 구분하는 기준이 되는 러시아의 산맥은 무엇일까요?",
+      "choices": [
+        "우랄산맥",
+        "알프스산맥",
+        "안데스산맥",
+        "로키산맥"
+      ],
+      "answer_index": 0,
+      "explanation": "러시아를 남북으로 가로지르는 우랄산맥은 전통적으로 유럽과 아시아의 지리적 경계 역할을 합니다.",
+      "difficulty": "normal",
+      "category": "지리",
+      "question_norm": "유럽대륙과아시아대륙을자연적으로구분하는기준이되는러시아의산맥",
+      "answer_norm": "우랄산맥",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 13:54:56",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 10,
+      "question": "'음악의 신동'으로 불리며 오페라 <마술피리>, <피가로의 결혼> 등을 작곡한 오스트리아의 음악가는?",
+      "choices": [
+        "바흐",
+        "쇼팽",
+        "모차르트",
+        "베토벤"
+      ],
+      "answer_index": 2,
+      "explanation": "볼프강 아마데우스 모차르트는 오스트리아 출신의 고전파 작곡가로 수많은 명곡을 남겼습니다.",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "question_norm": "음악의신동으로불리며오페라마술피리피가로의결혼등을작곡한오스트리아의음악가는",
+      "answer_norm": "모차르트",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 13:54:56",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 11,
+      "question": "셰익스피어의 4대 비극 중 \"사느냐 죽느냐, 그것이 문제로다\"라는 명대사가 나오는 작품은?",
+      "choices": [
+        "맥베스",
+        "오셀로",
+        "리어왕",
+        "햄릿"
+      ],
+      "answer_index": 3,
+      "explanation": "덴마크 왕실을 배경으로 한 셰익스피어의 비극 <햄릿>의 주인공 햄릿 왕자가 남긴 독백입니다.",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "question_norm": "셰익스피어의4대비극중사느냐죽느냐그것이문제로다라는명대사가나오는작품은",
+      "answer_norm": "햄릿",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 13:54:56",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 12,
+      "question": "야구 경기에서 한 명의 타자가 한 경기 동안 1루타, 2루타, 3루타, 홈런을 모두 치는 기록은?",
+      "choices": [
+        "사이클링 히트",
+        "노히트 노런",
+        "트리플 크라운",
+        "그랜드 슬램"
+      ],
+      "answer_index": 0,
+      "explanation": "야구에서 한 타자가 한 경기에서 1루타, 2루타, 3루타, 홈런을 모두 기록하는 것을 사이클링 히트라 부릅니다.",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "question_norm": "야구경기에서한명의타자가한경기동안1루타2루타3루타홈런을모두치는기록은",
+      "answer_norm": "사이클링히트",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 13:54:56",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 13,
+      "question": "FIBA(국제농구연맹) 및 KBL 규정상 공격팀이 슛을 시도해야 하는 공격 제한 시간(샷클락)은 몇 초일까요?",
+      "choices": [
+        "24초",
+        "30초",
+        "35초",
+        "20초"
+      ],
+      "answer_index": 0,
+      "explanation": "정규 농구 경기에서 공격팀은 공을 소유한 시점부터 24초 이내에 림에 닿는 슛을 시도해야 합니다.",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "question_norm": "fiba국제농구연맹및kbl규정상공격팀이슛을시도해야하는공격제한시간샷클락",
+      "answer_norm": "24초",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 13:54:56",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 14,
+      "question": "탄수화물, 단백질, 지방 중 1g당 약 9kcal의 열량을 발생시켜 가장 많은 에너지를 내는 영양소는?",
+      "choices": [
+        "탄수화물",
+        "지방",
+        "단백질",
+        "무기질"
+      ],
+      "answer_index": 1,
+      "explanation": "탄수화물과 단백질은 1g당 약 4kcal의 열량을 내지만, 지방은 1g당 약 9kcal를 냅니다.",
+      "difficulty": "normal",
+      "category": "생활상식",
+      "question_norm": "탄수화물단백질지방중1g당약9kcal의열량을발생시켜가장많은에너지를내는영양소는",
+      "answer_norm": "지방",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 13:54:56",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 15,
+      "question": "컴퓨터 키보드에서 영문 대문자를 연속으로 입력할 수 있도록 고정해 주는 기능 키는 무엇일까요?",
+      "choices": [
+        "Shift",
+        "Num Lock",
+        "Caps Lock",
+        "Tab"
+      ],
+      "answer_index": 2,
+      "explanation": "Caps Lock 키를 누르면 대문자 고정 상태가 켜져 알파벳 대문자를 연속해서 입력할 수 있습니다.",
+      "difficulty": "normal",
+      "category": "생활상식",
+      "question_norm": "컴퓨터키보드에서영문대문자를연속으로입력할수있도록고정해주는기능키",
+      "answer_norm": "capslock",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 13:54:56",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 16,
+      "question": "1871년 신미양요 당시 어재연 장군이 이끄는 조선군 수비대가 미군에 맞서 결사항전했던 강화도의 진지는?",
+      "choices": [
+        "초지진",
+        "광성보",
+        "갑곶진",
+        "덕진진"
+      ],
+      "answer_index": 1,
+      "explanation": "신미양요 당시 미군은 초지진과 덕진진을 거쳐 광성보를 공격했으며, 어재연 장군 등 조선군이 치열하게 항전했습니다.",
+      "difficulty": "hard",
+      "category": "역사",
+      "question_norm": "1871년신미양요당시어재연장군이이끄는조선군수비대가미군에맞서결사항전했던강화도의진지는",
+      "answer_norm": "광성보",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:05:54",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 17,
+      "question": "사람의 몸을 구성하는 206개의 뼈 중 중이(가운데귀)에 위치하며 크기가 가장 작은 뼈는 무엇일까요?",
+      "choices": [
+        "관자뼈",
+        "망치뼈",
+        "등자뼈",
+        "모루뼈"
+      ],
+      "answer_index": 2,
+      "explanation": "등자뼈(등골)는 성인 기준 길이가 약 3mm 안팎으로 인체에서 가장 작고 가벼운 뼈입니다.",
+      "difficulty": "hard",
+      "category": "과학",
+      "question_norm": "사람의몸을구성하는206개의뼈중중이가운데귀에위치하며크기가가장작은뼈",
+      "answer_norm": "등자뼈",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:05:54",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 18,
+      "question": "초전도체가 임계 온도 이하로 냉각될 때 내부의 자기장을 밖으로 완전히 밀어내는 현상은 무엇일까요?",
+      "choices": [
+        "홀 효과",
+        "펠티에 효과",
+        "제백 효과",
+        "마이스너 효과"
+      ],
+      "answer_index": 3,
+      "explanation": "마이스너 효과는 초전도 상태로 전이된 물질이 외부 자기장을 내부에서 완전히 밀어내 반자성을 띠는 현상입니다.",
+      "difficulty": "hard",
+      "category": "과학",
+      "question_norm": "초전도체가임계온도이하로냉각될때내부의자기장을밖으로완전히밀어내는현상",
+      "answer_norm": "마이스너효과",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:05:54",
+      "used": 3,
+      "report_count": 0
+    },
+    {
+      "id": 19,
+      "question": "아프리카 대륙의 지부티와 아라비아반도의 예멘 사이에 위치하며 홍해와 아덴만을 연결하는 해협은?",
+      "choices": [
+        "바브엘만데브 해협",
+        "보스포루스 해협",
+        "말라카 해협",
+        "호르무즈 해협"
+      ],
+      "answer_index": 0,
+      "explanation": "바브엘만데브 해협은 홍해와 인도양(아덴만)을 잇는 전략적으로 매우 중요한 해상 통로입니다.",
+      "difficulty": "hard",
+      "category": "지리",
+      "question_norm": "아프리카대륙의지부티와아라비아반도의예멘사이에위치하며홍해와아덴만을연결하는해협은",
+      "answer_norm": "바브엘만데브해협",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:05:55",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 20,
+      "question": "프랑스 작가 마르셀 프루스트의 대하소설로, 홍차에 적신 마들렌 향기를 통해 과거의 기억을 떠올리는 작품은?",
+      "choices": [
+        "구토",
+        "인간 희극",
+        "이방인",
+        "잃어버린 시간을 찾아서"
+      ],
+      "answer_index": 3,
+      "explanation": "마르셀 프루스트의 대표작 <잃어버린 시간을 찾아서>에서 마들렌은 무의식적 기억을 촉발하는 핵심 소재로 등장합니다.",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "question_norm": "프랑스작가마르셀프루스트의대하소설로홍차에적신마들렌향기를통해과거의기억을떠올리는작품은",
+      "answer_norm": "잃어버린시간을찾아서",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:05:55",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 21,
+      "question": "독일 문호 괴테의 희곡에서 주인공 파우스트 박사에게 세상의 쾌락을 주는 대가로 영혼을 요구한 악마의 이름은?",
+      "choices": [
+        "벨리알",
+        "아스모데우스",
+        "베엘제붑",
+        "메피스토펠레스"
+      ],
+      "answer_index": 3,
+      "explanation": "괴테의 <파우스트>에서 메피스토펠레스는 파우스트와 현세의 봉사와 내세의 영혼을 맞바꾸는 계약을 맺는 악마입니다.",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "question_norm": "독일문호괴테의희곡에서주인공파우스트박사에게세상의쾌락을주는대가로영혼을요구한악마의이름은",
+      "answer_norm": "메피스토펠레스",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:05:55",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 22,
+      "question": "펜싱의 세 세부 종목 중 상체(몸통, 팔, 머리)를 공격 대상으로 하며 찌르기뿐만 아니라 베기까지 허용되는 종목은?",
+      "choices": [
+        "펜타슬론",
+        "에페",
+        "사브르",
+        "플뢰레"
+      ],
+      "answer_index": 2,
+      "explanation": "플뢰레와 에페는 찌르기 공격만 점수로 인정되는 반면 사브르는 칼날 전체를 이용한 베기와 찌르기가 모두 유효합니다.",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "question_norm": "펜싱의세세부종목중상체몸통팔머리를공격대상으로하며찌르기뿐만아니라베기까지허용되는종목은",
+      "answer_norm": "사브르",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:05:55",
+      "used": 1,
+      "report_count": 1
+    },
+    {
+      "id": 23,
+      "question": "자동차 계기판에 장착되어 자동차 엔진 구동축의 분당 회전수(RPM)를 실시간으로 표시하는 계기는 무엇일까요?",
+      "choices": [
+        "오도미터",
+        "타코미터",
+        "마노미터",
+        "스피도미터"
+      ],
+      "answer_index": 1,
+      "explanation": "타코미터는 엔진의 회전 속도를 RPM 단위로 나타내며, 주행거리는 오도미터, 주행속도는 스피도미터가 표시합니다.",
+      "difficulty": "hard",
+      "category": "생활상식",
+      "question_norm": "자동차계기판에장착되어자동차엔진구동축의분당회전수rpm를실시간으로표시하는계기",
+      "answer_norm": "타코미터",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:05:55",
+      "used": 2,
+      "report_count": 1
+    },
+    {
+      "id": 24,
+      "question": "국경을 맞댄 이웃 나라가 모두 내륙국인 '이중 내륙국'은 리히텐슈타인과 어느 나라일까요?",
+      "choices": [
+        "몽골",
+        "볼리비아",
+        "카자흐스탄",
+        "우즈베키스탄"
+      ],
+      "answer_index": 3,
+      "explanation": "전 세계에서 국경을 접한 나라가 모두 내륙국인 나라는 리히텐슈타인과 우즈베키스탄뿐입니다.",
+      "difficulty": "hard",
+      "category": "지리",
+      "question_norm": "국경을맞댄이웃나라가모두내륙국인이중내륙국은리히텐슈타인과",
+      "answer_norm": "우즈베키스탄",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:08:45",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 25,
+      "question": "신발 끈이나 옷의 조임 끈 끝을 플라스틱이나 금속으로 감싸 올 풀림을 막는 마감 부품은 무엇일까요?",
+      "choices": [
+        "애글릿",
+        "버클",
+        "토글",
+        "아일릿"
+      ],
+      "answer_index": 0,
+      "explanation": "신발 끈 끝을 단단하게 감싸 구멍에 쉽게 꿰고 올이 풀리지 않게 만든 부품을 애글릿이라 부릅니다.",
+      "difficulty": "hard",
+      "category": "생활상식",
+      "question_norm": "신발끈이나옷의조임끈끝을플라스틱이나금속으로감싸올풀림을막는마감부품",
+      "answer_norm": "애글릿",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:08:45",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 26,
+      "question": "임진왜란 당시 거북선을 활용하고 한산도 대첩과 명량 대첩을 승리로 이끈 조선의 장군은 누구일까요?",
+      "choices": [
+        "을지문덕",
+        "이순신",
+        "강감찬",
+        "권율"
+      ],
+      "answer_index": 1,
+      "explanation": "이순신 장군은 임진왜란 때 거북선과 뛰어난 전술로 왜군을 격파하며 나라를 지킨 명장입니다.",
+      "difficulty": "easy",
+      "category": "역사",
+      "question_norm": "임진왜란당시거북선을활용하고한산도대첩과명량대첩을승리로이끈조선의장군",
+      "answer_norm": "이순신",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:15:12",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 27,
+      "question": "에펠탑과 루브르 박물관이 위치해 있는 유럽 국가 프랑스의 수도는 어디일까요?",
+      "choices": [
+        "로마",
+        "런던",
+        "파리",
+        "베를린"
+      ],
+      "answer_index": 2,
+      "explanation": "프랑스의 수도는 파리이며, 에펠탑과 루브르 박물관 등 세계적인 명소가 자리 잡고 있습니다.",
+      "difficulty": "easy",
+      "category": "지리",
+      "question_norm": "에펠탑과루브르박물관이위치해있는유럽국가프랑스의수도",
+      "answer_norm": "파리",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:15:12",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 28,
+      "question": "지구를 북반구와 남반구로 똑같이 나누는 기준이 되는 위도 0도의 가상선을 무엇이라고 할까요?",
+      "choices": [
+        "적도",
+        "남회귀선",
+        "북회귀선",
+        "본초 자오선"
+      ],
+      "answer_index": 0,
+      "explanation": "적도는 북극점과 남극점에서 같은 거리에 있는 위도 0도의 가상 기준선입니다.",
+      "difficulty": "easy",
+      "category": "지리",
+      "question_norm": "지구를북반구와남반구로똑같이나누는기준이되는위도0도의가상선을무엇이라고할까요",
+      "answer_norm": "적도",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:15:12",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 29,
+      "question": "<인어공주>, <미운 오리 새끼>, <성냥팔이 소녀> 등의 세계적인 명작 동화를 쓴 덴마크의 작가는 누구일까요?",
+      "choices": [
+        "샤를 페로",
+        "그림 형제",
+        "안데르센",
+        "이솝"
+      ],
+      "answer_index": 2,
+      "explanation": "덴마크의 대표 동화 작가인 안데르센은 평생 동안 수많은 아름다운 동화를 창작했습니다.",
+      "difficulty": "easy",
+      "category": "문화·예술",
+      "question_norm": "인어공주미운오리새끼성냥팔이소녀등의세계적인명작동화를쓴덴마크의작가",
+      "answer_norm": "안데르센",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:15:12",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 30,
+      "question": "옷이나 가방에 주로 쓰이며, 두 줄의 톱니 모양 이빨을 슬라이더로 맞물려 여닫는 장치는 무엇일까요?",
+      "choices": [
+        "지퍼",
+        "벨크로",
+        "단추",
+        "버클"
+      ],
+      "answer_index": 0,
+      "explanation": "지퍼는 금속이나 플라스틱 이빨을 슬라이더로 맞물리게 하여 물건을 쉽게 여닫을 수 있게 만든 장치입니다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "옷이나가방에주로쓰이며두줄의톱니모양이빨을슬라이더로맞물려여닫는장치",
+      "answer_norm": "지퍼",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:15:12",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 31,
+      "question": "백년전쟁 후반 샤를 7세를 도와 오를레앙을 해방시키고 프랑스를 승리로 이끈 인물은 누구일까요?",
+      "choices": [
+        "나이팅게일",
+        "엘리자베스 1세",
+        "잔 다르크",
+        "마리 앙투아네트"
+      ],
+      "answer_index": 2,
+      "explanation": "잔 다르크는 백년전쟁 당시 오를레앙 포위를 풀고 샤를 7세의 대관식을 성사시킨 프랑스의 영웅입니다.",
+      "difficulty": "normal",
+      "category": "역사",
+      "question_norm": "백년전쟁후반샤를7세를도와오를레앙을해방시키고프랑스를승리로이끈인물",
+      "answer_norm": "잔다르크",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:18:32",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 32,
+      "question": "후고구려를 무너뜨리고 918년 고려를 건국하여 후삼국을 통일한 왕은 누구일까요?",
+      "choices": [
+        "궁예",
+        "견훤",
+        "대조영",
+        "왕건"
+      ],
+      "answer_index": 3,
+      "explanation": "왕건은 918년 고려를 세우고 936년 후삼국을 통일한 고려의 초대 국왕(태조)입니다.",
+      "difficulty": "easy",
+      "category": "역사",
+      "question_norm": "후고구려를무너뜨리고918년고려를건국하여후삼국을통일한왕",
+      "answer_norm": "왕건",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:43:47",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 33,
+      "question": "만주 벌판까지 영토를 넓혀 고구려의 전성기를 열었던 제19대 왕은 누구일까요?",
+      "choices": [
+        "근초고왕",
+        "동명성왕",
+        "진흥왕",
+        "광개토대왕"
+      ],
+      "answer_index": 3,
+      "explanation": "광개토대왕은 만주와 한반도 중부까지 영토를 크게 확장한 고구려의 왕입니다.",
+      "difficulty": "easy",
+      "category": "역사",
+      "question_norm": "만주벌판까지영토를넓혀고구려의전성기를열었던제19대왕",
+      "answer_norm": "광개토대왕",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:43:47",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 34,
+      "question": "태양계의 8개 행성 중에서 태양과 거리가 가장 가까운 행성은 무엇일까요?",
+      "choices": [
+        "수성",
+        "목성",
+        "화성",
+        "금성"
+      ],
+      "answer_index": 0,
+      "explanation": "태양계 행성은 태양에서 가까운 순서대로 수성, 금성, 지구, 화성 등으로 배열되어 있습니다.",
+      "difficulty": "easy",
+      "category": "과학",
+      "question_norm": "태양계의8개행성중에서태양과거리가가장가까운행성",
+      "answer_norm": "수성",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:43:47",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 35,
+      "question": "1기압 상태에서 순수한 물이 얼어 얼음으로 변하기 시작하는 온도는 섭씨 몇 도일까요?",
+      "choices": [
+        "0℃",
+        "4℃",
+        "-10℃",
+        "100℃"
+      ],
+      "answer_index": 0,
+      "explanation": "순수한 물의 어는점은 1기압에서 섭씨 0도이며, 끓는점은 100도입니다.",
+      "difficulty": "easy",
+      "category": "과학",
+      "question_norm": "1기압상태에서순수한물이얼어얼음으로변하기시작하는온도는섭씨",
+      "answer_norm": "0c",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:43:47",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 36,
+      "question": "고대 원형 경기장인 콜로세움과 트레비 분수가 위치한 이탈리아의 수도는 어디일까요?",
+      "choices": [
+        "베네치아",
+        "피렌체",
+        "로마",
+        "밀라노"
+      ],
+      "answer_index": 2,
+      "explanation": "로마는 오랜 역사를 간직한 유적지가 많은 이탈리아의 수도입니다.",
+      "difficulty": "easy",
+      "category": "지리",
+      "question_norm": "고대원형경기장인콜로세움과트레비분수가위치한이탈리아의수도",
+      "answer_norm": "로마",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:43:47",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 37,
+      "question": "<별이 빛나는 밤>, <해바라기>, <자화상> 등의 명작을 남긴 네덜란드의 화가는 누구일까요?",
+      "choices": [
+        "파블로 피카소",
+        "살바도르 달리",
+        "클로드 모네",
+        "빈센트 반 고흐"
+      ],
+      "answer_index": 3,
+      "explanation": "빈센트 반 고흐는 강렬한 색채와 붓 터치로 유명한 네덜란드의 후기 인상주의 화가입니다.",
+      "difficulty": "easy",
+      "category": "문화·예술",
+      "question_norm": "별이빛나는밤해바라기자화상등의명작을남긴네덜란드의화가",
+      "answer_norm": "빈센트반고흐",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:43:47",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 38,
+      "question": "정규 농구 경기에서 코트 안에 들어가 플레이하는 한 팀의 선수 수는 몇 명일까요?",
+      "choices": [
+        "5명",
+        "6명",
+        "4명",
+        "7명"
+      ],
+      "answer_index": 0,
+      "explanation": "농구는 각 팀당 5명의 선수가 코트 위에서 경기를 펼치는 구기 종목입니다.",
+      "difficulty": "easy",
+      "category": "스포츠",
+      "question_norm": "정규농구경기에서코트안에들어가플레이하는한팀의선수수",
+      "answer_norm": "5명",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:43:47",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 39,
+      "question": "야구에서 타자가 스트라이크 판정을 세 번 받아 아웃되는 규칙을 무엇이라고 부를까요?",
+      "choices": [
+        "포볼",
+        "삼진",
+        "보크",
+        "도루"
+      ],
+      "answer_index": 1,
+      "explanation": "야구에서 타자가 공을 치지 못하거나 헛스윙하여 스트라이크가 3개 쌓이면 삼진 아웃이 됩니다.",
+      "difficulty": "easy",
+      "category": "스포츠",
+      "question_norm": "야구에서타자가스트라이크판정을세번받아아웃되는규칙을무엇이라고부를까요",
+      "answer_norm": "삼진",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:43:47",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 40,
+      "question": "배구 경기에서 한 팀이 상대 진영으로 공을 넘기기 위해 연속으로 터치할 수 있는 최대 횟수는?",
+      "choices": [
+        "4회",
+        "2회",
+        "3회",
+        "5회"
+      ],
+      "answer_index": 2,
+      "explanation": "배구에서는 블로킹을 제외하고 최대 세 번 안에 상대 팀 코트로 공을 넘겨야 합니다.",
+      "difficulty": "easy",
+      "category": "스포츠",
+      "question_norm": "배구경기에서한팀이상대진영으로공을넘기기위해연속으로터치할수있는최대횟수는",
+      "answer_norm": "3회",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:43:47",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 41,
+      "question": "자석의 성질을 이용하여 항상 지구의 북쪽과 남쪽 방향을 알려 주는 도구는 무엇일까요?",
+      "choices": [
+        "온도계",
+        "나침반",
+        "망원경",
+        "기압계"
+      ],
+      "answer_index": 1,
+      "explanation": "나침반의 자침은 지구 자기장의 영향을 받아 항상 N극이 북쪽을 가리킵니다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "자석의성질을이용하여항상지구의북쪽과남쪽방향을알려주는도구",
+      "answer_norm": "나침반",
+      "model": "gemini-3.8-flash",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:43:47",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 42,
+      "question": "조선의 제1대 왕이자 조선 건국에 중심적인 역할을 한 태조의 본명은?",
+      "choices": [
+        "이방간",
+        "이방원",
+        "이성훈",
+        "이성계"
+      ],
+      "answer_index": 3,
+      "explanation": "조선을 건국한 태조의 본명은 이성계입니다.",
+      "difficulty": "easy",
+      "category": "역사",
+      "question_norm": "조선의제1대왕이자조선건국에중심적인역할을한태조의본명은",
+      "answer_norm": "이성계",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:13",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 43,
+      "question": "지구가 태양의 주위를 1년 동안 한 바퀴 도는 운동을 무엇이라고 할까요?",
+      "choices": [
+        "편향",
+        "공전",
+        "자전",
+        "세차"
+      ],
+      "answer_index": 1,
+      "explanation": "지구가 태양을 중심으로 도는 운동은 공전이라고 합니다.",
+      "difficulty": "easy",
+      "category": "과학",
+      "question_norm": "지구가태양의주위를1년동안한바퀴도는운동을무엇이라고할까요",
+      "answer_norm": "공전",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:13",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 44,
+      "question": "물질의 세 가지 상태 중 모양과 부피가 모두 일정하게 고정되어 있는 것은?",
+      "choices": [
+        "액체",
+        "기체",
+        "플라즈마",
+        "고체"
+      ],
+      "answer_index": 3,
+      "explanation": "고체는 일정한 모양과 부피를 유지하는 성질이 있습니다.",
+      "difficulty": "easy",
+      "category": "과학",
+      "question_norm": "물질의세가지상태중모양과부피가모두일정하게고정되어있는것은",
+      "answer_norm": "고체",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:13",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 45,
+      "question": "세계에서 면적이 가장 넓은 러시아의 수도는 어디일까요?",
+      "choices": [
+        "노보시비르스크",
+        "상트페테르부르크",
+        "모스크바",
+        "블라디보스토크"
+      ],
+      "answer_index": 2,
+      "explanation": "러시아의 수도는 모스크바입니다.",
+      "difficulty": "easy",
+      "category": "지리",
+      "question_norm": "세계에서면적이가장넓은러시아의수도",
+      "answer_norm": "모스크바",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:13",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 46,
+      "question": "한반도의 남쪽에 위치하며 우리나라에서 가장 큰 섬은 어디일까요?",
+      "choices": [
+        "강화도",
+        "독도",
+        "제주도",
+        "울릉도"
+      ],
+      "answer_index": 2,
+      "explanation": "제주도는 우리나라에서 면적이 가장 큰 섬입니다.",
+      "difficulty": "easy",
+      "category": "지리",
+      "question_norm": "한반도의남쪽에위치하며우리나라에서가장큰섬",
+      "answer_norm": "제주도",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:13",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 47,
+      "question": "기록 유산인 조선왕조실록이 안전하게 보관되어 온 조선 시대의 창고는?",
+      "choices": [
+        "경연",
+        "규장각",
+        "집현전",
+        "사고"
+      ],
+      "answer_index": 3,
+      "explanation": "조선왕조실록은 전국의 사고에 나누어 보관되었습니다.",
+      "difficulty": "easy",
+      "category": "문화·예술",
+      "question_norm": "기록유산인조선왕조실록이안전하게보관되어온조선시대의창고는",
+      "answer_norm": "사고",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:13",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 48,
+      "question": "우리나라의 고유 악기이자 12개의 줄로 이루어진 전통 현악기는 무엇일까요?",
+      "choices": [
+        "해금",
+        "단소",
+        "가야금",
+        "대금"
+      ],
+      "answer_index": 2,
+      "explanation": "가야금은 12줄로 이루어진 우리나라의 대표적인 전통 현악기입니다.",
+      "difficulty": "easy",
+      "category": "문화·예술",
+      "question_norm": "우리나라의고유악기이자12개의줄로이루어진전통현악기",
+      "answer_norm": "가야금",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:13",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 49,
+      "question": "올림픽 대회의 상징으로, 서로 다른 색상의 고리 다섯 개가 연결된 모양은?",
+      "choices": [
+        "메달리본",
+        "월계관",
+        "오륜기",
+        "성화봉"
+      ],
+      "answer_index": 2,
+      "explanation": "올림픽의 상징인 다섯 개의 고리가 연결된 기를 오륜기라고 합니다.",
+      "difficulty": "easy",
+      "category": "스포츠",
+      "question_norm": "올림픽대회의상징으로서로다른색상의고리다섯개가연결된모양은",
+      "answer_norm": "오륜기",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:13",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 50,
+      "question": "식사 전후나 외출 후에 세균을 없애기 위해 비누를 사용하여 씻는 행동은?",
+      "choices": [
+        "손씻기",
+        "양치질",
+        "목욕",
+        "세수"
+      ],
+      "answer_index": 0,
+      "explanation": "손씻기는 위생 관리와 질병 예방을 위한 가장 기본적인 방법입니다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "식사전후나외출후에세균을없애기위해비누를사용하여씻는행동은",
+      "answer_norm": "손씻기",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:13",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 51,
+      "question": "교통사고를 예방하기 위해 도로를 건널 때 반드시 건너야 하는 횡단보도의 무늬 색상은?",
+      "choices": [
+        "빨간색과 흰색",
+        "하얀색과 검은색",
+        "노란색과 검은색",
+        "파란색과 노란색"
+      ],
+      "answer_index": 1,
+      "explanation": "횡단보도는 일반적으로 하얀색 줄무늬로 표시되어 눈에 잘 띕니다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "교통사고를예방하기위해도로를건널때반드시건너야하는횡단보도의무늬색상은",
+      "answer_norm": "하얀색과검은색",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:14",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 52,
+      "question": "신라의 삼국 통일 과정에서 화랑 출신으로 삼국 통일의 큰 공을 세운 젊은 장군은 누구일까요?",
+      "choices": [
+        "김유신",
+        "연개소문",
+        "계백",
+        "을지문덕"
+      ],
+      "answer_index": 0,
+      "explanation": "김유신은 김춘추를 도와 삼국 통일의 기반을 마련하고 백제와 고구려를 무너뜨리는 데 크게 기여한 신라의 장군입니다.",
+      "difficulty": "easy",
+      "category": "역사",
+      "question_norm": "신라의삼국통일과정에서화랑출신으로삼국통일의큰공을세운젊은장군",
+      "answer_norm": "김유신",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:39",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 53,
+      "question": "물질이 고체에서 액체로 상태가 변하는 현상을 무엇이라고 부를까요?",
+      "choices": [
+        "응고",
+        "융해",
+        "액화",
+        "기화"
+      ],
+      "answer_index": 1,
+      "explanation": "융해는 얼음이 녹아 물이 되는 것처럼 물질이 고체에서 액체로 상태가 변하는 현상을 뜻합니다.",
+      "difficulty": "easy",
+      "category": "과학",
+      "question_norm": "물질이고체에서액체로상태가변하는현상을무엇이라고부를까요",
+      "answer_norm": "융해",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:39",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 54,
+      "question": "지구 주위를 돌며 밤하늘에서 스스로 빛을 내지 못하고 태양 빛을 반사하여 보이는 천체는?",
+      "choices": [
+        "항성",
+        "행성",
+        "위성",
+        "혜성"
+      ],
+      "answer_index": 2,
+      "explanation": "달처럼 행성 주위를 도는 천체를 위성이라고 하며, 스스로 빛을 내지 못하고 빛을 반사하여 보입니다.",
+      "difficulty": "easy",
+      "category": "과학",
+      "question_norm": "지구주위를돌며밤하늘에서스스로빛을내지못하고태양빛을반사하여보이는천체는",
+      "answer_norm": "위성",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:39",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 55,
+      "question": "세계에서 가장 깊은 해저 골짜기로 알려진 마리아나 해구가 위치한 바다는 어디일까요?",
+      "choices": [
+        "대서양",
+        "태평양",
+        "북극해",
+        "인도양"
+      ],
+      "answer_index": 1,
+      "explanation": "마리아나 해구는 지구에서 가장 깊은 곳인 챌린저 심연이 있는 태평양에 위치하고 있습니다.",
+      "difficulty": "easy",
+      "category": "지리",
+      "question_norm": "세계에서가장깊은해저골짜기로알려진마리아나해구가위치한바다",
+      "answer_norm": "태평양",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:39",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 56,
+      "question": "서양 미술사에서 캔버스에 물감을 점으로 찍어 그림을 완성하는 화법을 무엇이라고 할까요?",
+      "choices": [
+        "콜라주",
+        "판화",
+        "수채화",
+        "점묘법"
+      ],
+      "answer_index": 3,
+      "explanation": "점묘법은 순색의 작은 점들을 촘촘히 찍어 멀리서 볼 때 색이 섞여 보이도록 표현하는 회화 기법입니다.",
+      "difficulty": "easy",
+      "category": "문화·예술",
+      "question_norm": "서양미술사에서캔버스에물감을점으로찍어그림을완성하는화법을무엇이라고할까요",
+      "answer_norm": "점묘법",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:39",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 57,
+      "question": "수영 경기에서 가장 빠른 기록을 내며, 흔히 자유형이라고 부를 때 주로 헤엄치는 영법은?",
+      "choices": [
+        "배영",
+        "평영",
+        "접영",
+        "크롤"
+      ],
+      "answer_index": 3,
+      "explanation": "자유형 종목에서 선수들이 가장 많이 선택하는 크롤 영법은 물속에서 팔과 다리를 교대로 움직여 빠르게 나아가는 방식입니다.",
+      "difficulty": "easy",
+      "category": "스포츠",
+      "question_norm": "수영경기에서가장빠른기록을내며흔히자유형이라고부를때주로헤엄치는영법은",
+      "answer_norm": "크롤",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:39",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 58,
+      "question": "배드민턴 경기에서 셔틀콕을 네트 너머 상대방 진영으로 높고 멀리 포물선을 그리며 치는 기술은?",
+      "choices": [
+        "스매시",
+        "클리어",
+        "헤어핀",
+        "드롭"
+      ],
+      "answer_index": 1,
+      "explanation": "클리어는 상대방을 엔드라인 쪽으로 몰아내기 위해 셔틀콕을 높고 멀리 쳐서 보내는 배드민턴의 기본 타구 기술입니다.",
+      "difficulty": "easy",
+      "category": "스포츠",
+      "question_norm": "배드민턴경기에서셔틀콕을네트너머상대방진영으로높고멀리포물선을그리며치는기술은",
+      "answer_norm": "클리어",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:44:39",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 59,
+      "question": "조선 시대에 왕과 신하들이 모여 나라의 정치와 학문을 논의하던 회의 제도는?",
+      "choices": [
+        "상소",
+        "과거",
+        "경연",
+        "묘호"
+      ],
+      "answer_index": 2,
+      "explanation": "경연은 왕과 신하들이 함께 모여 유교 경전을 공부하고 정치를 토론하던 제도입니다.",
+      "difficulty": "easy",
+      "category": "역사",
+      "question_norm": "조선시대에왕과신하들이모여나라의정치와학문을논의하던회의제도는",
+      "answer_norm": "경연",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:45:05",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 60,
+      "question": "고구려의 시조로, 둥근 알에서 태어났다는 전해 내려오는 건국 주역은?",
+      "choices": [
+        "주몽",
+        "박혁거세",
+        "왕건",
+        "온조"
+      ],
+      "answer_index": 0,
+      "explanation": "주몽은 부여에서 남하하여 기원전 37년에 고구려를 건국한 시조입니다.",
+      "difficulty": "easy",
+      "category": "역사",
+      "question_norm": "고구려의시조로둥근알에서태어났다는전해내려오는건국주역은",
+      "answer_norm": "주몽",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:45:05",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 61,
+      "question": "액체 상태의 물질이 끓어올라 기체로 변하는 현상을 무엇이라고 부를까요?",
+      "choices": [
+        "응결",
+        "승화",
+        "기화",
+        "응고"
+      ],
+      "answer_index": 2,
+      "explanation": "기화는 액체가 열을 흡수하여 기체로 상태가 변하는 현상을 말합니다.",
+      "difficulty": "easy",
+      "category": "과학",
+      "question_norm": "액체상태의물질이끓어올라기체로변하는현상을무엇이라고부를까요",
+      "answer_norm": "기화",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:45:05",
+      "used": 1,
+      "report_count": 1
+    },
+    {
+      "id": 62,
+      "question": "세계에서 가장 긴 강으로, 아프리카 대륙을 북쪽으로 흘러 지중해로 유입되는 강은?",
+      "choices": [
+        "나일강",
+        "아마존강",
+        "미시시피강",
+        "양쯔강"
+      ],
+      "answer_index": 0,
+      "explanation": "이집트와 여러 아프리카 국가를 거쳐 흐르는 나일강은 세계에서 가장 긴 강입니다.",
+      "difficulty": "easy",
+      "category": "지리",
+      "question_norm": "세계에서가장긴강으로아프리카대륙을북쪽으로흘러지중해로유입되는강은",
+      "answer_norm": "나일강",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:45:05",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 63,
+      "question": "호주 대륙의 동쪽에 위치하며 다양한 산호초가 장관을 이루는 세계 최대의 산호초 지대는?",
+      "choices": [
+        "갈라파고스",
+        "그랜드캐니언",
+        "블루마운틴",
+        "그레이트배리어리프"
+      ],
+      "answer_index": 3,
+      "explanation": "그레이트배리어리프는 호주 북동부에 위치한 세계에서 가장 큰 산호초 군락입니다.",
+      "difficulty": "easy",
+      "category": "지리",
+      "question_norm": "호주대륙의동쪽에위치하며다양한산호초가장관을이루는세계최대의산호초지대는",
+      "answer_norm": "그레이트배리어리프",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:45:05",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 65,
+      "question": "컴퓨터에서 마우스를 빠르게 두 번 누르는 동작을 영어로 무엇이라고 할까요?",
+      "choices": [
+        "드래그",
+        "포인팅",
+        "더블클릭",
+        "스크롤"
+      ],
+      "answer_index": 2,
+      "explanation": "더블클릭은 마우스 왼쪽 버튼을 짧은 간격으로 연속해서 두 번 누르는 행동입니다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "컴퓨터에서마우스를빠르게두번누르는동작을영어로무엇이라고할까요",
+      "answer_norm": "더블클릭",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:45:05",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 66,
+      "question": "음식을 먹은 후 입안의 충치를 예방하고 치아를 깨끗하게 닦기 위해 사용하는 도구는?",
+      "choices": [
+        "젓가락",
+        "포크",
+        "수저",
+        "칫솔"
+      ],
+      "answer_index": 3,
+      "explanation": "칫솔은 치약과 함께 사용하여 치아와 잇몸의 이물질을 제거하는 도구입니다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "음식을먹은후입안의충치를예방하고치아를깨끗하게닦기위해사용하는도구는",
+      "answer_norm": "칫솔",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:45:05",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 67,
+      "question": "우편물을 보낼 때 봉투 겉면에 적어야 하는, 지역별로 부여된 고유의 번호는 무엇일까요?",
+      "choices": [
+        "학번",
+        "비밀번호",
+        "우편번호",
+        "주민번호"
+      ],
+      "answer_index": 2,
+      "explanation": "우편번호는 우편물의 배달을 신속하고 정확하게 하기 위해 정한 고유 번호입니다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "우편물을보낼때봉투겉면에적어야하는지역별로부여된고유의번호",
+      "answer_norm": "우편번호",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:45:05",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 69,
+      "question": "스위스의 작가 요한나 슈피리의 소설로, 알프스산맥의 자연을 배경으로 한 작품의 주인공은?",
+      "choices": [
+        "하이디",
+        "신데렐라",
+        "피노키오",
+        "알라딘"
+      ],
+      "answer_index": 0,
+      "explanation": "소설 '알프스의 소녀 하이디'는 순수한 마음을 가진 소녀 하이디가 알프스에서 할아버지와 함께 지내는 이야기를 다룹니다.",
+      "difficulty": "easy",
+      "category": "문화·예술",
+      "question_norm": "스위스의작가요한나슈피리의소설로알프스산맥의자연을배경으로한작품의주인공은",
+      "answer_norm": "하이디",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:45:31",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 70,
+      "question": "우리나라의 전통 민속놀이 중, 정월 대보름에 달집을 태우며 농사의 풍년을 기원하는 놀이는?",
+      "choices": [
+        "강강술래",
+        "줄다리기",
+        "달집태우기",
+        "널뛰기"
+      ],
+      "answer_index": 2,
+      "explanation": "달집태우기는 짚이나 나뭇가지로 만든 달집을 세워두고 보름달이 떠오를 때 불을 태우며 액운을 쫓고 풍년을 기원하는 놀이입니다.",
+      "difficulty": "easy",
+      "category": "문화·예술",
+      "question_norm": "우리나라의전통민속놀이중정월대보름에달집을태우며농사의풍년을기원하는놀이는",
+      "answer_norm": "달집태우기",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:45:31",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 71,
+      "question": "세계에서 가장 큰 섬이며, 거대한 얼음으로 덮여 있는 자치령인 이곳의 이름은?",
+      "choices": [
+        "마다가스카르",
+        "뉴질랜드",
+        "아이슬란드",
+        "그린란드"
+      ],
+      "answer_index": 3,
+      "explanation": "그린란드는 세계에서 가장 큰 섬으로 영토의 대부분이 두꺼운 얼음으로 덮여 있습니다.",
+      "difficulty": "easy",
+      "category": "지리",
+      "question_norm": "세계에서가장큰섬이며거대한얼음으로덮여있는자치령인이곳의이름은",
+      "answer_norm": "그린란드",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:45:57",
+      "used": 1,
+      "report_count": 1
+    },
+    {
+      "id": 72,
+      "question": "조선 시대에 유교 경전을 가르치고 나라의 최고 교육 기관 역할을 한 서울의 기관은?",
+      "choices": [
+        "성균관",
+        "서당",
+        "서원",
+        "향교"
+      ],
+      "answer_index": 0,
+      "explanation": "조선 시대 최고 교육 기관인 성균관은 서울에 위치하여 유생들을 가르쳤습니다.",
+      "difficulty": "normal",
+      "category": "역사",
+      "question_norm": "조선시대에유교경전을가르치고나라의최고교육기관역할을한서울의기관은",
+      "answer_norm": "성균관",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:46:23",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 73,
+      "question": "세종대왕 대에 조선의 과학 기술 발전에 크게 기여하였으며 측우기와 혼천의를 만든 인물은?",
+      "choices": [
+        "허준",
+        "신사임당",
+        "장영실",
+        "정약용"
+      ],
+      "answer_index": 2,
+      "explanation": "조선 세종 때의 과학자 장영실은 자격루와 측우기 등 많은 발명품을 남겼습니다.",
+      "difficulty": "normal",
+      "category": "역사",
+      "question_norm": "세종대왕대에조선의과학기술발전에크게기여하였으며측우기와혼천의를만든인물은",
+      "answer_norm": "장영실",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:46:23",
+      "used": 2,
+      "report_count": 1
+    },
+    {
+      "id": 74,
+      "question": "대한제국 시기에 독립을 주장하고 고종의 밀지를 받아 을사늑약의 부당성을 알리려 파견된 특사들은?",
+      "choices": [
+        "만민공동회",
+        "헤이그 특사",
+        "신민회",
+        "독립협회"
+      ],
+      "answer_index": 1,
+      "explanation": "헤이그 특사는 1907년 네덜란드 헤이그에서 열린 만국평화회의에 파견되었습니다.",
+      "difficulty": "normal",
+      "category": "역사",
+      "question_norm": "대한제국시기에독립을주장하고고종의밀지를받아을사늑약의부당성을알리려파견된특사들은",
+      "answer_norm": "헤이그특사",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:46:23",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 75,
+      "question": "사람의 혈액형 중 다른 모든 사람에게 수혈할 수 있는 만능 공혈자 혈액형은?",
+      "choices": [
+        "O형",
+        "AB형",
+        "B형",
+        "A형"
+      ],
+      "answer_index": 0,
+      "explanation": "O형 적혈구에는 응집원이 없어 다른 혈액형에게 적혈구를 수혈할 수 있습니다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "사람의혈액형중다른모든사람에게수혈할수있는만능공혈자혈액형은",
+      "answer_norm": "o형",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:46:23",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 76,
+      "question": "아프리카 대륙의 동쪽에 위치하며 세계에서 네 번째로 큰 섬으로 불리는 거대한 섬은?",
+      "choices": [
+        "마다가스카르",
+        "수마트라",
+        "아이슬란드",
+        "쿠바"
+      ],
+      "answer_index": 0,
+      "explanation": "마다가스카르는 아프리카 동해안에 위치한 세계에서 네 번째로 큰 섬입니다.",
+      "difficulty": "normal",
+      "category": "지리",
+      "question_norm": "아프리카대륙의동쪽에위치하며세계에서네번째로큰섬으로불리는거대한섬은",
+      "answer_norm": "마다가스카르",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:46:23",
+      "used": 2,
+      "report_count": 1
+    },
+    {
+      "id": 77,
+      "question": "남아메리카 대륙의 서쪽을 길게 따라 이어져 있으며 세계에서 가장 긴 산맥의 이름은?",
+      "choices": [
+        "안데스산맥",
+        "로키산맥",
+        "알프스산맥",
+        "히말라야산맥"
+      ],
+      "answer_index": 0,
+      "explanation": "남아메리카의 안데스산맥은 세계에서 가장 긴 육상 산맥입니다.",
+      "difficulty": "normal",
+      "category": "지리",
+      "question_norm": "남아메리카대륙의서쪽을길게따라이어져있으며세계에서가장긴산맥의이름은",
+      "answer_norm": "안데스산맥",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:46:23",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 81,
+      "question": "인터넷 웹사이트에 접속할 때 각 웹페이지가 가진 고유한 인터넷 주소를 영어 약자로 무엇이라 하는가?",
+      "choices": [
+        "URL",
+        "PDF",
+        "JPG",
+        "USB"
+      ],
+      "answer_index": 0,
+      "explanation": "URL은 웹상에 있는 자원의 위치를 나타내는 고유한 인터넷 주소 체계입니다.",
+      "difficulty": "normal",
+      "category": "생활상식",
+      "question_norm": "인터넷웹사이트에접속할때각웹페이지가가진고유한인터넷주소를영어약자로무엇이라하는가",
+      "answer_norm": "url",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:46:23",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 85,
+      "question": "세계에서 면적이 가장 넓은 나라이자 아시아와 유럽에 걸쳐 있는 국가는?",
+      "choices": [
+        "캐나다",
+        "미국",
+        "중국",
+        "러시아"
+      ],
+      "answer_index": 3,
+      "explanation": "러시아는 동유럽과 북아시아에 걸쳐 있는 세계에서 가장 영토가 넓은 국가입니다.",
+      "difficulty": "normal",
+      "category": "지리",
+      "question_norm": "세계에서면적이가장넓은나라이자아시아와유럽에걸쳐있는국가는",
+      "answer_norm": "러시아",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:46:48",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 86,
+      "question": "조선 후기의 화가로, 진경산수화풍을 개척하여 금강산 등을 실감 나게 그린 화가는?",
+      "choices": [
+        "김홍도",
+        "신윤복",
+        "정선",
+        "장승업"
+      ],
+      "answer_index": 2,
+      "explanation": "겸재 정선은 우리 땅의 아름다움을 사실적으로 담아낸 진경산수화를 대성한 화가입니다.",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "question_norm": "조선후기의화가로진경산수화풍을개척하여금강산등을실감나게그린화가는",
+      "answer_norm": "정선",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:46:48",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 94,
+      "question": "아시아와 유럽 대륙 사이에 위치하며 세계에서 가장 큰 호수로 불리는 내륙의 바다는?",
+      "choices": [
+        "슈피리어호",
+        "카스피해",
+        "사해",
+        "바이칼호"
+      ],
+      "answer_index": 1,
+      "explanation": "카스피해는 이름은 바다이지만 세계에서 면적이 가장 큰 내륙 호수입니다.",
+      "difficulty": "normal",
+      "category": "지리",
+      "question_norm": "아시아와유럽대륙사이에위치하며세계에서가장큰호수로불리는내륙의바다는",
+      "answer_norm": "카스피해",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:47:14",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 95,
+      "question": "조선 후기 풍속화의 대가로, 길거리의 서민들의 일상을 해학적이고 사실적으로 그린 화가는?",
+      "choices": [
+        "김홍도",
+        "김정희",
+        "안견",
+        "신사임당"
+      ],
+      "answer_index": 0,
+      "explanation": "김홍도는 서민들의 소박하고 일상적인 삶을 생생하게 표현한 조선의 대표적 풍속화가입니다.",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "question_norm": "조선후기풍속화의대가로길거리의서민들의일상을해학적이고사실적으로그린화가는",
+      "answer_norm": "김홍도",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:47:14",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 98,
+      "question": "조선 시대에 억울한 일이 있는 백성이 왕에게 직접 억울함을 알리기 위해 치던 북의 이름은?",
+      "choices": [
+        "신문고",
+        "종묘",
+        "사직단",
+        "경회루"
+      ],
+      "answer_index": 0,
+      "explanation": "신문고는 조선 태종 때 궐 밖에 설치하여 백성들이 억울한 일을 알리도록 한 제도입니다.",
+      "difficulty": "normal",
+      "category": "역사",
+      "question_norm": "조선시대에억울한일이있는백성이왕에게직접억울함을알리기위해치던북의이름은",
+      "answer_norm": "신문고",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:47:40",
+      "used": 2,
+      "report_count": 1
+    },
+    {
+      "id": 99,
+      "question": "로미오와 줄리엣, 햄릿 등의 수많은 명작을 남긴 영국의 극작가이자 시인은 누구인가?",
+      "choices": [
+        "셰익스피어",
+        "빅토르 위고",
+        "괴테",
+        "단테"
+      ],
+      "answer_index": 0,
+      "explanation": "윌리엄 셰익스피어는 영국의 위대한 극작가로 세계문학사에 큰 발자취를 남겼습니다.",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "question_norm": "로미오와줄리엣햄릿등의수많은명작을남긴영국의극작가이자시인",
+      "answer_norm": "셰익스피어",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:47:40",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 100,
+      "question": "편지나 택배를 보낼 때 받는 사람의 주소와 이름 등을 적어 붙이는 종이를 무엇이라 하는가?",
+      "choices": [
+        "송장",
+        "차표",
+        "영수증",
+        "팸플릿"
+      ],
+      "answer_index": 0,
+      "explanation": "송장은 물품 배송 시 발송인과 수취인의 정보 및 물품의 내용 등을 기록하여 붙이는 전표입니다.",
+      "difficulty": "normal",
+      "category": "생활상식",
+      "question_norm": "편지나택배를보낼때받는사람의주소와이름등을적어붙이는종이를무엇이라하는가",
+      "answer_norm": "송장",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:47:40",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 101,
+      "question": "세계에서 면적이 가장 작으며 교황청이 위치한 독립 국가는 어디인가?",
+      "choices": [
+        "산마리노",
+        "리히텐슈타인",
+        "모나코",
+        "바티칸시국"
+      ],
+      "answer_index": 3,
+      "explanation": "바티칸시국은 로마 시내에 위치한 세계에서 가장 작은 독립 국가입니다.",
+      "difficulty": "normal",
+      "category": "지리",
+      "question_norm": "세계에서면적이가장작으며교황청이위치한독립국가",
+      "answer_norm": "바티칸시국",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:48:58",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 105,
+      "question": "일반적인 상대성 이론에서 중력이 강할수록 시간의 흐름이 느려지는 현상을 가리키는 용어는?",
+      "choices": [
+        "시간 지연",
+        "도플러 효과",
+        "광속 불변",
+        "터널링 효과"
+      ],
+      "answer_index": 0,
+      "explanation": "시간 지연은 중력이 강한 곳이나 속도가 빛의 속도에 가까울수록 시간이 느리게 가는 현상이다.",
+      "difficulty": "hard",
+      "category": "과학",
+      "question_norm": "일반적인상대성이론에서중력이강할수록시간의흐름이느려지는현상을가리키는용어는",
+      "answer_norm": "시간지연",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:49:27",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 106,
+      "question": "유럽 대륙에서 가장 긴 강으로 러시아를 거쳐 카스피해로 흘러 들어가는 강의 이름은?",
+      "choices": [
+        "다뉴브강",
+        "볼가강",
+        "센강",
+        "라인강"
+      ],
+      "answer_index": 1,
+      "explanation": "볼가강은 유럽에서 가장 긴 강으로 러시아의 중심부를 흘러 카스피해로 유입된다.",
+      "difficulty": "hard",
+      "category": "지리",
+      "question_norm": "유럽대륙에서가장긴강으로러시아를거쳐카스피해로흘러들어가는강의이름은",
+      "answer_norm": "볼가강",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:49:27",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 107,
+      "question": "18세기 독일 문학을 대표하며 인간의 구원과 영혼의 구제를 다룬 괴테의 평생에 걸친 대작 희곡은?",
+      "choices": [
+        "빌헬름 마이스터",
+        "파우스트",
+        "젊은 베르테르의 슬픔",
+        "군더로"
+      ],
+      "answer_index": 1,
+      "explanation": "파우스트는 요한 볼프강 폰 괴테가 말년까지 집필한 독일 문학의 최고 명작 중 하나이다.",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "question_norm": "18세기독일문학을대표하며인간의구원과영혼의구제를다룬괴테의평생에걸친대작희곡은",
+      "answer_norm": "파우스트",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:49:27",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 108,
+      "question": "테니스 경기에서 한 선수가 게임을 하나도 빼앗기지 않고 승리하는 것을 뜻하는 용어는?",
+      "choices": [
+        "에이스",
+        "러브",
+        "베이글",
+        "듀스"
+      ],
+      "answer_index": 2,
+      "explanation": "테니스에서 한 세트를 6대 0으로 이길 때 모양이 0을 닮아 베이글이라고 부른다.",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "question_norm": "테니스경기에서한선수가게임을하나도빼앗기지않고승리하는것을뜻하는용어는",
+      "answer_norm": "베이글",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:49:27",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 109,
+      "question": "마라톤 경기에서 30킬로미터 지점을 통과할 때 겪게 되는 극심한 탈진과 피로 상태를 뜻하는 말은?",
+      "choices": [
+        "데드포인트",
+        "카운터",
+        "러너스하이",
+        "월"
+      ],
+      "answer_index": 3,
+      "explanation": "마라톤의 벽(Wall)은 30km 지점에서 체력이 고갈되며 겪는 극심한 한계를 뜻한다.",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "question_norm": "마라톤경기에서30킬로미터지점을통과할때겪게되는극심한탈진과피로상태를뜻하는말은",
+      "answer_norm": "월",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:49:27",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 111,
+      "question": "남극 대륙에서 가장 높으며 거대한 빙하 속에 우뚝 솟아 있는 최고봉의 이름은 무엇인가?",
+      "choices": [
+        "몽블랑",
+        "아콩카과",
+        "빈슨매시프",
+        "엘브루스"
+      ],
+      "answer_index": 2,
+      "explanation": "빈슨매시프는 엘스워스 산맥에 위치한 남극 대륙 최고봉입니다.",
+      "difficulty": "hard",
+      "category": "지리",
+      "question_norm": "남극대륙에서가장높으며거대한빙하속에우뚝솟아있는최고봉의이름",
+      "answer_norm": "빈슨매시프",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:49:54",
+      "used": 2,
+      "report_count": 1
+    },
+    {
+      "id": 113,
+      "question": "물리학에서 물체의 회전 운동 상태를 나타내는 물리량으로 각속도에 관성모멘트를 곱한 값은?",
+      "choices": [
+        "충격량",
+        "각운동량",
+        "위치에너지",
+        "운동량"
+      ],
+      "answer_index": 1,
+      "explanation": "각운동량은 회전하는 물체의 회전 운동의 양을 나타내는 보존되는 물리량입니다.",
+      "difficulty": "hard",
+      "category": "생활상식",
+      "question_norm": "물리학에서물체의회전운동상태를나타내는물리량으로각속도에관성모멘트를곱한값은",
+      "answer_norm": "각운동량",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:50:32",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 114,
+      "question": "발해를 건국하여 대조영이 왕위에 오른 후 사용한 독자적 연호의 이름은?",
+      "choices": [
+        "대흥",
+        "인안",
+        "건흥",
+        "천통"
+      ],
+      "answer_index": 3,
+      "explanation": "대조영은 발해를 세운 후 천통이라는 독자적 연호를 사용하여 자주성을 드러냈습니다.",
+      "difficulty": "hard",
+      "category": "역사",
+      "question_norm": "발해를건국하여대조영이왕위에오른후사용한독자적연호의이름은",
+      "answer_norm": "천통",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:50:58",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 115,
+      "question": "17세기 바니타스 정물화에서 인간의 덧없음을 상징하기 위해 자주 등장하는 소재가 아닌 것은?",
+      "choices": [
+        "해골",
+        "꺼져가는 촛불",
+        "싱싱한 장미",
+        "모래시계"
+      ],
+      "answer_index": 2,
+      "explanation": "바니타스 미술은 인생의 헛됨을 경고하기 위해 해골이나 촛불처럼 죽음과 소멸을 상징하는 소재를 썼습니다.",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "question_norm": "17세기바니타스정물화에서인간의덧없음을상징하기위해자주등장하는소재가아닌것은",
+      "answer_norm": "싱싱한장미",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:50:59",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 116,
+      "question": "지구상의 두 지점 사이를 가장 짧은 거리로 연결하는 구면 위의 선을 무엇이라 하는가?",
+      "choices": [
+        "대권",
+        "점선",
+        "위선",
+        "등치선"
+      ],
+      "answer_index": 0,
+      "explanation": "대권은 지구의 중심을 지나는 평면과 구면이 만나 생기는 원으로 최단 거리를 나타냅니다.",
+      "difficulty": "hard",
+      "category": "생활상식",
+      "question_norm": "지구상의두지점사이를가장짧은거리로연결하는구면위의선을무엇이라하는가",
+      "answer_norm": "대권",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:50:59",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 117,
+      "question": "원자핵 주위를 도는 전자의 에너지 준위가 연속적이턴가 불연속적인가에 대한 힌트를 준 모형은?",
+      "choices": [
+        "돌턴 모형",
+        "보어 모형",
+        "톰슨 모형",
+        "러더퍼드 모형"
+      ],
+      "answer_index": 1,
+      "explanation": "보어는 양자화된 궤도를 도는 수소 원자 모형을 제안하여 전자의 에너지 준위 불연속성을 설명했습니다.",
+      "difficulty": "hard",
+      "category": "과학",
+      "question_norm": "원자핵주위를도는전자의에너지준위가연속적이턴가불연속적인가에대한힌트를준모형은",
+      "answer_norm": "보어모형",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:51:24",
+      "used": 3,
+      "report_count": 0
+    },
+    {
+      "id": 118,
+      "question": "북아메리카 대륙의 오대호 중 유일하게 완전히 미국 영토 내에만 속해 있는 호수의 이름은?",
+      "choices": [
+        "미시간호",
+        "온타리오호",
+        "슈피리어호",
+        "휴런호"
+      ],
+      "answer_index": 0,
+      "explanation": "미시간호는 오대호 가운데 유일하게 국경선에 걸치지 않고 미국 영토 안에만 완전히 포함됩니다.",
+      "difficulty": "hard",
+      "category": "지리",
+      "question_norm": "북아메리카대륙의오대호중유일하게완전히미국영토내에만속해있는호수의이름은",
+      "answer_norm": "미시간호",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:51:24",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 120,
+      "question": "조정 경기에서 배의 방향을 조종하고 전체 선수들의 박자와 호흡을 맞추는 역할을 하는 사람은?",
+      "choices": [
+        "코디네이터",
+        "타이머",
+        "콕스",
+        "스트로크"
+      ],
+      "answer_index": 2,
+      "explanation": "콕스(Coxswain)는 노를 젓지 않고 배의 뒤편에 앉아 키를 잡고 전체 크루의 리듬을 지휘합니다.",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "question_norm": "조정경기에서배의방향을조종하고전체선수들의박자와호흡을맞추는역할을하는사람은",
+      "answer_norm": "콕스",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:51:24",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 122,
+      "question": "식물의 학명이나 분류 체계에서 생물종을 나타낼 때 속명 뒤에 붙이는 두 번째 이름을 뜻하는 말은?",
+      "choices": [
+        "목명",
+        "과명",
+        "계명",
+        "종소명"
+      ],
+      "answer_index": 3,
+      "explanation": "이명법에 따른 학명 표기에서 속명 뒤에 오는 두 번째 단어를 종소명이라고 부릅니다.",
+      "difficulty": "hard",
+      "category": "생활상식",
+      "question_norm": "식물의학명이나분류체계에서생물종을나타낼때속명뒤에붙이는두번째이름을뜻하는말은",
+      "answer_norm": "종소명",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:51:24",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 130,
+      "question": "18세기 독일에서 시작되어 질풍노도(Sturm und Drang) 운동의 이름이 유래하게 된 원작 희곡의 작가는?",
+      "choices": [
+        "요한 볼프강 폰 괴테",
+        "프리드리히 클링거",
+        "프리드리히 실러",
+        "고트홀트 에프라임 레싱"
+      ],
+      "answer_index": 1,
+      "explanation": "질풍노도 운동의 명칭은 프리드리히 클링거가 지은 동명의 희곡 '질풍노도'에서 유래하였다.",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "question_norm": "18세기독일에서시작되어질풍노도sturmunddrang운동의이름이유래하게된원작희곡의작가는",
+      "answer_norm": "프리드리히클링거",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-10 14:52:16",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 132,
+      "question": "축구 경기에서 한 선수가 반칙을 범했을 때 주심이 경고의 의미로 꺼내어 보이는 카드의 색상은?",
+      "choices": [
+        "초록색",
+        "노란색",
+        "파란색",
+        "흰색"
+      ],
+      "answer_index": 1,
+      "explanation": "축구 경기에서 주심은 경고를 줄 때 노란색 카드를, 퇴장을 명할 때 빨간색 카드를 사용합니다.",
+      "difficulty": "easy",
+      "category": "스포츠",
+      "question_norm": "축구경기에서한선수가반칙을범했을때주심이경고의의미로꺼내어보이는카드의색상은",
+      "answer_norm": "노란색",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:03:48",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 133,
+      "question": "고려 시대에 거란의 3차 침입 당시 강감찬 장군이 대승을 거둔 전투의 이름은 무엇인가?",
+      "choices": [
+        "귀주대첩",
+        "황산벌전투",
+        "한산도대첩",
+        "살수대첩"
+      ],
+      "answer_index": 0,
+      "explanation": "귀주대첩은 고려 시대 강감찬 장군이 거란의 침략군을 크게 물리친 역사적인 전투이다.",
+      "difficulty": "normal",
+      "category": "역사",
+      "question_norm": "고려시대에거란의3차침입당시강감찬장군이대승을거둔전투의이름",
+      "answer_norm": "귀주대첩",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:13:29",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 134,
+      "question": "지구가 태양 주위를 공전하면서 생기는 현상이 아닌 것은?",
+      "choices": [
+        "별들의 연주 시차",
+        "계절의 변화",
+        "황도 12궁의 이동",
+        "낮과 밤의 교차"
+      ],
+      "answer_index": 3,
+      "explanation": "낮과 밤의 교차는 지구가 스스로 도는 자전 때문에 발생하는 현상이다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "지구가태양주위를공전하면서생기는현상이아닌것은",
+      "answer_norm": "낮과밤의교차",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:13:29",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 135,
+      "question": "사람의 몸에서 산소를 온몸의 세포로 운반하는 역할을 담당하는 혈구 세포는 무엇인가?",
+      "choices": [
+        "적혈구",
+        "백혈구",
+        "혈소판",
+        "림프구"
+      ],
+      "answer_index": 0,
+      "explanation": "적혈구는 헤모글로빈을 포함하고 있어 폐에서 흡수한 산소를 전신으로 운반한다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "사람의몸에서산소를온몸의세포로운반하는역할을담당하는혈구세포",
+      "answer_norm": "적혈구",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:13:29",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 136,
+      "question": "화학 반응이 일어날 때 열을 흡수하여 주변의 온도가 낮아지는 반응을 무엇이라고 부르는가?",
+      "choices": [
+        "흡열 반응",
+        "중화 반응",
+        "산화 반응",
+        "발열 반응"
+      ],
+      "answer_index": 0,
+      "explanation": "흡열 반응은 주변으로부터 열을 흡수하여 진행되는 화학 반응이다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "화학반응이일어날때열을흡수하여주변의온도가낮아지는반응을무엇이라고부르는가",
+      "answer_norm": "흡열반응",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:13:29",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 137,
+      "question": "야구 경기에서 투수가 타자를 상대로 스트라이크를 세 번 잡았을 때 선언되는 판정은?",
+      "choices": [
+        "스트라이크아웃",
+        "볼",
+        "아웃",
+        "파울"
+      ],
+      "answer_index": 0,
+      "explanation": "투수가 3개의 스트라이크를 던지면 타자는 스트라이크아웃으로 물러나게 된다.",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "question_norm": "야구경기에서투수가타자를상대로스트라이크를세번잡았을때선언되는판정은",
+      "answer_norm": "스트라이크아웃",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:13:29",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 138,
+      "question": "농구 경기에서 골대와 가까운 거리에서 수비를 피해 한 손으로 공을 가볍게 올려 넣는 슛은?",
+      "choices": [
+        "점프 슛",
+        "레이업 슛",
+        "훅 슛",
+        "덩크 슛"
+      ],
+      "answer_index": 1,
+      "explanation": "레이업 슛은 백보드를 이용하거나 가볍게 밀어 넣는 방식으로 골을 넣는 기술이다.",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "question_norm": "농구경기에서골대와가까운거리에서수비를피해한손으로공을가볍게올려넣는슛은",
+      "answer_norm": "레이업슛",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:13:29",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 139,
+      "question": "배구 경기에서 한 팀이 네트 너머로 공을 넘길 때 허용되는 최대 공격 타격 횟수는 몇 번인가?",
+      "choices": [
+        "2번",
+        "4번",
+        "1번",
+        "3번"
+      ],
+      "answer_index": 3,
+      "explanation": "배구는 한 팀이 최대 3번 안에 공을 상대 진영으로 넘겨야 하는 규칙이 있다.",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "question_norm": "배구경기에서한팀이네트너머로공을넘길때허용되는최대공격타격횟수",
+      "answer_norm": "3번",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:13:29",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 140,
+      "question": "볼링 경기에서 한 라운드에 공 한 번을 던져 모든 핀을 쓰러뜨렸을 때 부르는 용어는?",
+      "choices": [
+        "파울",
+        "스트라이크",
+        "스페어",
+        "거터"
+      ],
+      "answer_index": 1,
+      "explanation": "첫 번째 투구로 10개의 핀을 모두 쓰러뜨리면 스트라이크라고 한다.",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "question_norm": "볼링경기에서한라운드에공한번을던져모든핀을쓰러뜨렸을때부르는용어는",
+      "answer_norm": "스트라이크",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:13:29",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 141,
+      "question": "조선 시대에 임진왜란 중 이순신 장군이 거북선을 처음으로 실전 배치하여 대승을 거둔 첫 해전은?",
+      "choices": [
+        "사천해전",
+        "노량해전",
+        "명량대첩",
+        "한산도대첩"
+      ],
+      "answer_index": 0,
+      "explanation": "이순신 장군은 임진왜란 중 사천해전에서 거북선을 처음 실전 투입하여 왜선을 크게 격파했습니다.",
+      "difficulty": "normal",
+      "category": "역사",
+      "question_norm": "조선시대에임진왜란중이순신장군이거북선을처음으로실전배치하여대승을거둔첫해전은",
+      "answer_norm": "사천해전",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:13:57",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 142,
+      "question": "아프리카 대륙과 아시아 대륙을 인위적으로 연결하며 홍해와 지중해를 잇는 세계적인 운하는?",
+      "choices": [
+        "코린트 운하",
+        "수에즈 운하",
+        "파나마 운하",
+        "킬 운하"
+      ],
+      "answer_index": 1,
+      "explanation": "수에즈 운하는 이집트의 시나이반도 서쪽에 위치하여 지중해와 홍해를 연결하는 중요한 인공 해상 통로입니다.",
+      "difficulty": "normal",
+      "category": "지리",
+      "question_norm": "아프리카대륙과아시아대륙을인위적으로연결하며홍해와지중해를잇는세계적인운하는",
+      "answer_norm": "수에즈운하",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:13:57",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 143,
+      "question": "음식 조리 시 사용되는 식재료 중 쓴맛을 줄이고 단맛을 내기 위해 주로 첨가하는 당분의 주요 성분은?",
+      "choices": [
+        "탄산나트륨",
+        "구연산",
+        "자당",
+        "염화나트륨"
+      ],
+      "answer_index": 2,
+      "explanation": "설탕의 주성분인 자당(스위크로스)은 사탕수수나 사탕무에서 추출하는 대표적인 감미료입니다.",
+      "difficulty": "normal",
+      "category": "생활상식",
+      "question_norm": "음식조리시사용되는식재료중쓴맛을줄이고단맛을내기위해주로첨가하는당분의주요성분은",
+      "answer_norm": "자당",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:13:57",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 144,
+      "question": "컴퓨터 키보드에서 화면의 전체 내용을 그림 파일 형태로 복사하여 임시 기억 장치에 저장하는 키의 이름은?",
+      "choices": [
+        "프린트 스크린",
+        "캡스 락",
+        "백스페이스",
+        "스크롤 락"
+      ],
+      "answer_index": 0,
+      "explanation": "프린트 스크린 키는 현재 모니터 화면에 보이는 장면을 클립보드에 이미지로 캡처해 주는 기능 키입니다.",
+      "difficulty": "normal",
+      "category": "생활상식",
+      "question_norm": "컴퓨터키보드에서화면의전체내용을그림파일형태로복사하여임시기억장치에저장하는키의이름은",
+      "answer_norm": "프린트스크린",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:13:57",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 145,
+      "question": "지구의 대기권 중에서 오존층이 존재하여 태양의 자외선을 차단해 주는 층의 이름은 무엇인가?",
+      "choices": [
+        "열권",
+        "대류권",
+        "성층권",
+        "중간권"
+      ],
+      "answer_index": 2,
+      "explanation": "오존층은 지상 약 15~50km 사이에 위치한 성층권에 주로 분포하여 해로운 자외선을 흡수합니다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "지구의대기권중에서오존층이존재하여태양의자외선을차단해주는층의이름",
+      "answer_norm": "성층권",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:14:35",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 146,
+      "question": "근대 올림픽의 창시자로 불리며, 19세기 말 현대 올림픽 운동을 부활시킨 인물은?",
+      "choices": [
+        "피에르 드 쿠베르탱",
+        "장 아롱사",
+        "후안 안토니오 사마란치",
+        "토마스 바흐"
+      ],
+      "answer_index": 0,
+      "explanation": "프랑스의 역사학자이자 교육자인 쿠베르탱 남작이 1894년 국제올림픽위원회(IOC)를 창설하고 근대 올림픽을 부활시켰습니다.",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "question_norm": "근대올림픽의창시자로불리며19세기말현대올림픽운동을부활시킨인물은",
+      "answer_norm": "피에르드쿠베르탱",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:14:35",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 147,
+      "question": "빈센트 반 고흐가 생전에 그린 작품으로, 밤하늘의 소용돌이치는 별을 표현한 명화의 제목은?",
+      "choices": [
+        "게르니카",
+        "절규",
+        "별이 빛나는 밤",
+        "진주 귀걸이를 한 소녀"
+      ],
+      "answer_index": 2,
+      "explanation": "별이 빛나는 밤은 빈센트 반 고흐가 생레기의 요양원에 머물며 그린 대표적인 후기 인상주의 걸작입니다.",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "question_norm": "빈센트반고흐가생전에그린작품으로밤하늘의소용돌이치는별을표현한명화의제목은",
+      "answer_norm": "별이빛나는밤",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:15:27",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 148,
+      "question": "고려 시대 몽골의 침입에 대항하여 민족의 문화유산인 초조대장경을 보관하다가 소실된 사찰은?",
+      "choices": [
+        "부석사",
+        "범어사",
+        "부인사",
+        "봉은사"
+      ],
+      "answer_index": 2,
+      "explanation": "대구 팔공산에 위치한 부인사는 고려 시대 초조대장경을 보관하던 곳이었으나 몽골 침입 때 불타 소실되었습니다.",
+      "difficulty": "hard",
+      "category": "역사",
+      "question_norm": "고려시대몽골의침입에대항하여민족의문화유산인초조대장경을보관하다가소실된사찰은",
+      "answer_norm": "부인사",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:18:31",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 149,
+      "question": "남아메리카 대륙 내륙에 위치한 내륙국으로, 바다와 접해 있지 않으며 영토의 대부분이 열대 밀림과 초원으로 이루어진 나라는?",
+      "choices": [
+        "가이아나",
+        "우루과이",
+        "수리남",
+        "파라과이"
+      ],
+      "answer_index": 3,
+      "explanation": "파라과이는 볼리비아와 함께 남아메리카 대륙에 단 둘뿐인 바다와 접하지 않은 내륙국입니다.",
+      "difficulty": "hard",
+      "category": "지리",
+      "question_norm": "남아메리카대륙내륙에위치한내륙국으로바다와접해있지않으며영토의대부분이열대밀림과초원으로이루어진나라는",
+      "answer_norm": "파라과이",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:18:32",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 150,
+      "question": "인쇄 및 출판 분야에서 활자의 크기를 나타내는 단위로, 1인치의 72분의 1에 해당하는 길이는 무엇인가?",
+      "choices": [
+        "큐빗",
+        "파이카",
+        "포인트",
+        "디디"
+      ],
+      "answer_index": 2,
+      "explanation": "포인트(pt)는 타이포그래피와 인쇄물에서 활자의 크기를 측정하기 위해 사용하는 표준 기본 단위입니다.",
+      "difficulty": "hard",
+      "category": "생활상식",
+      "question_norm": "인쇄및출판분야에서활자의크기를나타내는단위로1인치의72분의1에해당하는길이",
+      "answer_norm": "포인트",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:18:32",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 151,
+      "question": "신라 시대 진흥왕이 영토 확장을 기념하고 순행한 지역에 세운 네 개의 순수비 중, 북한산비와 함께 현존하는 비석이 아닌 것은?",
+      "choices": [
+        "황초령비",
+        "창녕비",
+        "마운령비",
+        "평양성비"
+      ],
+      "answer_index": 3,
+      "explanation": "진흥왕 순수비는 북한산비, 창녕비, 황초령비, 마운령비의 네 가지가 전해지며 평양성비는 여기에 포함되지 않습니다.",
+      "difficulty": "hard",
+      "category": "역사",
+      "question_norm": "신라시대진흥왕이영토확장을기념하고순행한지역에세운네개의순수비중북한산비와함께현존하는비석이아닌것은",
+      "answer_norm": "평양성비",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:19:35",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 152,
+      "question": "국제 단위계(SI)에서 물질의 양을 나타내는 기본 단위로, 아보가드로 수만큼의 입자를 포함하는 단위는?",
+      "choices": [
+        "켈빈",
+        "칸델라",
+        "암페어",
+        "몰"
+      ],
+      "answer_index": 3,
+      "explanation": "몰(mol)은 화학에서 원자, 분자 등의 입자 수를 나타낼 때 사용하는 물질량의 국제표준 단위입니다.",
+      "difficulty": "hard",
+      "category": "생활상식",
+      "question_norm": "국제단위계si에서물질의양을나타내는기본단위로아보가드로수만큼의입자를포함하는단위는",
+      "answer_norm": "몰",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.8-flash",
+      "created_at": "2026-12-11 09:19:35",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 153,
+      "question": "남아메리카 안데스산맥 해발 약 3,812m에 위치하며 페루와 볼리비아 국경에 걸쳐 있는 세계 최고 고도의 가항호는?",
+      "choices": [
+        "마라카이보호",
+        "티티카카호",
+        "포오포호",
+        "니카라과호"
+      ],
+      "answer_index": 1,
+      "explanation": "티티카카호는 대형 선박이 항해할 수 있는 호수 중에서 해발 고도가 가장 높은 곳에 위치합니다.",
+      "difficulty": "normal",
+      "category": "지리",
+      "question_norm": "남아메리카안데스산맥해발약3812m에위치하며페루와볼리비아국경에걸쳐있는세계최고고도의가항호는",
+      "answer_norm": "티티카카호",
+      "model": "gemini-3.8-flash",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:48",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 154,
+      "question": "한국의 전통 도량형에서 귀금속이나 한약재의 무게를 측정할 때 쓰는 단위로, 3.75g에 해당하는 것은?",
+      "choices": [
+        "냥",
+        "푼",
+        "근",
+        "돈"
+      ],
+      "answer_index": 3,
+      "explanation": "전통 무게 단위에서 1돈은 3.75g이며, 10돈이 모여 1냥(37.5g)이 됩니다.",
+      "difficulty": "normal",
+      "category": "생활상식",
+      "question_norm": "한국의전통도량형에서귀금속이나한약재의무게를측정할때쓰는단위로375g에해당하는것은",
+      "answer_norm": "돈",
+      "model": "gemini-3.8-flash",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:48",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 155,
+      "question": "고려 시대 거란의 1차 침입 당시 외교적 담판을 통해 강동 6주를 획득한 문신은 누구인가?",
+      "choices": [
+        "서견",
+        "강감찬",
+        "서희",
+        "윤관"
+      ],
+      "answer_index": 2,
+      "explanation": "서희는 거란의 장수 소손녕과 담판을 벌여 혈맹을 맺고 압록강 동쪽의 땅을 확보했습니다.",
+      "difficulty": "normal",
+      "category": "역사",
+      "question_norm": "고려시대거란의1차침입당시외교적담판을통해강동6주를획득한문신",
+      "answer_norm": "서희",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 156,
+      "question": "17세기 네덜란드 화가 요하네스 베르메르의 대표작으로 터번을 두른 신비로운 소녀가 등장하는 그림은?",
+      "choices": [
+        "진주 귀걸이를 한 소녀",
+        "우유를 따르는 여인",
+        "야경",
+        "아테네 학당"
+      ],
+      "answer_index": 0,
+      "explanation": "진주 귀걸이를 한 소녀는 북유럽의 모나리자라고 불리며 베르메르의 대표적인 명작입니다.",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "question_norm": "17세기네덜란드화가요하네스베르메르의대표작으로터번을두른신비로운소녀가등장하는그림은",
+      "answer_norm": "진주귀걸이를한소녀",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 157,
+      "question": "지구 자기장이 태양풍의 하전 입자와 반응하여 극지방 상공에서 빛을 내는 대기 현상은?",
+      "choices": [
+        "신기루",
+        "유성우",
+        "오로라",
+        "일식"
+      ],
+      "answer_index": 2,
+      "explanation": "오로라는 고위도 지역의 밤하늘에서 관찰되는 아름다운 빛의 커튼 현상입니다.",
+      "difficulty": "normal",
+      "category": "생활상식",
+      "question_norm": "지구자기장이태양풍의하전입자와반응하여극지방상공에서빛을내는대기현상은",
+      "answer_norm": "오로라",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 158,
+      "question": "빛의 속도로 이동할 때 시간이 느려지는 현상을 설명하는 아인슈타인의 이론은?",
+      "choices": [
+        "만유인력법칙",
+        "양자역학",
+        "특수상대성이론",
+        "열역학법칙"
+      ],
+      "answer_index": 2,
+      "explanation": "특수상대성이론에 따르면 속도가 빛의 속도에 가까워질수록 시간은 느리게 흘러갑니다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "빛의속도로이동할때시간이느려지는현상을설명하는아인슈타인의이론은",
+      "answer_norm": "특수상대성이론",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 159,
+      "question": "남북 아메리카를 연결하는 좁은 땅의 지형을 뜻하는 지리학적 용어는?",
+      "choices": [
+        "협만",
+        "지협",
+        "해협",
+        "반도"
+      ],
+      "answer_index": 1,
+      "explanation": "지협은 양쪽의 바다로 둘러싸인 좁고 긴 형태의 육지로 파나마 지협이 대표적입니다.",
+      "difficulty": "normal",
+      "category": "지리",
+      "question_norm": "남북아메리카를연결하는좁은땅의지형을뜻하는지리학적용어는",
+      "answer_norm": "지협",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 160,
+      "question": "이탈리아의 시인 단테가 사후 세계인 지옥, 연옥, 천국을 여행한 기록을 담은 서사시는?",
+      "choices": [
+        "군주론",
+        "오디세이아",
+        "일리아스",
+        "신곡"
+      ],
+      "answer_index": 3,
+      "explanation": "단테의 '신곡'은 중세 유럽의 우주관과 사상을 집대성한 문학 걸작입니다.",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "question_norm": "이탈리아의시인단테가사후세계인지옥연옥천국을여행한기록을담은서사시는",
+      "answer_norm": "신곡",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 161,
+      "question": "체스 경기에서 왕이 상대의 공격에 노출되어 피할 수 없는 상태를 일컫는 용어는?",
+      "choices": [
+        "세트포인트",
+        "더블폴트",
+        "슬램덩크",
+        "체크메이트"
+      ],
+      "answer_index": 3,
+      "explanation": "체크메이트는 상대의 왕을 완전히 포위하여 다음 수에 피할 수 없게 만든 상태입니다.",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "question_norm": "체스경기에서왕이상대의공격에노출되어피할수없는상태를일컫는용어는",
+      "answer_norm": "체크메이트",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 162,
+      "question": "컴퓨터 네트워크에서 서로 다른 컴퓨터 간에 데이터를 주고받기 위해 사용하는 표준 통신 규약을 뜻하는 말은?",
+      "choices": [
+        "프로토콜",
+        "컴파일러",
+        "데이터베이스",
+        "알고리즘"
+      ],
+      "answer_index": 0,
+      "explanation": "프로토콜은 컴퓨터 간 통신을 원활하게 수행하기 위해 정해 놓은 약속이자 규약입니다.",
+      "difficulty": "normal",
+      "category": "생활상식",
+      "question_norm": "컴퓨터네트워크에서서로다른컴퓨터간에데이터를주고받기위해사용하는표준통신규약을뜻하는말은",
+      "answer_norm": "프로토콜",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 163,
+      "question": "음식의 맛을 돋우기 위해 첨가하는 감칠맛의 주요 성분으로 단백질을 이루는 아미노산의 일종은?",
+      "choices": [
+        "젖산",
+        "구연산",
+        "아스코르브산",
+        "글루탐산"
+      ],
+      "answer_index": 3,
+      "explanation": "글루탐산은 대표적인 아미노산 중 하나로 다시마 등에 풍부하며 감칠맛을 내는 성분입니다.",
+      "difficulty": "normal",
+      "category": "생활상식",
+      "question_norm": "음식의맛을돋우기위해첨가하는감칠맛의주요성분으로단백질을이루는아미노산의일종은",
+      "answer_norm": "글루탐산",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 164,
+      "question": "양자역학에서 입자의 위치와 운동량을 동시에 정확히 측정하는 것이 불가능하다는 원리는?",
+      "choices": [
+        "불확정성 원리",
+        "중첩 원리",
+        "상대성 원리",
+        "파울리 배타 원리"
+      ],
+      "answer_index": 0,
+      "explanation": "하이젠베르크가 제시한 불확정성 원리는 미시 세계의 본질적 한계를 나타냅니다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "양자역학에서입자의위치와운동량을동시에정확히측정하는것이불가능하다는원리는",
+      "answer_norm": "불확정성원리",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 165,
+      "question": "세계에서 가장 깊은 해저 협곡으로 태평양 서부 마리아나 해구에 위치한 가장 깊은 곳은?",
+      "choices": [
+        "통가 해연",
+        "필리핀 해연",
+        "챌린저 해연",
+        "케르마덱 해연"
+      ],
+      "answer_index": 2,
+      "explanation": "마리아나 해구 내의 챌린저 해연은 지구상에서 바다가 가장 깊은 지점입니다.",
+      "difficulty": "normal",
+      "category": "지리",
+      "question_norm": "세계에서가장깊은해저협곡으로태평양서부마리아나해구에위치한가장깊은곳은",
+      "answer_norm": "챌린저해연",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 166,
+      "question": "아프리카 대륙 동부에서 지각이 갈라져 거대한 골짜기를 형성한 대규모 지대 명칭은?",
+      "choices": [
+        "그랜드 캐니언",
+        "바이칼 열곡대",
+        "동아프리카 지구대",
+        "라인 지溝帶"
+      ],
+      "answer_index": 2,
+      "explanation": "동아프리카 지구대는 판의 발산 경계로 거대한 협곡과 호수들이 발달해 있습니다.",
+      "difficulty": "normal",
+      "category": "지리",
+      "question_norm": "아프리카대륙동부에서지각이갈라져거대한골짜기를형성한대규모지대명칭은",
+      "answer_norm": "동아프리카지구대",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 167,
+      "question": "골프에서 규정 타수보다 3타 적게 홀을 마무리하는 것을 가리키는 전문 용어는?",
+      "choices": [
+        "보기",
+        "이글",
+        "알바트로스",
+        "버디"
+      ],
+      "answer_index": 2,
+      "explanation": "알바트로스는 파 5 홀에서 2타 만에 공을 홀에 넣는 매우 드문 기록입니다.",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "question_norm": "골프에서규정타수보다3타적게홀을마무리하는것을가리키는전문용어는",
+      "answer_norm": "알바트로스",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 168,
+      "question": "물리학에서 전자기 유도 현상을 발견하여 발전기의 기초를 마련한 영국의 과학자는?",
+      "choices": [
+        "제임스 맥스웰",
+        "알베르트 아인슈타인",
+        "마이클 패러데이",
+        "아이작 뉴턴"
+      ],
+      "answer_index": 2,
+      "explanation": "패러데이는 자기장의 변화가 전류를 유도한다는 전자기 유도 법칙을 발견했습니다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "물리학에서전자기유도현상을발견하여발전기의기초를마련한영국의과학자는",
+      "answer_norm": "마이클패러데이",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 169,
+      "question": "조선 세조 때 확립되어 성종 대에 완성된 조선의 기본 법전으로, 국가 운영의 기틀이 된 법의 이름은?",
+      "choices": [
+        "경국대전",
+        "경국지대",
+        "대전회통",
+        "속대전"
+      ],
+      "answer_index": 0,
+      "explanation": "경국대전은 조선의 통치 체제를 완성한 최고 법전으로 세조 때 편찬을 시작해 성종 때 완성되었습니다.",
+      "difficulty": "normal",
+      "category": "역사",
+      "question_norm": "조선세조때확립되어성종대에완성된조선의기본법전으로국가운영의기틀이된법의이름은",
+      "answer_norm": "경국대전",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 170,
+      "question": "1894년 갑오개혁 당시 기존의 전통적인 관제와 과거제를 개혁하기 위해 설치된 최고 입법 및 정책 심의 기관은?",
+      "choices": [
+        "통리기무아문",
+        "군국기무처",
+        "교정청",
+        "중추원"
+      ],
+      "answer_index": 1,
+      "explanation": "군국기무처는 제1차 갑오개혁을 주도하며 조선의 정치·사회적 제도 개혁을 단행한 초정부적 합좌 기관입니다.",
+      "difficulty": "normal",
+      "category": "역사",
+      "question_norm": "1894년갑오개혁당시기존의전통적인관제와과거제를개혁하기위해설치된최고입법및정책심의기관은",
+      "answer_norm": "군국기무처",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 171,
+      "question": "우주 배경 복사가 발견되면서 대폭발 우주론의 결정적 증거가 되었는데, 이 복사가 주로 관측되는 전자기파 영역은?",
+      "choices": [
+        "마이크로파",
+        "자외선",
+        "X선",
+        "가시광선"
+      ],
+      "answer_index": 0,
+      "explanation": "우주 배경 복사는 온도가 약 2.7K인 절대흑체 복사로 주로 마이크로파 영역에서 관측됩니다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "우주배경복사가발견되면서대폭발우주론의결정적증거가되었는데이복사가주로관측되는전자기파영역은",
+      "answer_norm": "마이크로파",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 172,
+      "question": "고대 그리스의 극작가 소포클레스의 비극 작품으로, 왕이 자신의 운명을 피하려다 아버지를 살해하고 어머니와 결혼하게 되는 비극은?",
+      "choices": [
+        "오이디푸스 왕",
+        "아가멤논",
+        "프로메테우스",
+        "메데아"
+      ],
+      "answer_index": 0,
+      "explanation": "오이디푸스 왕은 신탁의 운명을 거부하려 발버둥 치다 오히려 그 운명에 얽매여 비극을 맞는 대표적 비극 작품입니다.",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "question_norm": "고대그리스의극작가소포클레스의비극작품으로왕이자신의운명을피하려다아버지를살해하고어머니와결혼하게되는비극은",
+      "answer_norm": "오이디푸스왕",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 173,
+      "question": "축구 경기에서 주심이 선수를 퇴장시킬 때 꺼내어 보이는 카드의 색상은?",
+      "choices": [
+        "파란색",
+        "빨간색",
+        "노란색",
+        "초록색"
+      ],
+      "answer_index": 1,
+      "explanation": "축구에서 경고는 노란색 카드, 퇴장은 빨간색 카드를 사용해 지시합니다.",
+      "difficulty": "easy",
+      "category": "스포츠",
+      "question_norm": "축구경기에서주심이선수를퇴장시킬때꺼내어보이는카드의색상은",
+      "answer_norm": "빨간색",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 174,
+      "question": "지구상의 모든 물체를 아래로 끌어당기는 힘을 무엇이라고 부르는가?",
+      "choices": [
+        "부력",
+        "마찰력",
+        "중력",
+        "원심력"
+      ],
+      "answer_index": 2,
+      "explanation": "중력은 질량을 가진 두 물체 사이에 서로 끌어당기는 힘으로 지구 중심 방향으로 작용합니다.",
+      "difficulty": "easy",
+      "category": "과학",
+      "question_norm": "지구상의모든물체를아래로끌어당기는힘을무엇이라고부르는가",
+      "answer_norm": "중력",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 175,
+      "question": "사람의 호흡 기관 중 체내로 산소를 흡수하고 이산화탄소를 배출하는 주된 기관은?",
+      "choices": [
+        "위",
+        "폐",
+        "간",
+        "콩팥"
+      ],
+      "answer_index": 1,
+      "explanation": "폐는 흉강 내에 위치하며 공기 중의 산소를 혈액으로 받아들이고 이산화탄소를 몸밖으로 내보냅니다.",
+      "difficulty": "easy",
+      "category": "과학",
+      "question_norm": "사람의호흡기관중체내로산소를흡수하고이산화탄소를배출하는주된기관은",
+      "answer_norm": "폐",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:49",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 176,
+      "question": "올림픽 경기 중 맨몸으로 헤엄쳐 가장 빠른 기록을 겨루는 종목의 총칭은?",
+      "choices": [
+        "수구",
+        "수영",
+        "조정",
+        "다이빙"
+      ],
+      "answer_index": 1,
+      "explanation": "수영은 물속에서 자유형, 배영, 평영, 접영 등의 영법으로 속도를 겨루는 대표적 종목입니다.",
+      "difficulty": "easy",
+      "category": "스포츠",
+      "question_norm": "올림픽경기중맨몸으로헤엄쳐가장빠른기록을겨루는종목의총칭은",
+      "answer_norm": "수영",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 177,
+      "question": "컴퓨터 키보드에서 화면의 글자를 지울 때 커서의 바로 앞 글자를 삭제하는 키는?",
+      "choices": [
+        "엔터키",
+        "스페이스바",
+        "백스페이스키",
+        "시프트키"
+      ],
+      "answer_index": 2,
+      "explanation": "백스페이스키는 타이핑된 글자 기준 바로 앞 문자를 지워주는 편집용 키입니다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "컴퓨터키보드에서화면의글자를지울때커서의바로앞글자를삭제하는키는",
+      "answer_norm": "백스페이스키",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 178,
+      "question": "음식을 조리할 때 열을 가하여 익히는 방법 중, 끓는 물이나 기름 없이 열기로 익히는 대표적 방식은?",
+      "choices": [
+        "데치기",
+        "구이",
+        "삶기",
+        "튀기기"
+      ],
+      "answer_index": 1,
+      "explanation": "구이는 불이나 전열 기구의 복사열을 이용하여 고기나 생선 등을 직접 익히는 조리법입니다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "음식을조리할때열을가하여익히는방법중끓는물이나기름없이열기로익히는대표적방식은",
+      "answer_norm": "구이",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 179,
+      "question": "1919년 3월 1일, 일본의 식민 통치에 항거하여 전 민족이 일어선 독립 만세 운동은 어떤 운동인가?",
+      "choices": [
+        "6월민주항쟁",
+        "광주학생항일운동",
+        "삼일운동",
+        "동학농민운동"
+      ],
+      "answer_index": 2,
+      "explanation": "3·1 운동은 1919년 3월 1일에 시작된 전 국민적인 평화적 독립 만세 운동입니다.",
+      "difficulty": "easy",
+      "category": "역사",
+      "question_norm": "1919년3월1일일본의식민통치에항거하여전민족이일어선독립만세운동은어떤운동",
+      "answer_norm": "삼일운동",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 180,
+      "question": "지구 주변을 공전하며 밤하늘에서 지구에서 가장 가까이 보이는 자연 천체는 무엇인가?",
+      "choices": [
+        "혜성",
+        "금성",
+        "달",
+        "화성"
+      ],
+      "answer_index": 2,
+      "explanation": "달은 지구의 유일한 자연 위성이며 지구에서 가장 가까운 천체입니다.",
+      "difficulty": "easy",
+      "category": "과학",
+      "question_norm": "지구주변을공전하며밤하늘에서지구에서가장가까이보이는자연천체",
+      "answer_norm": "달",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 181,
+      "question": "컴퓨터나 스마트폰을 사용하지 않을 때 전력 소비를 최소화하기 위해 대기 상태로 전환하는 기능은?",
+      "choices": [
+        "다운로드",
+        "로그아웃",
+        "절전모드",
+        "포맷"
+      ],
+      "answer_index": 2,
+      "explanation": "절전모드는 기기의 전력 소모를 줄이기 위해 사용하지 않는 부품의 전원을 아끼는 기능입니다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "컴퓨터나스마트폰을사용하지않을때전력소비를최소화하기위해대기상태로전환하는기능은",
+      "answer_norm": "절전모드",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 182,
+      "question": "19세기 러시아의 작곡가 차이콥스키의 3대 발레 음악에 속하지 않는 작품은?",
+      "choices": [
+        "불새",
+        "호두까기 인형",
+        "잠자는 숲속의 미녀",
+        "백조의 호수"
+      ],
+      "answer_index": 0,
+      "explanation": "불새는 차이콥스키가 아니라 러시아의 작곡가 스트라빈스키의 대표적인 발레 음악입니다.",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "question_norm": "19세기러시아의작곡가차이콥스키의3대발레음악에속하지않는작품은",
+      "answer_norm": "불새",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 183,
+      "question": "컬링 경기에서 스톤이 원의 중심에 더 가까이 가도록 얼음 바닥을 급격히 문지르는 행동은?",
+      "choices": [
+        "롤링",
+        "클리닝",
+        "브러싱",
+        "스위핑"
+      ],
+      "answer_index": 3,
+      "explanation": "스위핑은 브룸으로 빙판을 마찰시켜 스톤의 이동 속도를 늘리고 진로를 미세하게 조정하는 기술입니다.",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "question_norm": "컬링경기에서스톤이원의중심에더가까이가도록얼음바닥을급격히문지르는행동은",
+      "answer_norm": "스위핑",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 184,
+      "question": "아프리카 대륙과 아라비아반도 사이에 위치하며 세계에서 염도가 가장 높고 수온이 높은 바다의 이름은?",
+      "choices": [
+        "발트해",
+        "흑해",
+        "홍해",
+        "카스피해"
+      ],
+      "answer_index": 2,
+      "explanation": "홍해는 사막 기후 지역에 위치해 증발량이 많고 유입되는 큰 강이 없어 세계에서 염도가 매우 높은 바다입니다.",
+      "difficulty": "normal",
+      "category": "지리",
+      "question_norm": "아프리카대륙과아라비아반도사이에위치하며세계에서염도가가장높고수온이높은바다의이름은",
+      "answer_norm": "홍해",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 185,
+      "question": "배구 경기에서 후위 공격 선수가 네트 가까이에서 점프하여 상대 코트로 강하게 내리꽂는 타법이 아닌, 후위 공격 자체를 일컫는 정식 용어는?",
+      "choices": [
+        "이동공격",
+        "시간차공격",
+        "퀵오픈",
+        "백어택"
+      ],
+      "answer_index": 3,
+      "explanation": "후위 선수가 3미터 선 뒤에서 뛰어올라 공격하는 기술을 백어택이라고 부릅니다.",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "question_norm": "배구경기에서후위공격선수가네트가까이에서점프하여상대코트로강하게내리꽂는타법이아닌후위공격자체를일컫는정식용어는",
+      "answer_norm": "백어택",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 186,
+      "question": "물리학에서 열역학 제2법칙과 깊은 관련이 있으며, 고립계에서 무질서도가 증가하는 방향으로 작용하는 물리량은?",
+      "choices": [
+        "엔트로피",
+        "엔탈피",
+        "자유에너지",
+        "비열용량"
+      ],
+      "answer_index": 0,
+      "explanation": "엔트로피는 물질계의 무질서한 정도를 나타내는 물리량으로, 자연현상은 항상 엔트로피가 증가하는 방향으로 진행된다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "물리학에서열역학제2법칙과깊은관련이있으며고립계에서무질서도가증가하는방향으로작용하는물리량은",
+      "answer_norm": "엔트로피",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 187,
+      "question": "고대 그리스의 극작가 소포클레스의 비극 작품으로, 아버지와의 패륜과 어머니와의 결혼이라는 운명에 직면하는 주인공은?",
+      "choices": [
+        "오이디푸스",
+        "아킬레우스",
+        "아가멤논",
+        "오레스테스"
+      ],
+      "answer_index": 0,
+      "explanation": "오이디푸스 왕은 자신의 비극적인 운명을 피하려 애썼으나 예언대로 아버지와 어머니를 향한 비극을 완성하게 되는 인물이다.",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "question_norm": "고대그리스의극작가소포클레스의비극작품으로아버지와의패륜과어머니와의결혼이라는운명에직면하는주인공은",
+      "answer_norm": "오이디푸스",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 2,
+      "report_count": 0
+    },
+    {
+      "id": 188,
+      "question": "인간의 오감 중 혀를 통해 음식의 맛을 느끼는 감각 기관과 관련된 감각은?",
+      "choices": [
+        "촉각",
+        "미각",
+        "후각",
+        "시각"
+      ],
+      "answer_index": 1,
+      "explanation": "미각은 혀의 미뢰를 통해 단맛, 짠맛, 신맛, 쓴맛 등을 느끼는 감각이다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "인간의오감중혀를통해음식의맛을느끼는감각기관과관련된감각은",
+      "answer_norm": "미각",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 189,
+      "question": "운전면허 없이 탈 수 있으며 페달을 밟아 움직이는 가장 대중적인 두 바퀴 이동 수단은?",
+      "choices": [
+        "자전거",
+        "기차",
+        "자동차",
+        "오토바이"
+      ],
+      "answer_index": 0,
+      "explanation": "자전거는 사람의 힘으로 페달을 돌려 바퀴를 굴려 이동하는 대표적인 교통수단이다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "운전면허없이탈수있으며페달을밟아움직이는가장대중적인두바퀴이동수단은",
+      "answer_norm": "자전거",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 190,
+      "question": "고려 시대 몽골의 침략에 항전하기 위해 1236년에 초조대장경을 바탕으로 다시 제작을 시작하여 16년 만에 완성한 대장경은?",
+      "choices": [
+        "팔만대장경",
+        "초조대장경",
+        "교장",
+        "속장경"
+      ],
+      "answer_index": 0,
+      "explanation": "팔만대장경은 고려 고종 때 몽골의 침입을 부처의 힘으로 막고자 16년에 걸쳐 제작한 대장경입니다.",
+      "difficulty": "normal",
+      "category": "역사",
+      "question_norm": "고려시대몽골의침략에항전하기위해1236년에초조대장경을바탕으로다시제작을시작하여16년만에완성한대장경은",
+      "answer_norm": "팔만대장경",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 191,
+      "question": "신라 진흥왕이 한강 유역을 차지한 것을 기념하여 북한산 등에 세운 비석의 명칭은?",
+      "choices": [
+        "황초령비",
+        "순수비",
+        "마운령비",
+        "단양 신라 적성비"
+      ],
+      "answer_index": 1,
+      "explanation": "진흥왕은 영토를 확장한 후 이를 기념하고 백성을 위로하기 위해 여러 지역에 순수비를 건립했습니다.",
+      "difficulty": "normal",
+      "category": "역사",
+      "question_norm": "신라진흥왕이한강유역을차지한것을기념하여북한산등에세운비석의명칭은",
+      "answer_norm": "순수비",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 192,
+      "question": "일정한 온도에서 기체의 압력과 부피는 서로 반비례한다는 법칙을 정립한 과학자의 이름은?",
+      "choices": [
+        "보일",
+        "아르키메데스",
+        "파스칼",
+        "샤를"
+      ],
+      "answer_index": 0,
+      "explanation": "보일의 법칙은 일정한 온도에서 기체의 압력과 부피가 반비례 관계에 있음을 설명하는 법칙입니다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "일정한온도에서기체의압력과부피는서로반비례한다는법칙을정립한과학자의이름은",
+      "answer_norm": "보일",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 193,
+      "question": "태양계의 행성 중 자전축이 공전궤도면에 대해 거의 누워 있는 상태로 누워서 자전하는 특징을 가진 행성은?",
+      "choices": [
+        "천왕성",
+        "토성",
+        "해왕성",
+        "목성"
+      ],
+      "answer_index": 0,
+      "explanation": "천왕성은 자전축이 약 98도 가까이 누워 있어서 공전궤도면과 거의 평행을 이루며 자전합니다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "태양계의행성중자전축이공전궤도면에대해거의누워있는상태로누워서자전하는특징을가진행성은",
+      "answer_norm": "천왕성",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 1,
+      "report_count": 0
+    },
+    {
+      "id": 194,
+      "question": "아프리카 대륙의 동부에서 지각의 장력으로 인해 거대한 골짜기가 남북으로 길게 형성된 지형의 명칭은?",
+      "choices": [
+        "그랜드 캐니언",
+        "킬리만자로 분화구",
+        "칼라하리 분지",
+        "동아프리카 대지구대"
+      ],
+      "answer_index": 3,
+      "explanation": "동아프리카 대지구대는 판의 발산 경계에 의해 거대한 단층과 골짜기가 형성된 대표적인 지형입니다.",
+      "difficulty": "normal",
+      "category": "지리",
+      "question_norm": "아프리카대륙의동부에서지각의장력으로인해거대한골짜기가남북으로길게형성된지형의명칭은",
+      "answer_norm": "동아프리카대지구대",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 195,
+      "question": "19세기 후반 프랑스를 중심으로 빛과 색채의 변화를 포착하려 했던 화가들의 예술 운동으로, 대표 작가로 모네가 있는 미술 양식은?",
+      "choices": [
+        "입체파",
+        "인상주의",
+        "초현실주의",
+        "표현주의"
+      ],
+      "answer_index": 1,
+      "explanation": "인상주의는 빛에 따라 시시각각 변하는 자연의 색채와 인상을 화폭에 담으려 했던 19세기 미술 운동입니다.",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "question_norm": "19세기후반프랑스를중심으로빛과색채의변화를포착하려했던화가들의예술운동으로대표작가로모네가있는미술양식은",
+      "answer_norm": "인상주의",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 196,
+      "question": "근대 5종 경기에 포함되지 않는 스포츠 종목은 무엇인가?",
+      "choices": [
+        "사격",
+        "조정",
+        "펜싱",
+        "승마"
+      ],
+      "answer_index": 1,
+      "explanation": "근대 5종은 승마, 펜싱, 사격, 수영, 크로스컨트리 육상으로 구성되어 있으며 조정은 포함되지 않습니다.",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "question_norm": "근대5종경기에포함되지않는스포츠종목",
+      "answer_norm": "조정",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 197,
+      "question": "일반적인 고체 물질이 녹을 때 부피가 줄어들고 압력이 높아질수록 녹는점이 낮아지는 특수한 성질을 가진 물질은?",
+      "choices": [
+        "유리",
+        "구리",
+        "얼음",
+        "철"
+      ],
+      "answer_index": 2,
+      "explanation": "물(얼음)은 예외적으로 얼 때 부피가 팽창하며, 압력이 높아지면 녹는점이 낮아지는 독특한 물리적 성질을 가지고 있습니다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "일반적인고체물질이녹을때부피가줄어들고압력이높아질수록녹는점이낮아지는특수한성질을가진물질은",
+      "answer_norm": "얼음",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 198,
+      "question": "조선 시대 한양의 정궁인 경복궁의 정문으로, 임진왜란 때 소실되었다가 고종 때 흥선대원군이 재건한 문은?",
+      "choices": [
+        "흥인지문",
+        "돈의문",
+        "광화문",
+        "숙정문"
+      ],
+      "answer_index": 2,
+      "explanation": "광화문은 경복궁의 남쪽에 있는 정문으로 임진왜란 때 불탔으나 흥선대원군이 경복궁을 중건하면서 다시 세웠습니다.",
+      "difficulty": "normal",
+      "category": "역사",
+      "question_norm": "조선시대한양의정궁인경복궁의정문으로임진왜란때소실되었다가고종때흥선대원군이재건한문은",
+      "answer_norm": "광화문",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 199,
+      "question": "천체 관측에서 별의 밝기를 나타내는 등급 중, 지구에서 보았을 때 눈에 보이는 밝기를 뜻하는 용어는?",
+      "choices": [
+        "겉보기등급",
+        "절대광도",
+        "표면온도",
+        "절대등급"
+      ],
+      "answer_index": 0,
+      "explanation": "겉보기등급은 지구에서 관측한 별의 상대적인 밝기를 나타내며, 절대등급은 모든 별을 10파스텍 거리에 두었을 때의 밝기입니다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "천체관측에서별의밝기를나타내는등급중지구에서보았을때눈에보이는밝기를뜻하는용어는",
+      "answer_norm": "겉보기등급",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 200,
+      "question": "아프리카 대륙 동북부에 위치하며, 나일강의 하류에 자리 잡고 고대 문명의 발상지로 유명한 국가의 이름은?",
+      "choices": [
+        "에티오피아",
+        "수단",
+        "이집트",
+        "리비아"
+      ],
+      "answer_index": 2,
+      "explanation": "이집트는 아프리카 북동부에 위치하며 세계적인 대하인 나일강 유역을 따라 고대 문명이 발달한 나라입니다.",
+      "difficulty": "normal",
+      "category": "지리",
+      "question_norm": "아프리카대륙동북부에위치하며나일강의하류에자리잡고고대문명의발상지로유명한국가의이름은",
+      "answer_norm": "이집트",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 201,
+      "question": "탁구 경기에서 한 세트는 몇 점을 먼저 획득하는 선수가 승리하는가? (단, 듀스 상황 제외)",
+      "choices": [
+        "11점",
+        "15점",
+        "21점",
+        "25점"
+      ],
+      "answer_index": 0,
+      "explanation": "국제탁구연맹 규정에 따라 현대 탁구는 한 세트에 11점을 먼저 얻는 쪽이 승리합니다.",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "question_norm": "탁구경기에서한세트는몇점을먼저획득하는선수가승리하는가단듀스상황제외",
+      "answer_norm": "11점",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 202,
+      "question": "배드민턴 경기에서 서비스할 때 셔틀콕이 반드시 날아가야 하는 상대방의 대각선 방향 구역을 가리키는 말은?",
+      "choices": [
+        "서비스 코트",
+        "프런트 코트",
+        "백 코트",
+        "센터 코트"
+      ],
+      "answer_index": 0,
+      "explanation": "배드민턴에서 서브는 대각선 방향의 서비스 코트 안으로 셔틀콕이 떨어지도록 쳐야 합니다.",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "question_norm": "배드민턴경기에서서비스할때셔틀콕이반드시날아가야하는상대방의대각선방향구역을가리키는말은",
+      "answer_norm": "서비스코트",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": null,
+      "created_at": "2026-12-11 09:38:50",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 203,
+      "question": "고려 시대 삼별초가 강화도에서 진도로 거점을 옮긴 뒤 몽골에 대항하기 위해 새 왕으로 옹립한 고려 왕족은?",
+      "choices": [
+        "안경공 창",
+        "영녕공 준",
+        "혜종 왕무",
+        "승화후 온"
+      ],
+      "answer_index": 3,
+      "explanation": "삼별초는 1270년 진도로 이동한 후 원종의 친척인 승화후 온을 새 왕으로 추대하고 항전을 이어갔다.",
+      "difficulty": "hard",
+      "category": "역사",
+      "question_norm": "고려시대삼별초가강화도에서진도로거점을옮긴뒤몽골에대항하기위해새왕으로옹립한고려왕족은",
+      "answer_norm": "승화후온",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:46:27",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 204,
+      "question": "1648년 30년 전쟁을 종결짓고 유럽의 주권 국가 체제를 승인한 베스트팔렌 조약이 체결된 두 도시 중 하나는?",
+      "choices": [
+        "위트레흐트",
+        "아우크스부르크",
+        "겐트",
+        "뮌스터"
+      ],
+      "answer_index": 3,
+      "explanation": "베스트팔렌 조약은 1648년 신성로마제국의 뮌스터와 오스나브뤼크 두 도시에서 나누어 체결되었다.",
+      "difficulty": "hard",
+      "category": "역사",
+      "question_norm": "1648년30년전쟁을종결짓고유럽의주권국가체제를승인한베스트팔렌조약이체결된두도시중하나는",
+      "answer_norm": "뮌스터",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:46:27",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 205,
+      "question": "고려 광종 때 관료의 계급을 구분하기 위해 제정한 4색 공복 제도에서 최고 관품의 관원이 입던 옷의 색상은?",
+      "choices": [
+        "자색",
+        "단색",
+        "비색",
+        "녹색"
+      ],
+      "answer_index": 0,
+      "explanation": "광종 11년에 제정된 공복 제도에서 4품 이상의 최고 관품은 자색(자주색) 공복을 입었다.",
+      "difficulty": "hard",
+      "category": "역사",
+      "question_norm": "고려광종때관료의계급을구분하기위해제정한4색공복제도에서최고관품의관원이입던옷의색상은",
+      "answer_norm": "자색",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:46:27",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 206,
+      "question": "19세기 말 에테르의 존재를 부정하고 빛의 속도가 방향에 상관없이 일정함을 증명한 대표적인 물리 실험은?",
+      "choices": [
+        "데비슨·거머 실험",
+        "마이컬슨·몰리 실험",
+        "프랭크·헤르츠 실험",
+        "영의 이중슬릿 실험"
+      ],
+      "answer_index": 1,
+      "explanation": "마이컬슨과 몰리는 간섭계를 이용해 에테르의 밀림 현상을 측정하려 했으나 실패하여 광속 불변을 입증했다.",
+      "difficulty": "hard",
+      "category": "과학",
+      "question_norm": "19세기말에테르의존재를부정하고빛의속도가방향에상관없이일정함을증명한대표적인물리실험은",
+      "answer_norm": "마이컬슨몰리실험",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:46:27",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 207,
+      "question": "지질 시대 중 중생대를 3개의 기(紀)로 나눌 때 가장 먼저 시작된 시기는?",
+      "choices": [
+        "트라이아스기",
+        "쥐라기",
+        "백악기",
+        "캄브리아기"
+      ],
+      "answer_index": 0,
+      "explanation": "중생대는 트라이아스기, 쥐라기, 백악기의 순서로 진행되었다.",
+      "difficulty": "hard",
+      "category": "과학",
+      "question_norm": "지질시대중중생대를3개의기紀로나눌때가장먼저시작된시기는",
+      "answer_norm": "트라이아스기",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:46:27",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 208,
+      "question": "지구상에 존재하는 주권 국가의 수도 중 가장 남위(남쪽)에 위치한 도시의 이름은?",
+      "choices": [
+        "부에노스아이레스",
+        "산티아고",
+        "캔버라",
+        "웰링턴"
+      ],
+      "answer_index": 3,
+      "explanation": "뉴질랜드의 수도 웰링턴은 남위 약 41도에 위치하여 세계에서 가장 남쪽에 있는 국가 수도이다.",
+      "difficulty": "hard",
+      "category": "지리",
+      "question_norm": "지구상에존재하는주권국가의수도중가장남위남쪽에위치한도시의이름은",
+      "answer_norm": "웰링턴",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:46:27",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 209,
+      "question": "레오나르도 다빈치가 모나리자 등에서 경계선을 명확히 긋지 않고 안개처럼 부드럽게 처리한 미술 기법은?",
+      "choices": [
+        "키아로스쿠로",
+        "스푸마토",
+        "프레스코",
+        "템페라"
+      ],
+      "answer_index": 1,
+      "explanation": "스푸마토는 이탈리아어로 연기처럼 사라지다라는 뜻으로 윤곽선을 부드럽게 뭉개는 음영 기법이다.",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "question_norm": "레오나르도다빈치가모나리자등에서경계선을명확히긋지않고안개처럼부드럽게처리한미술기법은",
+      "answer_norm": "스푸마토",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:46:27",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 210,
+      "question": "야구에서 투수가 한 이닝 동안 공 9개만을 던져 삼진 3개로 이닝을 마치는 대기록을 뜻하는 용어는?",
+      "choices": [
+        "완봉승",
+        "퀄리티 스타트",
+        "이매큐레이트 이닝",
+        "노히트 노런"
+      ],
+      "answer_index": 2,
+      "explanation": "투수가 최소 투구 수인 9개의 공으로 삼진 3개를 잡아 이닝을 마치는 것을 이매큐레이트 이닝이라 한다.",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "question_norm": "야구에서투수가한이닝동안공9개만을던져삼진3개로이닝을마치는대기록을뜻하는용어는",
+      "answer_norm": "이매큐레이트이닝",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:46:27",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 211,
+      "question": "마라톤의 정식 코스 거리인 42.195km가 처음으로 적용되고 확정되는 계기가 된 올림픽 대회는?",
+      "choices": [
+        "1908년 런던 올림픽",
+        "1924년 파리 올림픽",
+        "1896년 아테네 올림픽",
+        "1912년 스톡홀름 올림픽"
+      ],
+      "answer_index": 0,
+      "explanation": "1908년 런던 올림픽에서 영국 왕실의 관람 편의를 위해 출발선과 결승선 거리를 맞춘 42.195km가 표준이 되었다.",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "question_norm": "마라톤의정식코스거리인42195km가처음으로적용되고확정되는계기가된올림픽대회는",
+      "answer_norm": "1908년런던올림픽",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:46:27",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 212,
+      "question": "비제의 대표 오페라 《카르멘》의 바탕이 된 동명의 단편 소설을 쓴 19세기 프랑스 작가는?",
+      "choices": [
+        "테오필 고티에",
+        "프로스페르 메리메",
+        "스탕달",
+        "알렉상드르 뒤마"
+      ],
+      "answer_index": 1,
+      "explanation": "오페라 《카르멘》은 1845년에 발표된 프로스페르 메리메의 동명 단편 소설을 바탕으로 제작되었습니다.",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "question_norm": "비제의대표오페라카르멘의바탕이된동명의단편소설을쓴19세기프랑스작가는",
+      "answer_norm": "프로스페르메리메",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:46:37",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 213,
+      "question": "1877년 화성의 두 위성인 포보스와 데이모스를 발견한 미국의 천문학자는?",
+      "choices": [
+        "윌리엄 허셜",
+        "에드윈 허블",
+        "아사프 홀",
+        "제라드 카이퍼"
+      ],
+      "answer_index": 2,
+      "explanation": "미국의 천문학자 아사프 홀은 1877년 8월 화성의 두 위성인 포보스와 데이모스를 발견했습니다.",
+      "difficulty": "hard",
+      "category": "과학",
+      "question_norm": "1877년화성의두위성인포보스와데이모스를발견한미국의천문학자는",
+      "answer_norm": "아사프홀",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:47:40",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 214,
+      "question": "DNA를 구성하는 4가지 염기 중 화학 구조상 '퓨린 골격'을 가진 두 염기의 조합은?",
+      "choices": [
+        "구아닌과 시토신",
+        "아데닌과 티민",
+        "시토신과 티민",
+        "아데닌과 구아닌"
+      ],
+      "answer_index": 3,
+      "explanation": "DNA 염기 중 아데닌과 구아닌은 퓨린계 염기이며, 시토신과 티민은 피리미딘계 염기에 해당합니다.",
+      "difficulty": "hard",
+      "category": "과학",
+      "question_norm": "dna를구성하는4가지염기중화학구조상퓨린골격을가진두염기의조합은",
+      "answer_norm": "아데닌과구아닌",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:47:40",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 215,
+      "question": "남아프리카 공화국의 3대 수도 중 대법원이 위치한 사법 수도의 이름은?",
+      "choices": [
+        "블룸폰테인",
+        "케이프타운",
+        "프레토리아",
+        "요하네스버그"
+      ],
+      "answer_index": 0,
+      "explanation": "남아프리카 공화국은 입법 수도(케이프타운), 행정 수도(프레토리아), 사법 수도(블룸폰테인)로 역할이 나뉘어 있습니다.",
+      "difficulty": "hard",
+      "category": "지리",
+      "question_norm": "남아프리카공화국의3대수도중대법원이위치한사법수도의이름은",
+      "answer_norm": "블룸폰테인",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:47:40",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 216,
+      "question": "남아메리카 대륙 최남단 본토와 티에라델푸에고 제도 사이를 가로지르는 해협은?",
+      "choices": [
+        "드레이크 해협",
+        "마젤란 해협",
+        "베링 해협",
+        "지브롤터 해협"
+      ],
+      "answer_index": 1,
+      "explanation": "마젤란 해협은 남아메리카 대륙 남단과 티에라델푸에고 섬 사이에 위치한 해협입니다.",
+      "difficulty": "hard",
+      "category": "지리",
+      "question_norm": "남아메리카대륙최남단본토와티에라델푸에고제도사이를가로지르는해협은",
+      "answer_norm": "마젤란해협",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:47:40",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 217,
+      "question": "슈베르트의 연가곡집 《겨울 나그네》의 바탕이 된 텍스트 시를 쓴 독일 시인은?",
+      "choices": [
+        "하인리히 하이네",
+        "요한 폰 괴테",
+        "프리드리히 쉴러",
+        "빌헬름 뮐러"
+      ],
+      "answer_index": 3,
+      "explanation": "슈베르트의 연가곡 《겨울 나그네》는 독일 시인 빌헬름 뮐러의 연시집에 곡을 붙인 작품입니다.",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "question_norm": "슈베르트의연가곡집겨울나그네의바탕이된텍스트시를쓴독일시인은",
+      "answer_norm": "빌헬름뮐러",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:47:40",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 218,
+      "question": "펜싱 3개 종목 중 몸 전체가 유효 타격면이며 공격권(우선권) 규칙이 적용되지 않는 종목은?",
+      "choices": [
+        "플뢰레",
+        "사브르",
+        "포일",
+        "에페"
+      ],
+      "answer_index": 3,
+      "explanation": "에페는 찌르기 제한 구역이 몸 전체이며 공격권 없이 동시 찌르기 시 두 선수 모두 득점합니다.",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "question_norm": "펜싱3개종목중몸전체가유효타격면이며공격권우선권규칙이적용되지않는종목은",
+      "answer_norm": "에페",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:47:40",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 219,
+      "question": "양궁 과녁의 10점 구역 중앙에 위치하며, 동점 발생 시 순위를 가리는 가장 안 쪽의 원은?",
+      "choices": [
+        "불스아이",
+        "센터포인트",
+        "엑스텐",
+        "텐링"
+      ],
+      "answer_index": 2,
+      "explanation": "양궁 과녁의 최중앙 10점 내부에는 '엑스텐(X-10)' 구역이 있어 동점자 발생 시 엑스텐 명중 수로 승패를 결정합니다.",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "question_norm": "양궁과녁의10점구역중앙에위치하며동점발생시순위를가리는가장안쪽의원은",
+      "answer_norm": "엑스텐",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:47:40",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 220,
+      "question": "전통 한지를 만들 때 닥나무 섬유가 물속에서 균일하게 뜨도록 돕는 즙을 내는 식물의 명칭은?",
+      "choices": [
+        "황칠나무",
+        "황촉규",
+        "당귀",
+        "어성초"
+      ],
+      "answer_index": 1,
+      "explanation": "황촉규(닥풀) 뿌리의 끈적이는 점액질은 한지 제작 과정에서 닥나무 섬유가 뭉치지 않게 돕는 점착제 역할을 합니다.",
+      "difficulty": "hard",
+      "category": "생활상식",
+      "question_norm": "전통한지를만들때닥나무섬유가물속에서균일하게뜨도록돕는즙을내는식물의명칭은",
+      "answer_norm": "황촉규",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:47:40",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 221,
+      "question": "1862년 조선 철종 때 진주 농민 봉기를 계기로 정부가 삼정의 문란을 개혁하기 위해 설치했던 관청은?",
+      "choices": [
+        "도감청",
+        "삼정이정청",
+        "선혜청",
+        "균역청"
+      ],
+      "answer_index": 1,
+      "explanation": "1862년 임술농민봉기 당시 조선 정부는 삼정의 문란을 바로잡기 위해 삼정이정청을 설치하였습니다.",
+      "difficulty": "hard",
+      "category": "역사",
+      "question_norm": "1862년조선철종때진주농민봉기를계기로정부가삼정의문란을개혁하기위해설치했던관청은",
+      "answer_norm": "삼정이정청",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:48:51",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 222,
+      "question": "1773년 영국 의회의 차법 제정에 반발하여 발생한 보스턴 차 사건 당시 습격자들이 위장했던 북아메리카 원주민 부족은?",
+      "choices": [
+        "모호크족",
+        "나바호족",
+        "체로키족",
+        "시우족"
+      ],
+      "answer_index": 0,
+      "explanation": "1773년 보스턴 차 사건 당시 참가자들은 모호크족 원주민 모습으로 위장하여 선박의 차 상자를 바다에 던졌습니다.",
+      "difficulty": "hard",
+      "category": "역사",
+      "question_norm": "1773년영국의회의차법제정에반발하여발생한보스턴차사건당시습격자들이위장했던북아메리카원주민부족은",
+      "answer_norm": "모호크족",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:48:51",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 223,
+      "question": "20가지 표준 아미노산 중 유일하게 비광학 활성 구조를 가지며 측쇄가 수소 원자 하나로 구성된 가장 단순한 아미노산은?",
+      "choices": [
+        "글리신",
+        "발린",
+        "루신",
+        "알라닌"
+      ],
+      "answer_index": 0,
+      "explanation": "글리신은 측쇄가 수소 원자(-H)로 되어 있어 아미노산 중 유일하게 카이랄 중심이 없는 비광학 활성 물질입니다.",
+      "difficulty": "hard",
+      "category": "과학",
+      "question_norm": "20가지표준아미노산중유일하게비광학활성구조를가지며측쇄가수소원자하나로구성된가장단순한아미노산은",
+      "answer_norm": "글리신",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:48:51",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 224,
+      "question": "지구 자기장에 사로잡힌 고에너지 전하 입자들이 지구 주위를 도넛 모양으로 둘러싸고 있는 방사선 영역의 명칭은?",
+      "choices": [
+        "모호로비치치 불연속면",
+        "오르트 구름",
+        "카르만 선",
+        "밴앨런대"
+      ],
+      "answer_index": 3,
+      "explanation": "밴앨런대는 지구 자기권 내에 고에너지 입자들이 도넛 모양으로 층을 이루며 존재하는 방사선대입니다.",
+      "difficulty": "hard",
+      "category": "과학",
+      "question_norm": "지구자기장에사로잡힌고에너지전하입자들이지구주위를도넛모양으로둘러싸고있는방사선영역의명칭은",
+      "answer_norm": "밴앨런대",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:48:51",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 225,
+      "question": "레오나르도 다빈치의 대표적인 벽화 《최후의 만찬》이 원형 그대로 그려져 있는 이탈리아 밀라노의 성당 이름은?",
+      "choices": [
+        "산타 마리아 델 피오레 대성당",
+        "산타 마리아 데레 그라치에 성당",
+        "산 마르코 대성당",
+        "산 피에트로 대성당"
+      ],
+      "answer_index": 1,
+      "explanation": "《최후의 만찬》은 밀라노에 위치한 산타 마리아 데레 그라치에 수도원 식당 벽면에 그려진 벽화입니다.",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "question_norm": "레오나르도다빈치의대표적인벽화최후의만찬이원형그대로그려져있는이탈리아밀라노의성당이름은",
+      "answer_norm": "산타마리아데레그라치에성당",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:48:52",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 226,
+      "question": "제임스 조이스의 모더니즘 소설 《율리시스》에서 주인공 레오폴드 블룸이 더블린 시내를 방황하는 단 하루의 배경 날짜는?",
+      "choices": [
+        "7월 14일",
+        "5월 1일",
+        "10월 31일",
+        "6월 16일"
+      ],
+      "answer_index": 3,
+      "explanation": "소설 《율리시스》의 배경은 1904년 6월 16일 단 하루이며, 이 날을 기려 매년 '블룸스데이' 행사가 열립니다.",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "question_norm": "제임스조이스의모더니즘소설율리시스에서주인공레오폴드블룸이더블린시내를방황하는단하루의배경날짜는",
+      "answer_norm": "6월16일",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:48:52",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 227,
+      "question": "경영 수영 경기 중 한 선수가 4가지 헤엄 방식을 순서대로 모두 소화하는 '개인혼영'의 첫 번째 종목은?",
+      "choices": [
+        "자유형",
+        "배영",
+        "접영",
+        "평영"
+      ],
+      "answer_index": 2,
+      "explanation": "개인혼영 경기 시 영법 순서는 접영, 배영, 평영, 자유형 순서입니다.",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "question_norm": "경영수영경기중한선수가4가지헤엄방식을순서대로모두소화하는개인혼영의첫번째종목은",
+      "answer_norm": "접영",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:48:52",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 228,
+      "question": "와인 코르크 마개가 곰팡이 등에 오염되어 와인에서 젖은 종이나 곰팡이 냄새가 나는 불량 상태를 일컫는 용어는?",
+      "choices": [
+        "빈티지",
+        "코르키드",
+        "브리딩",
+        "디켄팅"
+      ],
+      "answer_index": 1,
+      "explanation": "와인이 코르크 오염(TCA 물질)에 의해 특유의 불쾌한 냄새를 띠는 결함 현상을 코르키드(Corked)라고 부릅니다.",
+      "difficulty": "hard",
+      "category": "생활상식",
+      "question_norm": "와인코르크마개가곰팡이등에오염되어와인에서젖은종이나곰팡이냄새가나는불량상태를일컫는용어는",
+      "answer_norm": "코르키드",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:48:52",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 229,
+      "question": "의류 세탁 표시 기호 중 다리미 모양 내부에 점(•)이 1개 찍혀 있을 때의 최고 다림질 권장 온도 기준은?",
+      "choices": [
+        "110℃",
+        "200℃",
+        "150℃",
+        "80℃"
+      ],
+      "answer_index": 0,
+      "explanation": "섬유 제품 세탁 기호에서 다리미 내부 점 1개는 최고 온도 110℃ 이하로 다림질하라는 의미입니다.",
+      "difficulty": "hard",
+      "category": "생활상식",
+      "question_norm": "의류세탁표시기호중다리미모양내부에점이1개찍혀있을때의최고다림질권장온도기준은",
+      "answer_norm": "110c",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:48:52",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 230,
+      "question": "1624년 이괄의 난 당시 반란군이 한양을 점령한 후 인조를 대신해 새 왕으로 옹립했던 조선의 왕족은?",
+      "choices": [
+        "안평대군",
+        "흥안군",
+        "숭선군",
+        "임해군"
+      ],
+      "answer_index": 1,
+      "explanation": "1624년 이괄의 난 때 이괄 세력은 한양을 점령한 후 선조의 10남인 흥안군을 새 왕으로 옹립했습니다.",
+      "difficulty": "hard",
+      "category": "역사",
+      "question_norm": "1624년이괄의난당시반란군이한양을점령한후인조를대신해새왕으로옹립했던조선의왕족은",
+      "answer_norm": "흥안군",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:49:30",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 231,
+      "question": "러시아 시베리아에 위치한 세계에서 가장 깊은 담수호인 바이칼호에서 유일하게 밖으로 흘러나가는 하천은?",
+      "choices": [
+        "이르티시강",
+        "안가라강",
+        "레나강",
+        "오브강"
+      ],
+      "answer_index": 1,
+      "explanation": "바이칼호로 들어오는 하천은 300개가 넘지만, 호수에서 밖으로 빠져나가는 유일한 하천은 안가라강입니다.",
+      "difficulty": "hard",
+      "category": "지리",
+      "question_norm": "러시아시베리아에위치한세계에서가장깊은담수호인바이칼호에서유일하게밖으로흘러나가는하천은",
+      "answer_norm": "안가라강",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:49:30",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 232,
+      "question": "1896년 제1회 아테네 올림픽의 육상 세단뛰기에서 우승하여 현대 올림픽 역사상 최초의 금메달리스트로 기록된 인물은?",
+      "choices": [
+        "알프레트 하요시",
+        "제임스 코놀리",
+        "스피리돈 루이스",
+        "로버트 개릿"
+      ],
+      "answer_index": 1,
+      "explanation": "1896년 아테네 올림픽 세단뛰기에서 우승한 미국의 제임스 코놀리는 현대 올림픽 역사상 첫 번째 우승자로 기록되어 있다.",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "question_norm": "1896년제1회아테네올림픽의육상세단뛰기에서우승하여현대올림픽역사상최초의금메달리스트로기록된인물은",
+      "answer_norm": "제임스코놀리",
+      "model": "gemini-3.6-flash",
+      "checked_by": "gemini-3.5-flash",
+      "created_at": "2026-12-11 09:50:13",
+      "used": 0,
+      "report_count": 0
+    }
+  ],
+  "rejected": [
+    {
+      "id": 1,
+      "raw_json": {
+        "question": "1919년 3·1 운동 당시 민족대표들이 독립선언서를 낭독하고 만세 운동이 시작된 서울의 공원은?",
+        "choices": [
+          "보라매공원",
+          "효창공원",
+          "사직공원",
+          "탑골공원"
+        ],
+        "answer_index": 3,
+        "explanation": "3·1 운동 당시 서울 종로의 탑골공원(파고다공원)에서 독립선언서가 낭독되며 만세 시위가 시작되었습니다.",
+        "difficulty": "normal",
+        "category": "역사"
+      },
+      "question": "1919년 3·1 운동 당시 민족대표들이 독립선언서를 낭독하고 만세 운동이 시작된 서울의 공원은?",
+      "difficulty": "normal",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 저장 후 재채점(사실오류 검사 추가 뒤)에서 발견 — 민족대표는 탑골공원이 아닌 태화관에서 독립선언서를 낭독함 (창고 #6에서 옮김)",
+      "model": "gemini-3.8-flash",
+      "created_at": "2026-12-10 13:58:51"
+    },
+    {
+      "id": 14,
+      "raw_json": {
+        "question": "우리나라 전통 음악에서 거문고와 함께 대표적인 현악기로, 손가락으로 줄을 튕겨 소리를 내는 악기는?",
+        "choices": [
+          "피리",
+          "가야금",
+          "대금",
+          "해금"
+        ],
+        "answer_index": 1,
+        "explanation": "가야금은 12개의 줄을 안족에 걸고 손가락으로 뜯어 소리를 내는 우리나라의 대표적인 전통 현악기입니다.",
+        "difficulty": "easy",
+        "category": "문화·예술"
+      },
+      "question": "우리나라 전통 음악에서 거문고와 함께 대표적인 현악기로, 손가락으로 줄을 튕겨 소리를 내는 악기는?",
+      "difficulty": "easy",
+      "category": "문화·예술",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #48 「우리나라의 고유 악기이자 12개의 줄로 이루어진 전통 현악기는 무엇일까요?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:44:29"
+    },
+    {
+      "id": 15,
+      "raw_json": {
+        "category": "생활상식",
+        "question": "우리가 매일 사용하는 칫솔모가 상하거나 탄력을 잃어 교체해야 할 시기를 알려주는 치약의 성분은?",
+        "choices": [
+          "불소",
+          "연마제",
+          "계면활성제",
+          "해당 없음"
+        ],
+        "answer_index": 3,
+        "explanation": "칫솔 교체 주기는 치약 성분이 아니라 칫솔모가 벌어지거나 탄력이 줄어드는 상태를 보고 결정합니다.",
+        "difficulty": "easy"
+      },
+      "question": "우리가 매일 사용하는 칫솔모가 상하거나 탄력을 잃어 교체해야 할 시기를 알려주는 치약의 성분은?",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "stage": "code_check",
+      "reason_code": "애매한보기",
+      "reason_detail": "애매한보기: \"해당 없음\" 같은 보기는 금지",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:44:29"
+    },
+    {
+      "id": 16,
+      "raw_json": {
+        "question": "조선 시대에 왕의 비행이나 잘못된 정치를 신하들이 바른말로 간언하던 언론 기관은 무엇일까요?",
+        "choices": [
+          "사간원",
+          "사헌부",
+          "의금부",
+          "홍문관"
+        ],
+        "answer_index": 0,
+        "explanation": "사간원은 조선 시대에 왕과 신하의 잘못을 비판하고 바른 정치를 하도록 간언하는 역할을 담당하던 관청입니다.",
+        "difficulty": "easy",
+        "category": "역사"
+      },
+      "question": "조선 시대에 왕의 비행이나 잘못된 정치를 신하들이 바른말로 간언하던 언론 기관은 무엇일까요?",
+      "difficulty": "easy",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "정답애매",
+      "reason_detail": "정답애매: 정답이 하나가 아니거나 애매함 (AI 의견: 사헌부와 사간원 모두 언론 기관(삼사)에 해당하여 정답이 복수일 수 있습니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:44:39"
+    },
+    {
+      "id": 17,
+      "raw_json": {
+        "question": "우리나라 전통 음악에서 거문고, 가야금과 함께 3대 현악기로 꼽히는 것은?",
+        "choices": [
+          "해금",
+          "피리",
+          "아평",
+          "대금"
+        ],
+        "answer_index": 2,
+        "explanation": "아쟁은 굵은 명주실 줄을 활로 문질러 소리를 내는 전통 현악기입니다.",
+        "difficulty": "easy",
+        "category": "문화·예술"
+      },
+      "question": "우리나라 전통 음악에서 거문고, 가야금과 함께 3대 현악기로 꼽히는 것은?",
+      "difficulty": "easy",
+      "category": "문화·예술",
+      "stage": "ai_check",
+      "reason_code": "정답불일치",
+      "reason_detail": "정답불일치: AI는 \"해금\", 출제 정답은 \"아평\"",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:45:05"
+    },
+    {
+      "id": 18,
+      "raw_json": {
+        "question": "우리나라 전통 음악에서 거문고와 함께 대표적인 현악기로 꼽히는 12줄의 악기는?",
+        "choices": [
+          "대금",
+          "가야금",
+          "해금",
+          "피리"
+        ],
+        "answer_index": 1,
+        "explanation": "가야금은 오동나무 공명통 위에 12개의 줄을 얹어 손으로 뜯거나 튕겨서 소리를 내는 우리나라의 전통 현악기입니다.",
+        "difficulty": "easy",
+        "category": "문화·예술"
+      },
+      "question": "우리나라 전통 음악에서 거문고와 함께 대표적인 현악기로 꼽히는 12줄의 악기는?",
+      "difficulty": "easy",
+      "category": "문화·예술",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #48 「우리나라의 고유 악기이자 12개의 줄로 이루어진 전통 현악기는 무엇일까요?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:45:19"
+    },
+    {
+      "id": 19,
+      "raw_json": {
+        "question": "임진왜란 당시 거북선을 처음으로 건조하여 해전에서 큰 승리를 이끈 조선의 명장은?",
+        "choices": [
+          "권율",
+          "강감찬",
+          "을지문덕",
+          "이순신"
+        ],
+        "answer_index": 3,
+        "explanation": "이순신 장군은 임진왜란 중 거북선을 제작하고 탁월한 전략으로 왜군을 물리쳤습니다.",
+        "difficulty": "normal",
+        "category": "역사"
+      },
+      "question": "임진왜란 당시 거북선을 처음으로 건조하여 해전에서 큰 승리를 이끈 조선의 명장은?",
+      "difficulty": "normal",
+      "category": "역사",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #26 「임진왜란 당시 거북선을 활용하고 한산도 대첩과 명량 대첩을 승리로 이끈 조선의 장군은 누구일까요?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:46:38"
+    },
+    {
+      "id": 20,
+      "raw_json": {
+        "question": "고려를 건국하고 후삼국을 통일하여 고려 시대의 기틀을 마련한 왕의 이름은 무엇인가?",
+        "choices": [
+          "왕건",
+          "견훤",
+          "최충헌",
+          "궁예"
+        ],
+        "answer_index": 0,
+        "explanation": "왕건은 후삼국을 통일하고 918년에 고려를 건국한 초대 왕입니다.",
+        "difficulty": "normal",
+        "category": "역사"
+      },
+      "question": "고려를 건국하고 후삼국을 통일하여 고려 시대의 기틀을 마련한 왕의 이름은 무엇인가?",
+      "difficulty": "normal",
+      "category": "역사",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #32 「후고구려를 무너뜨리고 918년 고려를 건국하여 후삼국을 통일한 왕은 누구일까요?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:47:05"
+    },
+    {
+      "id": 21,
+      "raw_json": {
+        "question": "식물이 태양 빛을 이용하여 물과 이산화탄소로 스스로 영양분을 만드는 과정을 무엇이라 하는가?",
+        "choices": [
+          "발효",
+          "호흡",
+          "증산작용",
+          "광합성"
+        ],
+        "answer_index": 3,
+        "explanation": "광합성은 식물이 빛에너지를 이용해 양분을 스스로 합성하는 생명 활동입니다.",
+        "difficulty": "normal",
+        "category": "과학"
+      },
+      "question": "식물이 태양 빛을 이용하여 물과 이산화탄소로 스스로 영양분을 만드는 과정을 무엇이라 하는가?",
+      "difficulty": "normal",
+      "category": "과학",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #2 「식물이 햇빛, 물, 이산화 탄소를 이용하여 스스로 양분을 만드는 작용은 무엇일까요?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:47:05"
+    },
+    {
+      "id": 22,
+      "raw_json": {
+        "question": "야구 경기에서 한 타자가 한 경기에서 안루, 2루타, 3루타, 홈런을 모두 기록하는 것을 무엇이라 하는가?",
+        "choices": [
+          "퍼펙트게임",
+          "사이클링히트",
+          "끝내기안타",
+          "노히트노런"
+        ],
+        "answer_index": 1,
+        "explanation": "사이클링 히트는 한 경기에 1루타부터 홈런까지 모두 기록하는 진기록입니다.",
+        "difficulty": "normal",
+        "category": "스포츠"
+      },
+      "question": "야구 경기에서 한 타자가 한 경기에서 안루, 2루타, 3루타, 홈런을 모두 기록하는 것을 무엇이라 하는가?",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #12 「야구 경기에서 한 명의 타자가 한 경기 동안 1루타, 2루타, 3루타, 홈런을 모두 치는 기록은?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:47:05"
+    },
+    {
+      "id": 23,
+      "raw_json": {
+        "question": "식물이 빛에너지를 이용하여 이산화탄소와 물로 영양분을 만드는 과정을 무엇이라 하는가?",
+        "choices": [
+          "발효작용",
+          "호흡작용",
+          "광합성",
+          "증산작용"
+        ],
+        "answer_index": 2,
+        "explanation": "광합성은 식물이 빛을 이용하여 스스로 영양분을 합성하고 산소를 방출하는 생리 작용입니다.",
+        "difficulty": "normal",
+        "category": "과학"
+      },
+      "question": "식물이 빛에너지를 이용하여 이산화탄소와 물로 영양분을 만드는 과정을 무엇이라 하는가?",
+      "difficulty": "normal",
+      "category": "과학",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #2 「식물이 햇빛, 물, 이산화 탄소를 이용하여 스스로 양분을 만드는 작용은 무엇일까요?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:47:28"
+    },
+    {
+      "id": 24,
+      "raw_json": {
+        "question": "물질이 열을 흡수하여 기체 상태에서 액체 상태로 변하는 현상을 무엇이라고 부르는가?",
+        "choices": [
+          "응결",
+          "승화",
+          "융해",
+          "기화"
+        ],
+        "answer_index": 0,
+        "explanation": "기체 상태의 물질이 열을 빼앗기며 액체로 변하는 현상을 응결이라고 합니다.",
+        "difficulty": "normal",
+        "category": "과학"
+      },
+      "question": "물질이 열을 흡수하여 기체 상태에서 액체 상태로 변하는 현상을 무엇이라고 부르는가?",
+      "difficulty": "normal",
+      "category": "과학",
+      "stage": "ai_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 질문·보기에 사실과 다른 내용이 있음 (AI 의견: 기체에서 액체로 변하는 현상은 응축 또는 액화이며, 보기의 응결은 기체에서 액체로 변하는 것 중 주로 수증기가 물방울이 되는 현상을 뜻하나 질문에서 열을 흡수한다는 전제는 증발이나 기화에 해당하므로 물리적 사실관계에 오류가 있습니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:48:06"
+    },
+    {
+      "id": 25,
+      "raw_json": {
+        "question": "세계에서 면적이 가장 넓은 바다이자 아시아와 아메리카 대륙 사이에 위치한 바다는?",
+        "choices": [
+          "태평양",
+          "인도양",
+          "북극해",
+          "대서양"
+        ],
+        "answer_index": 0,
+        "explanation": "태평양은 지구상에서 가장 넓고 깊은 바다로 아시아와 아메리카 대륙 사이에 있습니다.",
+        "difficulty": "normal",
+        "category": "지리"
+      },
+      "question": "세계에서 면적이 가장 넓은 바다이자 아시아와 아메리카 대륙 사이에 위치한 바다는?",
+      "difficulty": "normal",
+      "category": "지리",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #55 「세계에서 가장 깊은 해저 골짜기로 알려진 마리아나 해구가 위치한 바다는 어디일까요?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:48:19"
+    },
+    {
+      "id": 26,
+      "raw_json": {
+        "question": "세계에서 면적이 가장 넓은 바다이자 지구 표면의 약 3분의 1을 차지하는 대양은?",
+        "choices": [
+          "대서양",
+          "인도양",
+          "북극해",
+          "태평양"
+        ],
+        "answer_index": 3,
+        "explanation": "태평양은 지구상에서 가장 큰 바다로 모든 대륙의 면적을 합친 것보다도 넓습니다.",
+        "difficulty": "normal",
+        "category": "지리"
+      },
+      "question": "세계에서 면적이 가장 넓은 바다이자 지구 표면의 약 3분의 1을 차지하는 대양은?",
+      "difficulty": "normal",
+      "category": "지리",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #55 「세계에서 가장 깊은 해저 골짜기로 알려진 마리아나 해구가 위치한 바다는 어디일까요?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:48:32"
+    },
+    {
+      "id": 27,
+      "raw_json": {
+        "question": "전통 한옥에서 방과 방 사이에 설치하여 필요에 따라 열고 닫을 수 있도록 만든 미닫이문은?",
+        "choices": [
+          "들어개문",
+          "빗살문",
+          "불발기",
+          "솟을대문"
+        ],
+        "answer_index": 2,
+        "explanation": "불발기는 한옥에서 방과 대청 또는 방과 방 사이에 달아 올리고 내릴 수 있게 만든 문이다.",
+        "difficulty": "hard",
+        "category": "생활상식"
+      },
+      "question": "전통 한옥에서 방과 방 사이에 설치하여 필요에 따라 열고 닫을 수 있도록 만든 미닫이문은?",
+      "difficulty": "hard",
+      "category": "생활상식",
+      "stage": "ai_check",
+      "reason_code": "정답불일치",
+      "reason_detail": "정답불일치: AI는 \"들어개문\", 출제 정답은 \"불발기\"",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:49:27"
+    },
+    {
+      "id": 28,
+      "raw_json": {
+        "question": "조선 후기 영조 대에 탕평책을 강력하게 추진하며 편찬을 주도한 대표적인 문신이자 정하의 저자는?",
+        "choices": [
+          "홍봉한",
+          "이익",
+          "조문명",
+          "유형원"
+        ],
+        "answer_index": 0,
+        "explanation": "홍봉한은 영조의 외척이자 실력자로 탕평책을 뒷받침하며 여러 문헌 편찬에 참여했습니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "조선 후기 영조 대에 탕평책을 강력하게 추진하며 편찬을 주도한 대표적인 문신이자 정하의 저자는?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "정답불일치",
+      "reason_detail": "정답불일치: AI는 \"이익\", 출제 정답은 \"홍봉한\" (AI 의견: 상식왕 수준의 hard 난이도라기에는 정약용의 저서 '정하' 혹은 일반적인 조선 후기 실학 관련 문제로 너무 평이하며 난이도 설정이 맞지 않음.) / 난이도불일치: hard 기준에 맞지 않음 (AI 의견: 상식왕 수준의 hard 난이도라기에는 정약용의 저서 '정하' 혹은 일반적인 조선 후기 실학 관련 문제로 너무 평이하며 난이도 설정이 맞지 않음.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:49:54"
+    },
+    {
+      "id": 30,
+      "raw_json": {
+        "question": "양자역학에서 입자의 위치와 운동량을 동시에 정확하게 측정하는 것이 불가능하다는 원리는?",
+        "choices": [
+          "파동방정식",
+          "상보성 원리",
+          "불확정성 원리",
+          "상대성 원리"
+        ],
+        "answer_index": 2,
+        "explanation": "하이젠베르크가 제안한 불확정성 원리는 미시 세계의 본질적인 한계를 설명합니다.",
+        "difficulty": "hard",
+        "category": "과학"
+      },
+      "question": "양자역학에서 입자의 위치와 운동량을 동시에 정확하게 측정하는 것이 불가능하다는 원리는?",
+      "difficulty": "hard",
+      "category": "과학",
+      "stage": "ai_check",
+      "reason_code": "난이도불일치",
+      "reason_detail": "난이도불일치: hard 기준에 맞지 않음 (AI 의견: 하이젠베르크의 불확정성 원리는 고등학교 과학 수준의 일반 상식이므로 hard 난이도에 맞지 않음.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:49:54"
+    },
+    {
+      "id": 31,
+      "raw_json": {
+        "question": "아프리카 대륙과 아시아 대륙을 나누는 인공 수로이며 홍해와 지중해를 연결하는 해상 교통로는?",
+        "choices": [
+          "코린트운하",
+          "파나마운하",
+          "수에즈운하",
+          "킬운하"
+        ],
+        "answer_index": 2,
+        "explanation": "수에즈운하는 이집트에 위치하며 지중해와 홍해를 직접 연결하여 항해 거리를 크게 단축했습니다.",
+        "difficulty": "hard",
+        "category": "지리"
+      },
+      "question": "아프리카 대륙과 아시아 대륙을 나누는 인공 수로이며 홍해와 지중해를 연결하는 해상 교통로는?",
+      "difficulty": "hard",
+      "category": "지리",
+      "stage": "ai_check",
+      "reason_code": "난이도불일치",
+      "reason_detail": "난이도불일치: hard 기준에 맞지 않음 (AI 의견: 수에즈 운하는 세계 지리 기본 상식이므로 hard 난이도에 맞지 않음.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:49:54"
+    },
+    {
+      "id": 33,
+      "raw_json": {
+        "question": "러시아의 대문호 톨스토이가 집필한 대하소설로 나폴레옹의 러시아 원정을 배경으로 한 작품은?",
+        "choices": [
+          "죄와 벌",
+          "안나 카레니나",
+          "전쟁과 평화",
+          "부활"
+        ],
+        "answer_index": 2,
+        "explanation": "전쟁과 평화는 19세기 러시아 사회와 나폴레옹 전쟁을 방대한 스케일로 다룬 명작입니다.",
+        "difficulty": "hard",
+        "category": "문화·예술"
+      },
+      "question": "러시아의 대문호 톨스토이가 집필한 대하소설로 나폴레옹의 러시아 원정을 배경으로 한 작품은?",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "stage": "ai_check",
+      "reason_code": "난이도불일치",
+      "reason_detail": "난이도불일치: hard 기준에 맞지 않음 (AI 의견: 전쟁과 평화는 전 세계적인 문학 상식이므로 hard 난이도에 맞지 않음.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:49:54"
+    },
+    {
+      "id": 35,
+      "raw_json": {
+        "question": "인터넷 주소창에 입력하는 프로토콜 중 보안 기능이 추가되어 안전한 통신을 보장하는 규약은?",
+        "choices": [
+          "SMTP",
+          "FTP",
+          "HTTPS",
+          "HTTP"
+        ],
+        "answer_index": 2,
+        "explanation": "HTTPS는 기존 HTTP에 보안 계층을 더해 데이터 암호화와 안전한 전송을 제공합니다.",
+        "difficulty": "hard",
+        "category": "생활상식"
+      },
+      "question": "인터넷 주소창에 입력하는 프로토콜 중 보안 기능이 추가되어 안전한 통신을 보장하는 규약은?",
+      "difficulty": "hard",
+      "category": "생활상식",
+      "stage": "ai_check",
+      "reason_code": "난이도불일치",
+      "reason_detail": "난이도불일치: hard 기준에 맞지 않음 (AI 의견: HTTPS는 웹서핑을 하는 일반인이라면 누구나 아는 상식이므로 hard 난이도에 맞지 않음.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:49:54"
+    },
+    {
+      "id": 36,
+      "raw_json": {
+        "question": "고려 시대 무신정권기 최충헌이 권력을 강화하기 위해 설치한 최고 정치 기구의 명칭은?",
+        "choices": [
+          "중도부",
+          "서방",
+          "교정도감",
+          "정방"
+        ],
+        "answer_index": 2,
+        "explanation": "교정도감은 최충헌이 권력을 장악한 뒤 국정을 총괄하기 위해 설치한 최고 권력 기구이다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "고려 시대 무신정권기 최충헌이 권력을 강화하기 위해 설치한 최고 정치 기구의 명칭은?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #102 「고려 시대 무신정권기 이의민을 제거하고 정권을 잡은 최충헌이 권력 유지를 위해 설치한 최고 인사 기구는?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:50:08"
+    },
+    {
+      "id": 37,
+      "raw_json": {
+        "question": "조선 숙종 때 서인이 남인을 몰아내고 정권을 잡은 환국으로, 사씨남정기의 배경이 된 사건은?",
+        "choices": [
+          "경신환국",
+          "기사환국",
+          "갑술환국",
+          "신임사화"
+        ],
+        "answer_index": 2,
+        "explanation": "갑술환국은 인현왕후가 복위하고 남인이失勢한 사건으로 김만중의 사씨남정기와 관련이 깊다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "조선 숙종 때 서인이 남인을 몰아내고 정권을 잡은 환국으로, 사씨남정기의 배경이 된 사건은?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "duplicate",
+      "reason_code": "중복-비슷한질문",
+      "reason_detail": "중복-비슷한질문: 유사도 83% — 창고 #103 「조선 후기 숙종 대에 서인이 남인을 몰아내고 정권을 잡은 환국으로, 사씨남정기가 배경이 된 사건은?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:50:08"
+    },
+    {
+      "id": 38,
+      "raw_json": {
+        "question": "화학 반응에서 자신이 환원되면서 다른 물질을 산화시키는 능력이 뛰어난 물질을 무엇이라 부르는가?",
+        "choices": [
+          "배위자",
+          "산화제",
+          "환원제",
+          "촉매"
+        ],
+        "answer_index": 1,
+        "explanation": "산화제는 다른 물질을 산화시키고 자신은 환원되는 성질을 가진 물질이다.",
+        "difficulty": "hard",
+        "category": "과학"
+      },
+      "question": "화학 반응에서 자신이 환원되면서 다른 물질을 산화시키는 능력이 뛰어난 물질을 무엇이라 부르는가?",
+      "difficulty": "hard",
+      "category": "과학",
+      "stage": "duplicate",
+      "reason_code": "중복-비슷한질문",
+      "reason_detail": "중복-비슷한질문: 유사도 95% — 창고 #104 「화학 반응에서 자신은 환원되면서 다른 물질을 산화시키는 능력이 뛰어난 물질을 무엇이라 부르는가?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:50:08"
+    },
+    {
+      "id": 39,
+      "raw_json": {
+        "question": "유럽 대륙에서 가장 긴 강으로 러시아를 거쳐 카스피해로 흘러 들어가는 강의 이름은?",
+        "choices": [
+          "드네프르강",
+          "라인강",
+          "볼가강",
+          "다뉴브강"
+        ],
+        "answer_index": 2,
+        "explanation": "볼가강은 유럽에서 가장 긴 강으로 러시아 평원을 지나 카스피해로 유입된다.",
+        "difficulty": "hard",
+        "category": "지리"
+      },
+      "question": "유럽 대륙에서 가장 긴 강으로 러시아를 거쳐 카스피해로 흘러 들어가는 강의 이름은?",
+      "difficulty": "hard",
+      "category": "지리",
+      "stage": "duplicate",
+      "reason_code": "중복-같은질문",
+      "reason_detail": "중복-같은질문: 창고 #106 「유럽 대륙에서 가장 긴 강으로 러시아를 거쳐 카스피해로 흘러 들어가는 강의 이름은?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:50:08"
+    },
+    {
+      "id": 40,
+      "raw_json": {
+        "question": "18세기 독일 문학을 대표하며 인간의 구원과 영혼의 구제를 다룬 괴테의 평생에 걸친 대작은?",
+        "choices": [
+          "파우스트",
+          "이탈리아 기행",
+          "젊은 베르테르의 슬픔",
+          "빌헬름 마이스터"
+        ],
+        "answer_index": 0,
+        "explanation": "파우스트는 괴테가 평생에 걸쳐 집필한 독일 문학의 최고 걸작 희곡이다.",
+        "difficulty": "hard",
+        "category": "문화·예술"
+      },
+      "question": "18세기 독일 문학을 대표하며 인간의 구원과 영혼의 구제를 다룬 괴테의 평생에 걸친 대작은?",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "stage": "duplicate",
+      "reason_code": "중복-비슷한질문",
+      "reason_detail": "중복-비슷한질문: 유사도 95% — 창고 #107 「18세기 독일 문학을 대표하며 인간의 구원과 영혼의 구제를 다룬 괴테의 평생에 걸친 대작 희곡은?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:50:08"
+    },
+    {
+      "id": 41,
+      "raw_json": {
+        "question": "이탈리아의 작곡가 푸치니의 오페라로, 일본을 배경으로 하모니카 주제곡 등이 유명한 작품은?",
+        "choices": [
+          "라 보엠",
+          "토스카",
+          "투란도트",
+          "나비부인"
+        ],
+        "answer_index": 3,
+        "explanation": "나비부인은 일본 나가사키를 배경으로 미국 해군 장교와 결혼한 기생 초초상의 비극적 사랑을 그린다.",
+        "difficulty": "hard",
+        "category": "문화·예술"
+      },
+      "question": "이탈리아의 작곡가 푸치니의 오페라로, 일본을 배경으로 하모니카 주제곡 등이 유명한 작품은?",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "stage": "duplicate",
+      "reason_code": "중복-같은질문",
+      "reason_detail": "중복-같은질문: 창고 #78 「이탈리아의 작곡가 푸치니의 오페라로, 일본을 배경으로 하모니카 주제곡 등이 유명한 작품은?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:50:08"
+    },
+    {
+      "id": 42,
+      "raw_json": {
+        "question": "오페라나 칸타타 등에서 반주에 맞춰 대사를 말하듯 빠르게 노래하는 독창 형식을 무엇이라 하는가?",
+        "choices": [
+          "코러스",
+          "아리아",
+          "카바티나",
+          "레치타티보"
+        ],
+        "answer_index": 3,
+        "explanation": "레치타티보는 음악적 선율보다는 말의 억양을 살려 대사를 전달하는 서창 형태이다.",
+        "difficulty": "hard",
+        "category": "문화·예술"
+      },
+      "question": "오페라나 칸타타 등에서 반주에 맞춰 대사를 말하듯 빠르게 노래하는 독창 형식을 무엇이라 하는가?",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "stage": "duplicate",
+      "reason_code": "중복-비슷한질문",
+      "reason_detail": "중복-비슷한질문: 유사도 81% — 창고 #87 「오페라에서 반주 없이 대사를 말하듯 빠르게 노래하는 독창 형식을 무엇이라 하는가?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:50:08"
+    },
+    {
+      "id": 43,
+      "raw_json": {
+        "question": "피겨스케이팅에서 도약과 회전이 가장 어렵고 딥인사이드 에지로 도약하는 점프의 종류는?",
+        "choices": [
+          "악셀",
+          "살코",
+          "토루프",
+          "러츠"
+        ],
+        "answer_index": 0,
+        "explanation": "악셀 점프는 유일하게 앞으로 도약하여 회전하는 가장 고난도 점프 기술이다.",
+        "difficulty": "hard",
+        "category": "스포츠"
+      },
+      "question": "피겨스케이팅에서 도약과 회전이 가장 어렵고 딥인사이드 에지로 도약하는 점프의 종류는?",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "stage": "duplicate",
+      "reason_code": "중복-같은질문",
+      "reason_detail": "중복-같은질문: 창고 #110 「피겨스케이팅에서 도약과 회전이 가장 어렵고 딥인사이드 에지로 도약하는 점프의 종류는?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:50:08"
+    },
+    {
+      "id": 44,
+      "raw_json": {
+        "question": "지진의 규모를 측정할 때 사용되는 척도로 에너지를 로그 스케일로 나타낸 대표적인 척도는?",
+        "choices": [
+          "수정 메르칼리",
+          "메르칼리 진도",
+          "로스비 진도",
+          "모멘트 규모"
+        ],
+        "answer_index": 3,
+        "explanation": "모멘트 규모는 지진이 방출한 총 에너지를 정확하게 반영하여 현대 지진학에서 표준으로 쓰인다.",
+        "difficulty": "hard",
+        "category": "생활상식"
+      },
+      "question": "지진의 규모를 측정할 때 사용되는 척도로 에너지를 로그 스케일로 나타낸 대표적인 척도는?",
+      "difficulty": "hard",
+      "category": "생활상식",
+      "stage": "duplicate",
+      "reason_code": "중복-같은질문",
+      "reason_detail": "중복-같은질문: 창고 #112 「지진의 규모를 측정할 때 사용되는 척도로 에너지를 로그 스케일로 나타낸 대표적인 척도는?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:50:08"
+    },
+    {
+      "id": 45,
+      "raw_json": {
+        "question": "인터넷 웹사이트에 접속할 때 각 웹페이지가 가진 고유한 인터넷 주소를 영어 약자로 무엇이라 하는가?",
+        "choices": [
+          "URL",
+          "HTML",
+          "HTTP",
+          "DNS"
+        ],
+        "answer_index": 0,
+        "explanation": "URL은 웹상에 있는 자원의 위치를 지정하는 고유한 주소 체계를 의미한다.",
+        "difficulty": "hard",
+        "category": "생활상식"
+      },
+      "question": "인터넷 웹사이트에 접속할 때 각 웹페이지가 가진 고유한 인터넷 주소를 영어 약자로 무엇이라 하는가?",
+      "difficulty": "hard",
+      "category": "생활상식",
+      "stage": "duplicate",
+      "reason_code": "중복-같은질문",
+      "reason_detail": "중복-같은질문: 창고 #81 「인터넷 웹사이트에 접속할 때 각 웹페이지가 가진 고유한 인터넷 주소를 영어 약자로 무엇이라 하는가?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:50:08"
+    },
+    {
+      "id": 46,
+      "raw_json": {
+        "question": "조선 숙종 때 남인을 몰아내고 노론과 소론이 분화하는 계기가 된 환국은?",
+        "choices": [
+          "경신환국",
+          "신사환국",
+          "갑술환국",
+          "기사환국"
+        ],
+        "answer_index": 2,
+        "explanation": "갑술환국은 인현왕후의 복위와 함께 남인이失권하고 노론과 소론이 정권을 분점하게 된 사건입니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "조선 숙종 때 남인을 몰아내고 노론과 소론이 분화하는 계기가 된 환국은?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #103 「조선 후기 숙종 대에 서인이 남인을 몰아내고 정권을 잡은 환국으로, 사씨남정기가 배경이 된 사건은?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:50:22"
+    },
+    {
+      "id": 47,
+      "raw_json": {
+        "question": "고려 시대 거란의 제1차 침입 때 외교적 담판으로 강동 6주를 획득한 인물은?",
+        "choices": [
+          "서희",
+          "강감찬",
+          "양규",
+          "서견"
+        ],
+        "answer_index": 0,
+        "explanation": "서희는 거란의 장수 소손녕과 담판을 벌여 영토를 청천강 이까지 넓히고 강동 6주를 획득했습니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "고려 시대 거란의 제1차 침입 때 외교적 담판으로 강동 6주를 획득한 인물은?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "난이도불일치",
+      "reason_detail": "난이도불일치: hard 기준에 맞지 않음 (AI 의견: 지정된 난이도인 hard에 비해 너무 쉬운 중학교 역사 수준의 문제입니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:50:32"
+    },
+    {
+      "id": 51,
+      "raw_json": {
+        "question": "17세기 네덜란드 화가 요하네스 베르메르의 대표작으로 푸른 터번을 두른 소녀가 그려진 그림은?",
+        "choices": [
+          "시녀들",
+          "야경",
+          "생각하는 사람",
+          "진주 귀걸이를 한 소녀"
+        ],
+        "answer_index": 3,
+        "explanation": "'진주 귀걸이를 한 소녀'는 북유럽의 모나리자라고도 불리는 베르메르의 명작입니다.",
+        "difficulty": "hard",
+        "category": "문화·예술"
+      },
+      "question": "17세기 네덜란드 화가 요하네스 베르메르의 대표작으로 푸른 터번을 두른 소녀가 그려진 그림은?",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "stage": "ai_check",
+      "reason_code": "난이도불일치",
+      "reason_detail": "난이도불일치: hard 기준에 맞지 않음 (AI 의견: 지정된 난이도인 hard에 비해 너무 쉬운 미술 상식 수준의 문제입니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:50:32"
+    },
+    {
+      "id": 55,
+      "raw_json": {
+        "question": "고려 시대 거란의 1차 침입 때 외교적 협상으로 강동 6주를 획득한 인물은?",
+        "choices": [
+          "서희",
+          "강감찬",
+          "윤관",
+          "척준경"
+        ],
+        "answer_index": 0,
+        "explanation": "서희는 거란의 장수 소손녕과 담판을 벌여 영토를 청천강 이까지 넓혔습니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "고려 시대 거란의 1차 침입 때 외교적 협상으로 강동 6주를 획득한 인물은?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "난이도불일치",
+      "reason_detail": "난이도불일치: hard 기준에 맞지 않음 (AI 의견: 한국사 기본 상식 문제로 hard 난이도 기준에는 너무 쉽습니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:50:58"
+    },
+    {
+      "id": 56,
+      "raw_json": {
+        "question": "조선 후기 실학자 정약용이 지방관이 지켜야 할 지침을 적어 목민관의 도덕성을 강조한 저서는?",
+        "choices": [
+          "목민심서",
+          "흠흠신서",
+          "아방강역고",
+          "경세유표"
+        ],
+        "answer_index": 0,
+        "explanation": "목민심서는 지방 관리가 백성을 다스릴 때 지켜야 할 도리와 폐정 개혁 방안을 담았습니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "조선 후기 실학자 정약용이 지방관이 지켜야 할 지침을 적어 목민관의 도덕성을 강조한 저서는?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "난이도불일치",
+      "reason_detail": "난이도불일치: hard 기준에 맞지 않음 (AI 의견: 조선시대 실학 관련 매우 유명한 기본 문제로 hard 난이도에 맞지 않습니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:50:58"
+    },
+    {
+      "id": 60,
+      "raw_json": {
+        "question": "고대 그리스 극작가 소포클레스의 비극 작품으로 자신의 운명을 피해 비극에 빠지는 왕은?",
+        "choices": [
+          "오디세우스",
+          "오이디푸스",
+          "아킬레우스",
+          "헤라클레스"
+        ],
+        "answer_index": 1,
+        "explanation": "오이디푸스 왕은 아버지를 죽이고 어머니와 결혼한다는 신탁의 운명을 피하려다 비극에 도달합니다.",
+        "difficulty": "hard",
+        "category": "문화·예술"
+      },
+      "question": "고대 그리스 극작가 소포클레스의 비극 작품으로 자신의 운명을 피해 비극에 빠지는 왕은?",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "stage": "ai_check",
+      "reason_code": "난이도불일치",
+      "reason_detail": "난이도불일치: hard 기준에 맞지 않음 (AI 의견: 오이디푸스 왕은 문학 기본 상식이므로 hard 난이도에 맞지 않습니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:50:59"
+    },
+    {
+      "id": 62,
+      "raw_json": {
+        "question": "고려 시대 거란의 1차 침입 당시 외교적 담판으로 강동 6주를 획득한 인물은?",
+        "choices": [
+          "윤관",
+          "서견",
+          "서희",
+          "강감찬"
+        ],
+        "answer_index": 2,
+        "explanation": "서희는 거란의 소손녕과 담판을 벌여 군사적 충돌 없이 강동 6주를 확보하였습니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "고려 시대 거란의 1차 침입 당시 외교적 담판으로 강동 6주를 획득한 인물은?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "난이도불일치",
+      "reason_detail": "난이도불일치: hard 기준에 맞지 않음 (AI 의견: 지정 난이도에 비해 문제가 너무 쉽습니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:51:24"
+    },
+    {
+      "id": 63,
+      "raw_json": {
+        "question": "조선 후기 영조 대에 탕평책의 일환으로 서원의 난립을 막기 위해 대거 정리한 정책은?",
+        "choices": [
+          "서원정립",
+          "서원철폐",
+          "서원삭주",
+          "서원통폐합"
+        ],
+        "answer_index": 3,
+        "explanation": "영조는 붕당의 근거지가 되는 전국의 많은 서원을 통폐합하여 왕권을 강화하고자 했습니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "조선 후기 영조 대에 탕평책의 일환으로 서원의 난립을 막기 위해 대거 정리한 정책은?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "정답애매",
+      "reason_detail": "정답애매: 정답이 하나가 아니거나 애매함 (AI 의견: 서원 정리는 영조도 일부 관심을 가졌으나 본격적인 대규모 철폐는 대원군 때의 일이며 역사적 명칭이 정확하지 않습니다.) / 난이도불일치: hard 기준에 맞지 않음 (AI 의견: 서원 정리는 영조도 일부 관심을 가졌으나 본격적인 대규모 철폐는 대원군 때의 일이며 역사적 명칭이 정확하지 않습니다.) / 사실오류: 질문·보기에 사실과 다른 내용이 있음 (AI 의견: 서원 정리는 영조도 일부 관심을 가졌으나 본격적인 대규모 철폐는 대원군 때의 일이며 역사적 명칭이 정확하지 않습니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:51:24"
+    },
+    {
+      "id": 65,
+      "raw_json": {
+        "question": "아프리카 대륙과 아시아 대륙을 인위적으로 나누며 지중해와 홍해를 연결하는 수로는?",
+        "choices": [
+          "킬운하",
+          "코린트운하",
+          "파나마운하",
+          "수에즈운하"
+        ],
+        "answer_index": 3,
+        "explanation": "수에즈운하는 이집트에 위치하며 지중해와 홍해를 잇는 세계 주요 해운 통로입니다.",
+        "difficulty": "hard",
+        "category": "지리"
+      },
+      "question": "아프리카 대륙과 아시아 대륙을 인위적으로 나누며 지중해와 홍해를 연결하는 수로는?",
+      "difficulty": "hard",
+      "category": "지리",
+      "stage": "ai_check",
+      "reason_code": "난이도불일치",
+      "reason_detail": "난이도불일치: hard 기준에 맞지 않음 (AI 의견: 지정 난이도에 비해 문제가 너무 쉽습니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:51:24"
+    },
+    {
+      "id": 66,
+      "raw_json": {
+        "question": "19세기 프랑스 화가 조르주 퓌라가 창시한 화법으로, 색채를 작은 점으로 찍어 화면을 구성하는 기법은?",
+        "choices": [
+          "점묘법",
+          "임파스토",
+          "키아로스쿠로",
+          "스푸마토"
+        ],
+        "answer_index": 0,
+        "explanation": "점묘법은 순색의 작은 점들을 캔버스에 찍어 멀리서 볼 때 망막에서 색이 혼합되어 보이도록 하는 회화 기법입니다.",
+        "difficulty": "hard",
+        "category": "문화·예술"
+      },
+      "question": "19세기 프랑스 화가 조르주 퓌라가 창시한 화법으로, 색채를 작은 점으로 찍어 화면을 구성하는 기법은?",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #56 「서양 미술사에서 캔버스에 물감을 점으로 찍어 그림을 완성하는 화법을 무엇이라고 할까요?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:51:40"
+    },
+    {
+      "id": 71,
+      "raw_json": {
+        "question": "아프리카 대륙의 대지구대(Great Rift Valley) 내부에 위치하며, 단층 작용으로 형성되어 아프리카에서 면적이 가장 넓은 담수호는?",
+        "choices": [
+          "탕가니카호",
+          "빅토리아호",
+          "말라위호",
+          "차드호"
+        ],
+        "answer_index": 1,
+        "explanation": "빅토리아호는 아프리카 대지구대 지역에 위치한 아프리카 최대의 호수이자 세계에서 두 번째로 큰 담수호이다.",
+        "difficulty": "hard",
+        "category": "지리"
+      },
+      "question": "아프리카 대륙의 대지구대(Great Rift Valley) 내부에 위치하며, 단층 작용으로 형성되어 아프리카에서 면적이 가장 넓은 담수호는?",
+      "difficulty": "hard",
+      "category": "지리",
+      "stage": "ai_check",
+      "reason_code": "정답애매",
+      "reason_detail": "정답애매: 정답이 하나가 아니거나 애매함 (AI 의견: 빅토리아호는 대지구대 내부에 위치하지 않으며 단층호가 아닌 함몰호입니다.) / 사실오류: 질문·보기에 사실과 다른 내용이 있음 (AI 의견: 빅토리아호는 대지구대 내부에 위치하지 않으며 단층호가 아닌 함몰호입니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:52:16"
+    },
+    {
+      "id": 72,
+      "raw_json": {
+        "question": "조선 시대에 노비의 신분에서 벗어나 뛰어난 의술로 명성을 떨친 의녀는 누구일까요?",
+        "choices": [
+          "신사임당",
+          "논개",
+          "장금이",
+          "선덕여왕"
+        ],
+        "answer_index": 2,
+        "explanation": "장금이는 조선 중기 중종 때의 실존 인물이자 궁중 의녀로 활약하며 왕의 건강을 돌보았습니다.",
+        "difficulty": "easy",
+        "category": "역사"
+      },
+      "question": "조선 시대에 노비의 신분에서 벗어나 뛰어난 의술로 명성을 떨친 의녀는 누구일까요?",
+      "difficulty": "easy",
+      "category": "역사",
+      "stage": "human_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 장금이가 노비 신분에서 벗어났다는 내용은 드라마 설정, 기록에 없음 (창고 #68에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:56:21"
+    },
+    {
+      "id": 73,
+      "raw_json": {
+        "question": "이탈리아의 작곡가 푸치니의 오페라로, 일본을 배경으로 하모니카 주제곡 등이 유명한 작품은?",
+        "choices": [
+          "카르멘",
+          "나비부인",
+          "마술피리",
+          "라트라비아타"
+        ],
+        "answer_index": 1,
+        "explanation": "푸치니가 작곡한 오페라 '나비부인'은 일본을 배경으로 한 비극적인 사랑 이야기입니다.",
+        "difficulty": "normal",
+        "category": "문화·예술"
+      },
+      "question": "이탈리아의 작곡가 푸치니의 오페라로, 일본을 배경으로 하모니카 주제곡 등이 유명한 작품은?",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "stage": "human_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 나비부인에 \"하모니카 주제곡\"은 없음 (창고 #78에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:56:21"
+    },
+    {
+      "id": 74,
+      "raw_json": {
+        "question": "아시아 대륙과 유럽 대륙의 경계에 위치하며, 유럽에서 가장 높은 산맥은?",
+        "choices": [
+          "히말라야산맥",
+          "알타이산맥",
+          "알프스산맥",
+          "로키산맥"
+        ],
+        "answer_index": 2,
+        "explanation": "알프스산맥은 유럽 중남부에 위치하며 몽블랑 등 높은 봉우리들을 포함하는 대표적 산맥입니다.",
+        "difficulty": "normal",
+        "category": "지리"
+      },
+      "question": "아시아 대륙과 유럽 대륙의 경계에 위치하며, 유럽에서 가장 높은 산맥은?",
+      "difficulty": "normal",
+      "category": "지리",
+      "stage": "human_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 알프스산맥은 아시아·유럽 경계가 아님 (경계는 우랄·캅카스) (창고 #84에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:56:21"
+    },
+    {
+      "id": 75,
+      "raw_json": {
+        "question": "조선 시대 임진왜란 당시 이순신 장군이 거북와 함께 왜군의 배를 무찌르기 위해 사용한 대표적인 판옥선 외의 주력 전함은?",
+        "choices": [
+          "판옥선",
+          "비거도",
+          "화차",
+          "신기전"
+        ],
+        "answer_index": 0,
+        "explanation": "조선 시대 수군의 주력 전투함은 튼튼한 판자로 만든 판옥선이었습니다.",
+        "difficulty": "normal",
+        "category": "역사"
+      },
+      "question": "조선 시대 임진왜란 당시 이순신 장군이 거북와 함께 왜군의 배를 무찌르기 위해 사용한 대표적인 판옥선 외의 주력 전함은?",
+      "difficulty": "normal",
+      "category": "역사",
+      "stage": "human_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 질문은 \"판옥선 외의 전함\"인데 정답이 판옥선 (자기모순) (창고 #91에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:56:21"
+    },
+    {
+      "id": 76,
+      "raw_json": {
+        "question": "조선 후기 숙종 대에 서인이 남인을 몰아내고 정권을 잡은 환국으로, 사씨남정기가 배경이 된 사건은?",
+        "choices": [
+          "을사사화",
+          "경신환국",
+          "기사환국",
+          "갑술환국"
+        ],
+        "answer_index": 3,
+        "explanation": "갑술환국은 1694년에 남인이 실권하고 서인이 복권된 사건으로 사씨남정기가 창작된 배경과 관련이 깊다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "조선 후기 숙종 대에 서인이 남인을 몰아내고 정권을 잡은 환국으로, 사씨남정기가 배경이 된 사건은?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "human_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 사씨남정기 배경은 기사환국, 서인이 남인을 몰아낸 환국은 경신·갑술 둘 다 보기에 있음 (창고 #103에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:56:21"
+    },
+    {
+      "id": 77,
+      "raw_json": {
+        "question": "피겨스케이팅에서 도약과 회전이 가장 어렵고 딥인사이드 에지로 도약하는 점프의 종류는?",
+        "choices": [
+          "살코",
+          "악셀",
+          "토루프",
+          "러츠"
+        ],
+        "answer_index": 1,
+        "explanation": "악셀 점프는 앞으로 도약하여 공중에서 반 바퀴를 더 돌아야 하므로 가장 회전수가 많고 어렵다.",
+        "difficulty": "hard",
+        "category": "스포츠"
+      },
+      "question": "피겨스케이팅에서 도약과 회전이 가장 어렵고 딥인사이드 에지로 도약하는 점프의 종류는?",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "stage": "human_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 악셀은 바깥쪽(아웃사이드) 에지로 도약함 (창고 #110에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:56:21"
+    },
+    {
+      "id": 78,
+      "raw_json": {
+        "question": "지각의 구성 원소 중 산소와 규소 다음으로 가장 많은 비율을 차지하며, 지구 전체 질량 기준으로는 가장 풍부한 원소는?",
+        "choices": [
+          "마그네슘",
+          "칼슘",
+          "알루미늄",
+          "철"
+        ],
+        "answer_index": 3,
+        "explanation": "철은 지구 전체 질량의 약 32%를 차지하여 가장 풍부한 원소이며, 지각에서는 산소, 규소 다음으로 많습니다.",
+        "difficulty": "hard",
+        "category": "생활상식"
+      },
+      "question": "지각의 구성 원소 중 산소와 규소 다음으로 가장 많은 비율을 차지하며, 지구 전체 질량 기준으로는 가장 풍부한 원소는?",
+      "difficulty": "hard",
+      "category": "생활상식",
+      "stage": "human_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 지각에서 산소·규소 다음은 알루미늄 (철은 4번째) — 알루미늄이 보기에 있음 (창고 #126에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:56:21"
+    },
+    {
+      "id": 79,
+      "raw_json": {
+        "question": "고려 시대 고위 관료들의 자제들이 국가의 음서 제도를 통해 관직에 진출할 때 대상이 되는 품계의 기준은?",
+        "choices": [
+          "종4품 이상",
+          "정3품 이상",
+          "정5품 이상",
+          "종2품 이상"
+        ],
+        "answer_index": 1,
+        "explanation": "고려 시대의 음서 혜택은 원칙적으로 품계가 정3품 이상인 고위 관료의 자손들에게 주어졌다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "고려 시대 고위 관료들의 자제들이 국가의 음서 제도를 통해 관직에 진출할 때 대상이 되는 품계의 기준은?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "human_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 고려 음서는 5품 이상 관료 자손 대상 — 정5품 이상이 보기에 있음 (창고 #127에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:56:21"
+    },
+    {
+      "id": 80,
+      "raw_json": {
+        "question": "축구 경기에서 수비수가 골키퍼를 제외하고 우리 진영의 마지막 선보다 앞에 있을 때 선언되는 반칙은?",
+        "choices": [
+          "프리킥",
+          "오프사이드",
+          "핸드볼",
+          "파울"
+        ],
+        "answer_index": 1,
+        "explanation": "오프사이드는 공격 시 상대 진영에서 공보다 앞에 위치할 때 적용되는 규칙입니다.",
+        "difficulty": "easy",
+        "category": "스포츠"
+      },
+      "question": "축구 경기에서 수비수가 골키퍼를 제외하고 우리 진영의 마지막 선보다 앞에 있을 때 선언되는 반칙은?",
+      "difficulty": "easy",
+      "category": "스포츠",
+      "stage": "human_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 오프사이드 규칙 설명이 틀림 (수비수 기준으로 잘못 서술, 해설도 틀림) (창고 #64에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:56:35"
+    },
+    {
+      "id": 81,
+      "raw_json": {
+        "question": "오페라에서 반주 없이 대사를 말하듯 빠르게 노래하는 독창 형식을 무엇이라 하는가?",
+        "choices": [
+          "레치타티보",
+          "아리아",
+          "코러스",
+          "서곡"
+        ],
+        "answer_index": 0,
+        "explanation": "레치타티보는 오페라나 칸타타 등에서 극의 줄거리를 전달하기 위해 말하듯이 부르는 곡입니다.",
+        "difficulty": "normal",
+        "category": "문화·예술"
+      },
+      "question": "오페라에서 반주 없이 대사를 말하듯 빠르게 노래하는 독창 형식을 무엇이라 하는가?",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "stage": "human_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 레치타티보는 반주가 있음 (\"반주 없이\"가 틀림) (창고 #87에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:56:35"
+    },
+    {
+      "id": 82,
+      "raw_json": {
+        "question": "농구 경기에서 골대와 가까운 거리에서 뛰어올라 손으로 공을 골대에 내리꽂는 화려한 슛 기술은?",
+        "choices": [
+          "훅슛",
+          "레이업슛",
+          "덩크슛",
+          "점프슛"
+        ],
+        "answer_index": 2,
+        "explanation": "덩크슛은 골프공을 위에서 아래로 내리꽂아 넣는 농구의 대표적인 득점 기술입니다.",
+        "difficulty": "normal",
+        "category": "스포츠"
+      },
+      "question": "농구 경기에서 골대와 가까운 거리에서 뛰어올라 손으로 공을 골대에 내리꽂는 화려한 슛 기술은?",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "stage": "human_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 해설에 \"골프공을\"이라고 잘못 씀 (창고 #96에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:56:35"
+    },
+    {
+      "id": 83,
+      "raw_json": {
+        "question": "고려 시대 무신정권기 이의민을 제거하고 정권을 잡은 최충헌이 권력 유지를 위해 설치한 최고 인사 기구는?",
+        "choices": [
+          "교정도감",
+          "중방",
+          "도병마사",
+          "정방"
+        ],
+        "answer_index": 0,
+        "explanation": "교정도감은 최충헌이 정권을 잡은 후 국정을 총괄하기 위해 설치한 최고 권력 기구이다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "고려 시대 무신정권기 이의민을 제거하고 정권을 잡은 최충헌이 권력 유지를 위해 설치한 최고 인사 기구는?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "human_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: \"최고 인사 기구\"는 정방 — 정방이 보기에 있어 정답이 둘 (창고 #102에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:56:35"
+    },
+    {
+      "id": 84,
+      "raw_json": {
+        "question": "고려 시대 국정을 총괄하던 최고 기구인 중서문하성과 상서성의 고위 관직자들이 모여 국가 중대사를 논의하던 회의 기구는?",
+        "choices": [
+          "제고회의",
+          "도병마사",
+          "식목도감",
+          "재신회의"
+        ],
+        "answer_index": 3,
+        "explanation": "중서문하성의 재신과 상서성의 사문이 모여 국정을 논의하던 회의는 재신회의 또는 도당이라 불렀습니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "고려 시대 국정을 총괄하던 최고 기구인 중서문하성과 상서성의 고위 관직자들이 모여 국가 중대사를 논의하던 회의 기구는?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "human_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 재신·추밀이 모인 회의 기구는 도병마사 — 도병마사가 보기에 있음 (창고 #123에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:56:35"
+    },
+    {
+      "id": 85,
+      "raw_json": {
+        "question": "항성 내부에서 수소 핵융합 반응이 일어날 때, 세 개의 헬륨 원자핵이 융합하여 탄소 원자핵을 생성하는 반응 과정을 일컫는 용어는?",
+        "choices": [
+          "탄소 폭발 과정",
+          "CNO 순환 반응",
+          "양성자-양성자 연쇄",
+          "삼중 알파 반응"
+        ],
+        "answer_index": 3,
+        "explanation": "삼중 알파 반응은 세 개의 알파 입자인 헬륨 원자핵이 결합해 탄소 원자핵을 만드는 항성 내부의 핵융합 과정이다.",
+        "difficulty": "hard",
+        "category": "과학"
+      },
+      "question": "항성 내부에서 수소 핵융합 반응이 일어날 때, 세 개의 헬륨 원자핵이 융합하여 탄소 원자핵을 생성하는 반응 과정을 일컫는 용어는?",
+      "difficulty": "hard",
+      "category": "과학",
+      "stage": "human_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 삼중 알파 반응은 헬륨 핵융합 단계 (질문의 \"수소 핵융합 반응이 일어날 때\"가 틀림) (창고 #131에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-10 14:56:35"
+    },
+    {
+      "id": 87,
+      "raw_json": {
+        "question": "야구 경기에서 투수가 타자에게 공을 던질 때, 스트라이크존을 통과하지 않고 타자의 배트를 헛스윙하게 만드는 주무기는?",
+        "choices": [
+          "보크",
+          "파울볼",
+          "데드볼",
+          "변화구"
+        ],
+        "answer_index": 3,
+        "explanation": "변화구는 타자의 타이밍을 빼앗기 위해 궤도가 휘어지게 던지는 공입니다.",
+        "difficulty": "normal",
+        "category": "스포츠"
+      },
+      "question": "야구 경기에서 투수가 타자에게 공을 던질 때, 스트라이크존을 통과하지 않고 타자의 배트를 헛스윙하게 만드는 주무기는?",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "stage": "ai_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: [재검수 gemini-3.8-flash] 질문·보기에 사실과 다른 내용이 있음 (AI 의견: 변화구는 궤적이 휘거나 속도 차를 주는 구종 전체를 뜻하며 스트라이크존을 통과하지 않는 공만을 의미하지 않으므로 설명에 오류가 있습니다.) (창고 #79에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:08:43"
+    },
+    {
+      "id": 97,
+      "raw_json": {
+        "question": "화학 반응에서 자신은 환원되면서 다른 물질을 산화시키는 능력이 뛰어난 물질을 무엇이라 부르는가?",
+        "choices": [
+          "촉매제",
+          "환원제",
+          "완충제",
+          "산화제"
+        ],
+        "answer_index": 3,
+        "explanation": "산화제는 다른 물질로부터 전자를 빼앗아 산화시키고 자신은 환원되는 성질을 가진 물질이다.",
+        "difficulty": "hard",
+        "category": "과학"
+      },
+      "question": "화학 반응에서 자신은 환원되면서 다른 물질을 산화시키는 능력이 뛰어난 물질을 무엇이라 부르는가?",
+      "difficulty": "hard",
+      "category": "과학",
+      "stage": "ai_check",
+      "reason_code": "난이도불일치",
+      "reason_detail": "난이도불일치: [재검수 gemini-3.8-flash] hard 기준에 맞지 않음 (AI 의견: 중고교 과학 교육과정에서 다루는 기본 개념인 산화제는 상식왕(hard) 수준보다는 보통(normal) 수준에 가깝습니다.) (창고 #104에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:10:22"
+    },
+    {
+      "id": 98,
+      "raw_json": {
+        "question": "지진의 규모를 측정할 때 사용되는 척도로 에너지를 로그 스케일로 나타낸 대표적인 척도는?",
+        "choices": [
+          "수심 척도",
+          "기압 단위",
+          "모멘트 규모",
+          "풍속 지수"
+        ],
+        "answer_index": 2,
+        "explanation": "모멘트 규모는 지진이 방출한 총 에너지 양을 기반으로 계산하여 현대 지진학에서 널리 쓰입니다.",
+        "difficulty": "hard",
+        "category": "생활상식"
+      },
+      "question": "지진의 규모를 측정할 때 사용되는 척도로 에너지를 로그 스케일로 나타낸 대표적인 척도는?",
+      "difficulty": "hard",
+      "category": "생활상식",
+      "stage": "ai_check",
+      "reason_code": "난이도불일치",
+      "reason_detail": "난이도불일치: [재검수 gemini-3.8-flash] hard 기준에 맞지 않음 (AI 의견: 오답 보기가 너무 엉뚱하여 소거가 매우 쉬우므로 hard 난이도에 맞지 않습니다.) (창고 #112에서 옮김)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:10:54"
+    },
+    {
+      "id": 107,
+      "raw_json": {
+        "question": "르네상스 시기 이탈리아의 천재 예술가로 피렌체에서 '모나리자'와 '최후의 만찬'을 그린 화가는?",
+        "choices": [
+          "미켈란젤로",
+          "레오나르도 다 빈치",
+          "라파엘로",
+          "산드로 보티첼리"
+        ],
+        "answer_index": 1,
+        "explanation": "레오나르도 다 빈치는 회화, 과학, 해부학 등 다방면에 뛰어났으며 모나리자와 최후의 만찬을 남겼습니다.",
+        "difficulty": "normal",
+        "category": "문화·예술"
+      },
+      "question": "르네상스 시기 이탈리아의 천재 예술가로 피렌체에서 '모나리자'와 '최후의 만찬'을 그린 화가는?",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "stage": "ai_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 질문·보기에 사실과 다른 내용이 있음 (AI 의견: '최후의 만찬'은 피렌체가 아니라 밀라노의 산타 마리아 델레 그라치에 성당에서 그렸습니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:13:57"
+    },
+    {
+      "id": 108,
+      "raw_json": {
+        "question": "음악에서 악곡의 빠르기를 지시하는 용어 중 '매우 느리게'를 뜻하는 이탈리아어 전문 용어는?",
+        "choices": [
+          "알레그로",
+          "모데라토",
+          "라도르고",
+          "안단테"
+        ],
+        "answer_index": 2,
+        "explanation": "라도르고(Larghissimo)는 음악 용어 중에서도 매우 매우 느리게 연주하라는 뜻을 담고 있습니다.",
+        "difficulty": "normal",
+        "category": "문화·예술"
+      },
+      "question": "음악에서 악곡의 빠르기를 지시하는 용어 중 '매우 느리게'를 뜻하는 이탈리아어 전문 용어는?",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "stage": "ai_check",
+      "reason_code": "정답애매",
+      "reason_detail": "정답애매: 정답이 하나가 아니거나 애매함 (AI 의견: 음악 용어 '라르고(Largo)'가 '라도르고'로 잘못 표기되었습니다.) / 사실오류: 질문·보기에 사실과 다른 내용이 있음 (AI 의견: 음악 용어 '라르고(Largo)'가 '라도르고'로 잘못 표기되었습니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:13:57"
+    },
+    {
+      "id": 109,
+      "raw_json": {
+        "question": "야구 경기에서 한 명의 투수가 경기 시작부터 끝까지 상대 팀 타자에게 단 하나의 안타나 득점도 허용하지 않고 승리하는 기록은?",
+        "choices": [
+          "노히트 노런",
+          "완투승",
+          "완봉승",
+          "퍼펙트 게임"
+        ],
+        "answer_index": 3,
+        "explanation": "퍼펙트 게임은 상대 타자가 단 한 명도 출루하지 못하고 27개의 아웃카운트를 모두 잡아야 달성되는 대기록입니다.",
+        "difficulty": "normal",
+        "category": "스포츠"
+      },
+      "question": "야구 경기에서 한 명의 투수가 경기 시작부터 끝까지 상대 팀 타자에게 단 하나의 안타나 득점도 허용하지 않고 승리하는 기록은?",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "stage": "ai_check",
+      "reason_code": "정답불일치",
+      "reason_detail": "정답불일치: AI는 \"노히트 노런\", 출제 정답은 \"퍼펙트 게임\"",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:13:57"
+    },
+    {
+      "id": 110,
+      "raw_json": {
+        "question": "레오나르도 다 빈치가 그린 대표적인 명화로, 신비로운 미소로 유명한 초상화의 이름은?",
+        "choices": [
+          "절규",
+          "별이 빛나는 밤",
+          "게르니카",
+          "모나리자"
+        ],
+        "answer_index": 3,
+        "explanation": "모나리자는 르네상스 시대의 거장 레오나르도 다 빈치가 제작한 세계에서 가장 유명한 초상화 중 하나입니다.",
+        "difficulty": "normal",
+        "category": "문화·예술"
+      },
+      "question": "레오나르도 다 빈치가 그린 대표적인 명화로, 신비로운 미소로 유명한 초상화의 이름은?",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #3 「이탈리아의 예술가 레오나르도 다빈치가 그린 신비로운 미소의 여인 초상화는 무엇일까요?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:13:59"
+    },
+    {
+      "id": 111,
+      "raw_json": {
+        "question": "프랑스 파리의 루브르 박물관에 소장되어 있으며 레오나르도 다빈치가 그린 대표적인 초상화는?",
+        "choices": [
+          "절규",
+          "생각하는 사람",
+          "모나리자",
+          "별이 빛나는 밤"
+        ],
+        "answer_index": 2,
+        "explanation": "레오나르도 다빈치의 모나리자는 신비로운 미소로 유명한 세계에서 가장 유명한 초상화 중 하나입니다.",
+        "difficulty": "normal",
+        "category": "문화·예술"
+      },
+      "question": "프랑스 파리의 루브르 박물관에 소장되어 있으며 레오나르도 다빈치가 그린 대표적인 초상화는?",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #3 「이탈리아의 예술가 레오나르도 다빈치가 그린 신비로운 미소의 여인 초상화는 무엇일까요?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:14:36"
+    },
+    {
+      "id": 112,
+      "raw_json": {
+        "question": "프랑스의 루브르 박물관에 소장되어 있으며 레오나르도 다빈치가 그린 세계에서 가장 유명한 초상화는?",
+        "choices": [
+          "진주 귀걸이를 한 소녀",
+          "모나리자",
+          "절규",
+          "비너스의 탄생"
+        ],
+        "answer_index": 1,
+        "explanation": "레오나르도 다빈치가 제작한 모나리자는 신비로운 미소로 유명한 세계 최고의 명화입니다.",
+        "difficulty": "normal",
+        "category": "문화·예술"
+      },
+      "question": "프랑스의 루브르 박물관에 소장되어 있으며 레오나르도 다빈치가 그린 세계에서 가장 유명한 초상화는?",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #3 「이탈리아의 예술가 레오나르도 다빈치가 그린 신비로운 미소의 여인 초상화는 무엇일까요?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:14:50"
+    },
+    {
+      "id": 114,
+      "raw_json": {
+        "question": "조선 시대 숙종 때 서인이 몰락하고 남인이 정권을 잡게 된 계기가 된 1680년의 정치적 사건은?",
+        "choices": [
+          "경신환국",
+          "갑술환국",
+          "을사사화",
+          "기사환국"
+        ],
+        "answer_index": 0,
+        "explanation": "경신환국은 1680년 숙종 초에 발생하여 서인이 집권하고 남인이 몰락하게 된 정권 교체 사건입니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "조선 시대 숙종 때 서인이 몰락하고 남인이 정권을 잡게 된 계기가 된 1680년의 정치적 사건은?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "정답애매",
+      "reason_detail": "정답애매: 정답이 하나가 아니거나 애매함 (AI 의견: 1680년 경신환국은 남인이 실각하고 서인이 집권한 사건이며, 서인이 몰락하고 남인이 집권한 사건은 1689년 기사환국입니다.) / 사실오류: 질문·보기에 사실과 다른 내용이 있음 (AI 의견: 1680년 경신환국은 남인이 실각하고 서인이 집권한 사건이며, 서인이 몰락하고 남인이 집권한 사건은 1689년 기사환국입니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:17:02"
+    },
+    {
+      "id": 116,
+      "raw_json": {
+        "question": "발해의 3대 왕으로, 당나라와 전면전을 벌여 산둥반도를 공격하는 등 공격적인 대외 정책을 펼친 왕은?",
+        "choices": [
+          "선왕",
+          "무왕",
+          "성왕",
+          "문왕"
+        ],
+        "answer_index": 1,
+        "explanation": "발해의 무왕은 독자적인 연호인 인안을 사용하고 당의 등주를 공격하는 등 강경한 대외 정책을 펼쳤습니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "발해의 3대 왕으로, 당나라와 전면전을 벌여 산둥반도를 공격하는 등 공격적인 대외 정책을 펼친 왕은?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "정답애매",
+      "reason_detail": "정답애매: 정답이 하나가 아니거나 애매함 (AI 의견: 당나라 등주(산둥반도)를 공격한 왕은 발해의 제2대 무왕이며, 제3대 왕은 문왕입니다.) / 사실오류: 질문·보기에 사실과 다른 내용이 있음 (AI 의견: 당나라 등주(산둥반도)를 공격한 왕은 발해의 제2대 무왕이며, 제3대 왕은 문왕입니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:17:02"
+    },
+    {
+      "id": 122,
+      "raw_json": {
+        "question": "체스 경기에서 왕(King)이 상대의 말로부터 공격을 받아 피할 수 없는 상태가 되어 게임이 끝나는 것을 뜻하는 용어는?",
+        "choices": [
+          "체크",
+          "갬빗",
+          "체크메이트",
+          "스테일메이트"
+        ],
+        "answer_index": 2,
+        "explanation": "체크메이트는 왕이 피할 수 없는 공격을 받아 게임에서 최종적으로 승패가 결정되는 상태를 말합니다.",
+        "difficulty": "hard",
+        "category": "스포츠"
+      },
+      "question": "체스 경기에서 왕(King)이 상대의 말로부터 공격을 받아 피할 수 없는 상태가 되어 게임이 끝나는 것을 뜻하는 용어는?",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "stage": "ai_check",
+      "reason_code": "난이도불일치",
+      "reason_detail": "난이도불일치: hard 기준에 맞지 않음 (AI 의견: 체크메이트는 대중적으로 널리 쓰이는 기본 용어로 hard 난이도에 비해 너무 쉽습니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:17:03"
+    },
+    {
+      "id": 123,
+      "raw_json": {
+        "question": "펜싱 경기에서 세 가지 종목 중 유일하게 찌르기뿐만 아니라 칼날의 전체 면으로 베는 공격이 허용되는 종목은?",
+        "choices": [
+          "사브르",
+          "에페",
+          "플뢰레",
+          "포일"
+        ],
+        "answer_index": 0,
+        "explanation": "사브르는 찌르기와 함께 베기 공격이 모두 유효 점수로 인정되는 펜싱의 역동적인 종목입니다.",
+        "difficulty": "hard",
+        "category": "스포츠"
+      },
+      "question": "펜싱 경기에서 세 가지 종목 중 유일하게 찌르기뿐만 아니라 칼날의 전체 면으로 베는 공격이 허용되는 종목은?",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #22 「펜싱의 세 세부 종목 중 상체(몸통, 팔, 머리)를 공격 대상으로 하며 찌르기뿐만 아니라 베기까지 허용되는 종목은?」",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:17:08"
+    },
+    {
+      "id": 124,
+      "raw_json": {
+        "question": "조선 숙종 때 장희빈의 소생을 세자로 책봉하는 것에 반대하다가 제주도로 유배되어 사망한 조선 시대의 대학자는?",
+        "choices": [
+          "박세당",
+          "이이",
+          "윤증",
+          "송시열"
+        ],
+        "answer_index": 3,
+        "explanation": "송시열은 기사환국 때 세자 책봉 반대 상소를 올렸다가 정계에서 밀려나 제주도로 유배 도중 사약을 받아 사망했습니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "조선 숙종 때 장희빈의 소생을 세자로 책봉하는 것에 반대하다가 제주도로 유배되어 사망한 조선 시대의 대학자는?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 질문·보기에 사실과 다른 내용이 있음 (AI 의견: 송시열은 제주도에서 사망한 것이 아니라, 국문을 받기 위해 한양으로 압송되던 도중 전라도 정읍에서 사약을 받고 사망했습니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:18:31"
+    },
+    {
+      "id": 125,
+      "raw_json": {
+        "question": "로마 제국 역사상 원로원에 의해 군인 황제 시대의 혼란을 수습하고 정권을 잡았으나 기독교를 극도로 박해했던 황제는?",
+        "choices": [
+          "마르쿠스 아우렐리우스",
+          "디오클레티아누스",
+          "네로",
+          "콘스탄티누스"
+        ],
+        "answer_index": 1,
+        "explanation": "디오클레티아누스 황제는 3세기 위기를 수습하고 제국을 재편했으나 기독교도에 대한 대대적인 박해를 단행했습니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "로마 제국 역사상 원로원에 의해 군인 황제 시대의 혼란을 수습하고 정권을 잡았으나 기독교를 극도로 박해했던 황제는?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 질문·보기에 사실과 다른 내용이 있음 (AI 의견: 디오클레티아누스는 원로원에 의해 선출된 것이 아니라 군대에 의해 황제로 추대되었습니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:18:31"
+    },
+    {
+      "id": 126,
+      "raw_json": {
+        "question": "프랑스 혁명 시기 루이 16세와 마리 앙투아네트가 처형당하기 전 수감되어 있었던 파리의 대표적인 감옥은?",
+        "choices": [
+          "바스티유 감옥",
+          "콩시에르주리",
+          "빈센느 성",
+          "타이거 감옥"
+        ],
+        "answer_index": 1,
+        "explanation": "콩시에르주리는 프랑스 혁명 당시 단두대로 가기 전 죄수들이 마지막으로 수감되었던 파리의 악명 높은 감옥입니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "프랑스 혁명 시기 루이 16세와 마리 앙투아네트가 처형당하기 전 수감되어 있었던 파리의 대표적인 감옥은?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 질문·보기에 사실과 다른 내용이 있음 (AI 의견: 마리 앙투아네트는 콩시에르주리에 수감되었다가 처형되었으나, 루이 16세는 탕플 탑에 수감되어 있다가 처형장으로 향했습니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:18:32"
+    },
+    {
+      "id": 127,
+      "raw_json": {
+        "question": "지구 자기장의 역선이 지표면과 이루는 각도를 뜻하며, 적자에서 90도가 되는 이 물리량을 무엇이라 하는가?",
+        "choices": [
+          "요각",
+          "복각",
+          "편각",
+          "승각"
+        ],
+        "answer_index": 1,
+        "explanation": "복각은 지구 자기장의 방향이 지표면과 이루는 각도로, 자기 적도에서는 0도, 자기 극지방에서는 90도가 됩니다.",
+        "difficulty": "hard",
+        "category": "과학"
+      },
+      "question": "지구 자기장의 역선이 지표면과 이루는 각도를 뜻하며, 적자에서 90도가 되는 이 물리량을 무엇이라 하는가?",
+      "difficulty": "hard",
+      "category": "과학",
+      "stage": "ai_check",
+      "reason_code": "사실오류",
+      "reason_detail": "사실오류: 질문·보기에 사실과 다른 내용이 있음 (AI 의견: 복각은 자기적도(0도)가 아닌 자극(지자기 극)에서 90도가 됩니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:18:32"
+    },
+    {
+      "id": 129,
+      "raw_json": {
+        "question": "피겨스케이팅 점프 기술 중 토마크(발끝)를 튀겨서 도약하며, 전진하여 바깥쪽 에지로 도약하는 고난도 점프의 이름은?",
+        "choices": [
+          "토루프",
+          "악셀",
+          "루츠",
+          "살코"
+        ],
+        "answer_index": 2,
+        "explanation": "루츠는 스케이트 날의 바깥쪽 에지로 활주하다가 반대쪽 발의 토를 찍고 도약하는 고난도 점프 기술입니다.",
+        "difficulty": "hard",
+        "category": "스포츠"
+      },
+      "question": "피겨스케이팅 점프 기술 중 토마크(발끝)를 튀겨서 도약하며, 전진하여 바깥쪽 에지로 도약하는 고난도 점프의 이름은?",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "stage": "ai_check",
+      "reason_code": "정답불일치",
+      "reason_detail": "정답불일치: AI는 \"악셀\", 출제 정답은 \"루츠\" (AI 의견: 전진 도약하는 악셀 점프는 토(발끝)를 튀기는 토 점프가 아니라 날의 에지를 이용하는 에지 점프입니다.) / 정답애매: 정답이 하나가 아니거나 애매함 (AI 의견: 전진 도약하는 악셀 점프는 토(발끝)를 튀기는 토 점프가 아니라 날의 에지를 이용하는 에지 점프입니다.) / 사실오류: 질문·보기에 사실과 다른 내용이 있음 (AI 의견: 전진 도약하는 악셀 점프는 토(발끝)를 튀기는 토 점프가 아니라 날의 에지를 이용하는 에지 점프입니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:18:32"
+    },
+    {
+      "id": 130,
+      "raw_json": {
+        "category": "과학",
+        "question": "일반적으로 금속의 전기 전도도가 온도에 따라 변하는 특성과 관련하여, 온도가 올라갈수록 저항이 증가하는 대부분의 금속과 달리 온도가 올라갈수록 전기 저항이 감소하는 물질을 가리키는 말은?",
+        "choices": [
+          "초전도체",
+          "반도체",
+          "절연체",
+          "유전체"
+        ],
+        "answer_index": 1,
+        "explanation": "반도체는 온도가 상승하면 전하 운반주가 증가하여 일반적으로 저항이 감소하는 특성을 지닙니다.",
+        "difficulty": "hard"
+      },
+      "question": "일반적으로 금속의 전기 전도도가 온도에 따라 변하는 특성과 관련하여, 온도가 올라갈수록 저항이 증가하는 대부분의 금속과 달리 온도가 올라갈수록 전기 저항이 감소하는 물질을 가리키는 말은?",
+      "difficulty": "hard",
+      "category": "과학",
+      "stage": "code_check",
+      "reason_code": "길이초과",
+      "reason_detail": "길이초과: 질문 104자 (최대 100자)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:18:37"
+    },
+    {
+      "id": 132,
+      "raw_json": {
+        "question": "고려 시대 무신정권기 중방의 권력에 맞서 민중들이 봉기하였으며, 정중부의 난 이후 전국적으로 일어난 대표적인 농민·천민 봉기의 시발점이 된 사건은?",
+        "choices": [
+          "무신 정권기 초기 봉기",
+          "이나·의민의 난",
+          "만적의 난",
+          "무신정변"
+        ],
+        "answer_index": 0,
+        "explanation": "무신정변 이후 사회적 혼란 속에서 공주 명학소에서 일어난 망이·망소이의 난 등 하층민의 저항이 본격화되었습니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "고려 시대 무신정권기 중방의 권력에 맞서 민중들이 봉기하였으며, 정중부의 난 이후 전국적으로 일어난 대표적인 농민·천민 봉기의 시발점이 된 사건은?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "정답불일치",
+      "reason_detail": "정답불일치: AI는 \"만적의 난\", 출제 정답은 \"무신 정권기 초기 봉기\" (AI 의견: 정중부 집권기 봉기의 시발점은 망이·망소이의 난 등이며, 보기의 내용과 명칭(이나·의민의 난 등)이 부정확하여 정답을 특정하기 어렵습니다.) / 정답애매: 정답이 하나가 아니거나 애매함 (AI 의견: 정중부 집권기 봉기의 시발점은 망이·망소이의 난 등이며, 보기의 내용과 명칭(이나·의민의 난 등)이 부정확하여 정답을 특정하기 어렵습니다.) / 난이도불일치: hard 기준에 맞지 않음 (AI 의견: 정중부 집권기 봉기의 시발점은 망이·망소이의 난 등이며, 보기의 내용과 명칭(이나·의민의 난 등)이 부정확하여 정답을 특정하기 어렵습니다.) / 사실오류: 질문·보기에 사실과 다른 내용이 있음 (AI 의견: 정중부 집권기 봉기의 시발점은 망이·망소이의 난 등이며, 보기의 내용과 명칭(이나·의민의 난 등)이 부정확하여 정답을 특정하기 어렵습니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:19:35"
+    },
+    {
+      "id": 135,
+      "raw_json": {
+        "question": "19세기 후반 프랑스에서 시작되어 눈에 보이는 색채와 빛의 순간적인 변화를 포착하여 그린 화가들의 예술 운동을 무엇이라 하는가?",
+        "choices": [
+          "표현주의",
+          "초현실주의",
+          "인상주의",
+          "입체주의"
+        ],
+        "answer_index": 2,
+        "explanation": "인상주의는 빛에 따라시시각각 변하는 사물의 색채와 인상을 화폭에 담으려 했던 예술 운동입니다.",
+        "difficulty": "hard",
+        "category": "문화·예술"
+      },
+      "question": "19세기 후반 프랑스에서 시작되어 눈에 보이는 색채와 빛의 순간적인 변화를 포착하여 그린 화가들의 예술 운동을 무엇이라 하는가?",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "stage": "ai_check",
+      "reason_code": "난이도불일치",
+      "reason_detail": "난이도불일치: hard 기준에 맞지 않음 (AI 의견: 인상주의는 널리 알려진 대중적인 미술 사조로 hard 난이도에 비해 너무 쉽습니다.)",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:19:35"
+    },
+    {
+      "id": 138,
+      "raw_json": {
+        "question": "조선 시대 숙종 대에 붕당 정치의 폐해를 극복하고자 왕권 강화를 위해 시행한 제도 개혁은?",
+        "choices": [
+          "탕평책",
+          "균역법",
+          "환국",
+          "대동법"
+        ],
+        "answer_index": 2,
+        "explanation": "숙종은 정권 교체인 환국을 통해 상대 붕당을 완전히 배제하는 일당 전제화 방식으로 왕권을 강화했습니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "조선 시대 숙종 대에 붕당 정치의 폐해를 극복하고자 왕권 강화를 위해 시행한 제도 개혁은?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "채점못함",
+      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:19:41"
+    },
+    {
+      "id": 139,
+      "raw_json": {
+        "question": "고려 시대 무신정권기 최충헌이 권력 유지와 치안 유지를 위해 설치한 최고 인사 및 감찰 기구는?",
+        "choices": [
+          "서방",
+          "정방",
+          "교정도가니",
+          "도도감"
+        ],
+        "answer_index": 2,
+        "explanation": "교정도가니(교정도감)는 최충헌이 설치하여 국정을 농단하고 반대파를 숙청하던 최고 권력 기구입니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "고려 시대 무신정권기 최충헌이 권력 유지와 치안 유지를 위해 설치한 최고 인사 및 감찰 기구는?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "채점못함",
+      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:19:41"
+    },
+    {
+      "id": 140,
+      "raw_json": {
+        "question": "신라 문무왕 대에 당나라의 세력을 한반도에서 몰아내고 삼국 통일을 완수하는 결정적 계기가 된 전투는?",
+        "choices": [
+          "평양성 전투",
+          "매소성 전투",
+          "백강 전투",
+          "황산벌 전투"
+        ],
+        "answer_index": 1,
+        "explanation": "매소성 전투와 기벌포 전투의 승리로 신라는 당나라 군대를 축출하고 삼국 통일을 이룩했습니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "신라 문무왕 대에 당나라의 세력을 한반도에서 몰아내고 삼국 통일을 완수하는 결정적 계기가 된 전투는?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "채점못함",
+      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:19:41"
+    },
+    {
+      "id": 141,
+      "raw_json": {
+        "question": "일반 상대성 이론에서 질량을 가진 물체 때문에 시공간이 휘어지면서 빛이 꺾이는 현상을 무엇이라 하는가?",
+        "choices": [
+          "콤프턴 산란",
+          "체렌코프 복사",
+          "도플러 효과",
+          "중력 렌즈 현상"
+        ],
+        "answer_index": 3,
+        "explanation": "거대한 천체의 강한 중력장이 빛을 굴절시키는 현상을 중력 렌즈 현상이라고 합니다.",
+        "difficulty": "hard",
+        "category": "과학"
+      },
+      "question": "일반 상대성 이론에서 질량을 가진 물체 때문에 시공간이 휘어지면서 빛이 꺾이는 현상을 무엇이라 하는가?",
+      "difficulty": "hard",
+      "category": "과학",
+      "stage": "ai_check",
+      "reason_code": "채점못함",
+      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:19:41"
+    },
+    {
+      "id": 142,
+      "raw_json": {
+        "question": "양자역학에서 입자의 위치와 운동량을 동시에 정확하게 측정하는 것이 원리적으로 불가능하다는 법칙은?",
+        "choices": [
+          "열역학 제2법칙",
+          "파울리 배타 원리",
+          "앙페르 법칙",
+          "하이젠베르크 불확정성 원리"
+        ],
+        "answer_index": 3,
+        "explanation": "하이젠베르크의 불확정성 원리는 미시 세계의 본질적 한계를 설명하는 양자역학의 핵심 원리입니다.",
+        "difficulty": "hard",
+        "category": "과학"
+      },
+      "question": "양자역학에서 입자의 위치와 운동량을 동시에 정확하게 측정하는 것이 원리적으로 불가능하다는 법칙은?",
+      "difficulty": "hard",
+      "category": "과학",
+      "stage": "ai_check",
+      "reason_code": "채점못함",
+      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:19:41"
+    },
+    {
+      "id": 143,
+      "raw_json": {
+        "question": "아프리카 대륙과 유럽 대륙 사이에 위치하며, 지중해와 대서양을 연결하는 좁은 해협의 이름은?",
+        "choices": [
+          "말라카 해협",
+          "지브롤터 해협",
+          "호르무즈 해협",
+          "보스포루스 해협"
+        ],
+        "answer_index": 1,
+        "explanation": "지브롤터 해협은 이베리아반도와 북아프리카 사이에 위치하여 대서양과 지중해를 잇는 요충지입니다.",
+        "difficulty": "hard",
+        "category": "지리"
+      },
+      "question": "아프리카 대륙과 유럽 대륙 사이에 위치하며, 지중해와 대서양을 연결하는 좁은 해협의 이름은?",
+      "difficulty": "hard",
+      "category": "지리",
+      "stage": "ai_check",
+      "reason_code": "채점못함",
+      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:19:41"
+    },
+    {
+      "id": 144,
+      "raw_json": {
+        "question": "스페인의 화가 프란시스코 고야가 만년에 자신의 저택 벽면에 그려 넣은, 어둡고 기괴한 분위기의 연작 벽화들을 통틀어 이르는 말은?",
+        "choices": [
+          "푸른 시기",
+          "검은 그림",
+          "황금 시대",
+          "장미 회화"
+        ],
+        "answer_index": 1,
+        "explanation": "고야는 말년에 정신적 고통을 반영하여 식인 괴물 사투르누스 등이 포함된 어둡고 충격적인 검은 그림을 남겼습니다.",
+        "difficulty": "hard",
+        "category": "문화·예술"
+      },
+      "question": "스페인의 화가 프란시스코 고야가 만년에 자신의 저택 벽면에 그려 넣은, 어둡고 기괴한 분위기의 연작 벽화들을 통틀어 이르는 말은?",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "stage": "ai_check",
+      "reason_code": "채점못함",
+      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:19:41"
+    },
+    {
+      "id": 145,
+      "raw_json": {
+        "question": "근대 5종 경기에 포함되지 않는 종목은 무엇인가?",
+        "choices": [
+          "사격",
+          "펜싱",
+          "사이클",
+          "승마"
+        ],
+        "answer_index": 2,
+        "explanation": "근대 5종은 펜싱, 수영, 승마, 레이저 런(사격+육상)으로 구성되며 사이클은 포함되지 않습니다.",
+        "difficulty": "hard",
+        "category": "스포츠"
+      },
+      "question": "근대 5종 경기에 포함되지 않는 종목은 무엇인가?",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "stage": "ai_check",
+      "reason_code": "채점못함",
+      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:19:41"
+    },
+    {
+      "id": 146,
+      "raw_json": {
+        "question": "피겨 스케이팅 점프 기술 중, 토룹 점프와 유사하지만 스케이트 날의 안쪽 에지를 사용하여 도약하는 점프는?",
+        "choices": [
+          "플립 점프",
+          "루프 점프",
+          "살코 점프",
+          "악셀 점프"
+        ],
+        "answer_index": 2,
+        "explanation": "살코 점프는 왼발 안쪽 에지로 도약하여 공중 회전한 뒤 착지하는 피겨 스케이팅의 대표적인 점프입니다.",
+        "difficulty": "hard",
+        "category": "스포츠"
+      },
+      "question": "피겨 스케이팅 점프 기술 중, 토룹 점프와 유사하지만 스케이트 날의 안쪽 에지를 사용하여 도약하는 점프는?",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "stage": "ai_check",
+      "reason_code": "채점못함",
+      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:19:41"
+    },
+    {
+      "id": 147,
+      "raw_json": {
+        "question": "야구 경기에서 투수가 한 이닝 동안 단 3개의 공으로 세 명의 타자를 모두 아웃시키는 상황을 뜻하는 용어는?",
+        "choices": [
+          "퍼펙트 게임",
+          "인닝 그리드",
+          "인사이드 더 파크 홈런",
+          "노히트 노런"
+        ],
+        "answer_index": 1,
+        "explanation": "단 3구 만에 한 이닝을 끝내는 진귀한 기록을 야구에서는 이닝 그리드 혹은 매직 넘버 등으로 부르기도 합니다.",
+        "difficulty": "hard",
+        "category": "스포츠"
+      },
+      "question": "야구 경기에서 투수가 한 이닝 동안 단 3개의 공으로 세 명의 타자를 모두 아웃시키는 상황을 뜻하는 용어는?",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "stage": "ai_check",
+      "reason_code": "채점못함",
+      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
+      "model": "gemini-3.5-flash-lite",
+      "created_at": "2026-12-11 09:19:41"
+    },
+    {
+      "id": 148,
+      "raw_json": {
+        "question": "펜싱 종목 중 찌르기뿐만 아니라 베기 공격이 가능하며, 상반신 전체가 유효 타격 부위인 종목은?",
+        "choices": [
+          "사브르",
+          "플뢰레",
+          "라피에르",
+          "에페"
+        ],
+        "answer_index": 0,
+        "explanation": "사브르는 기병대의 칼싸움에서 유래하여 베기와 찌르기가 모두 허용되며 상반신 전체를 공격 대상으로 한다.",
+        "difficulty": "hard",
+        "category": "스포츠"
+      },
+      "question": "펜싱 종목 중 찌르기뿐만 아니라 베기 공격이 가능하며, 상반신 전체가 유효 타격 부위인 종목은?",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #22 「펜싱의 세 세부 종목 중 상체(몸통, 팔, 머리)를 공격 대상으로 하며 찌르기뿐만 아니라 베기까지 허용되는 종목은?」",
+      "model": "gemini-3.6-flash",
+      "created_at": "2026-12-11 09:46:17"
+    },
+    {
+      "id": 149,
+      "raw_json": {
+        "question": "테니스 경기에서 한 선수가 단 한 게임도 얻지 못하고 6대 0으로 세트를 내주는 상황을 뜻하는 용어는?",
+        "choices": [
+          "베이글",
+          "듀스",
+          "브레이크",
+          "도넛"
+        ],
+        "answer_index": 0,
+        "explanation": "테니스에서 6-0으로 세트가 끝나는 것을 스코어 0의 모양에 비유하여 '베이글'이라고 부릅니다.",
+        "difficulty": "hard",
+        "category": "스포츠"
+      },
+      "question": "테니스 경기에서 한 선수가 단 한 게임도 얻지 못하고 6대 0으로 세트를 내주는 상황을 뜻하는 용어는?",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #108 「테니스 경기에서 한 선수가 게임을 하나도 빼앗기지 않고 승리하는 것을 뜻하는 용어는?」",
+      "model": "gemini-3.6-flash",
+      "created_at": "2026-12-11 09:47:31"
+    },
+    {
+      "id": 150,
+      "raw_json": {
+        "question": "조선 시대 왕의 비서 기관인 승정원의 6승지 중 병조의 업무를 담당하던 관직의 명칭은?",
+        "choices": [
+          "우승지",
+          "좌부승지",
+          "좌승지",
+          "우부승지"
+        ],
+        "answer_index": 1,
+        "explanation": "승정원의 6승지 중 도승지는 이조, 좌승지는 호조, 우승지는 예조, 좌부승지는 병조를 각각 담당했습니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "조선 시대 왕의 비서 기관인 승정원의 6승지 중 병조의 업무를 담당하던 관직의 명칭은?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "ai_check",
+      "reason_code": "정답불일치",
+      "reason_detail": "정답불일치: AI는 \"좌승지\", 출제 정답은 \"좌부승지\"",
+      "model": "gemini-3.6-flash",
+      "created_at": "2026-12-11 09:47:40"
+    },
+    {
+      "id": 151,
+      "raw_json": {
+        "question": "골프 경기에서 한 홀의 기준 타수(파)보다 3타 적은 타수로 홀아웃하는 것을 뜻하는 용어는?",
+        "choices": [
+          "알바트로스",
+          "보기",
+          "버디",
+          "이글"
+        ],
+        "answer_index": 0,
+        "explanation": "파 5 홀에서 2타 만에 넣는 것처럼 기준 타수보다 3타 적게 홀에 공을 넣는 것을 알바트로스라고 부릅니다.",
+        "difficulty": "hard",
+        "category": "스포츠"
+      },
+      "question": "골프 경기에서 한 홀의 기준 타수(파)보다 3타 적은 타수로 홀아웃하는 것을 뜻하는 용어는?",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #167 「골프에서 규정 타수보다 3타 적게 홀을 마무리하는 것을 가리키는 전문 용어는?」",
+      "model": "gemini-3.6-flash",
+      "created_at": "2026-12-11 09:48:29"
+    },
+    {
+      "id": 152,
+      "raw_json": {
+        "question": "조정 경기에서 직접 노를 젓지 않고 키를 조종하며 선수들의 구령과 페이스를 지시하는 키잡이 선수는?",
+        "choices": [
+          "스컬",
+          "콕스",
+          "스트로크",
+          "바우"
+        ],
+        "answer_index": 1,
+        "explanation": "조정 경기에서 콕스는 배의 키를 잡고 선수들에게 구령을 붙이며 전체 페이스를 지휘하는 키잡이 역할을 합니다.",
+        "difficulty": "hard",
+        "category": "스포츠"
+      },
+      "question": "조정 경기에서 직접 노를 젓지 않고 키를 조종하며 선수들의 구령과 페이스를 지시하는 키잡이 선수는?",
+      "difficulty": "hard",
+      "category": "스포츠",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #120 「조정 경기에서 배의 방향을 조종하고 전체 선수들의 박자와 호흡을 맞추는 역할을 하는 사람은?」",
+      "model": "gemini-3.6-flash",
+      "created_at": "2026-12-11 09:49:11"
+    }
+  ]
+}
