@@ -1,4 +1,5 @@
 // 창고 읽기/쓰기 함수 모음. SQL은 여기에만 둔다.
+import { REPORT_CHECK_AT } from '../game/rules.js';
 
 function rowToQuestion(r) {
   return { ...r, choices: JSON.parse(r.choices) };
@@ -154,9 +155,18 @@ export function demoteQuestion(db, q, stage, reasons) {
   }
 }
 
-/** 대결 중 신고: 신고 횟수 +1 */
+/** 대결 중 신고: 신고 횟수 +1. 돌려주는 값: 새 신고 횟수 (문제가 없으면 0) */
 export function reportQuestion(db, id) {
   db.prepare('UPDATE questions SET report_count = report_count + 1 WHERE id = ?').run(id);
+  return db.prepare('SELECT report_count FROM questions WHERE id = ?').get(id)?.report_count ?? 0;
+}
+
+/** 자동 점검할 문제: 신고가 기준 이상 쌓인 것 (많이 신고된 것부터) */
+export function reportedToCheck(db, limit, threshold = REPORT_CHECK_AT) {
+  return db
+    .prepare('SELECT * FROM questions WHERE report_count >= ? ORDER BY report_count DESC, id LIMIT ?')
+    .all(threshold, limit)
+    .map(rowToQuestion);
 }
 
 /** 신고된 문제 (많이 신고된 것부터) */
@@ -246,3 +256,4 @@ export function recentRejected(db, limit) {
       return { ...r, raw };
     });
 }
+

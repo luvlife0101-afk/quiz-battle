@@ -5,12 +5,13 @@ import { io as connect } from 'socket.io-client';
 import { openDb } from '../src/db/index.js';
 import { insertQuestion, reportQuestion, reportedQuestions, clearReports } from '../src/db/questionStore.js';
 import { prepareCandidate } from '../src/factory/codeCheck.js';
-import { scoreFor, cleanNickname, QUESTIONS_PER_GAME } from '../src/game/rules.js';
+import { scoreFor, cleanNickname, QUESTIONS_PER_GAME, REPORT_CHECK_AT } from '../src/game/rules.js';
 import { pickQuestions } from '../src/game/questionPicker.js';
 import { Room } from '../src/game/room.js';
 import { RoomManager } from '../src/game/roomManager.js';
 import { createGameServer } from '../src/server/gameServer.js';
 import { RateLimiter, clientKey } from '../src/server/rateLimit.js';
+import { ReportChecker } from '../src/server/reportChecker.js';
 
 // ───── 도우미 ─────
 function fakeClock() {
@@ -363,6 +364,72 @@ describe('서버 보호', () => {
   });
 });
 
+describe('신고 자동 점검기', () => {
+  test('요청이 겹치면 한 번 더만 돌고, 클라이언트는 한 번만 만듦', async () => {
+    let runs = 0;
+    let made = 0;
+    let release;
+    const gate = new Promise((r) => (release = r));
+    const checker = new ReportChecker({
+      db: null,
+      makeClient: async () => (made++, {}),
+      log: () => {},
+      sweepMs: 0,
+      check: async () => {
+        runs++;
+        if (runs === 1) await gate;
+      },
+    });
+    const first = checker.request();
+    checker.request();
+    checker.request(); // 점검 중 여러 번 요청 → 끝난 뒤 한 번만 더
+    release();
+    await first;
+    await checker.running;
+    assert.equal(runs, 2);
+    assert.equal(made, 1);
+  });
+
+  test('Gemini 부품·키 문제로 클라이언트를 못 만들면 꺼지고 더 시도 안 함', async () => {
+    const logs = [];
+    let tries = 0;
+    const checker = new ReportChecker({
+      db: null,
+      makeClient: async () => {
+        tries++;
+        throw new Error("Cannot find package '@google/genai'");
+      },
+      log: (m) => logs.push(m),
+      sweepMs: 0,
+      check: async () => {},
+    });
+    await checker.request();
+    await checker.request();
+    assert.equal(tries, 1);
+    assert.ok(checker.disabled);
+    assert.match(logs[0], /자동 점검을 켜지 못했습니다/);
+  });
+
+  test('서버: 신고가 기준에 닿을 때 점검 요청', async () => {
+    const db = openDb(':memory:');
+    fillDb(db);
+    let requests = 0;
+    const server = createGameServer({ db, log: () => {}, reportChecker: { request: () => requests++ } });
+    try {
+      const target = db.prepare('SELECT id FROM questions LIMIT 1').get().id;
+      db.prepare('UPDATE questions SET report_count = ? WHERE id = ?').run(REPORT_CHECK_AT - 2, target);
+      const deps = server.manager.makeRoomDeps('1234');
+      deps.onReport(target); // 기준 - 1
+      assert.equal(requests, 0);
+      deps.onReport(target); // 기준 도달
+      assert.equal(requests, 1);
+    } finally {
+      await server.close();
+      db.close();
+    }
+  });
+});
+
 describe('분야 고르기', () => {
   test('방장만, 게임 중이 아닐 때만 바꿈. 없는 분야는 랜덤. 시작할 때 분야로 문제를 받음', () => {
     const asked = [];
@@ -433,15 +500,15 @@ describe('문제 신고', () => {
     assert.deepEqual(reported, [11, 12, 11]);
   });
 
-  test('창고: 신고 횟수 기록·목록·지우기, 3번 쌓인 문제는 대결에 안 나옴', () => {
+  test('창고: 신고 횟수 기록·목록·지우기, 기준만큼 쌓인 문제는 점검 전까지 대결에 안 나옴', () => {
     const db = openDb(':memory:');
     fillDb(db, { easy: 4, normal: 4, hard: 3 });
     const target = db.prepare("SELECT id FROM questions WHERE difficulty = 'easy' ORDER BY id LIMIT 1").get().id;
     reportQuestion(db, target);
     assert.deepEqual(reportedQuestions(db).map((q) => [q.id, q.report_count]), [[target, 1]]);
-    reportQuestion(db, target);
-    reportQuestion(db, target);
-    for (let i = 0; i < 5; i++) assert.ok(!pickQuestions(db).some((q) => q.id === target), '신고 3번이면 빠져야 함');
+    for (let n = 2; n < REPORT_CHECK_AT; n++) assert.equal(reportQuestion(db, target), n); // 새 신고 횟수를 돌려줌
+    assert.equal(reportQuestion(db, target), REPORT_CHECK_AT);
+    for (let i = 0; i < 5; i++) assert.ok(!pickQuestions(db).some((q) => q.id === target), '기준만큼 신고되면 빠져야 함');
     assert.ok(clearReports(db, target));
     assert.equal(reportedQuestions(db).length, 0);
   });

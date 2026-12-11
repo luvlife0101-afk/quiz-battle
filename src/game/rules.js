@@ -34,9 +34,10 @@ export const MAX_ROOMS = 1000;
 // 서버 보호: 한 곳(IP)에서 1분에 만들 수 있는 방 수
 export const ROOM_CREATE_LIMIT = { max: 10, windowMs: 60000 };
 
-// 대결 중 '이 문제 이상해요' 신고가 이만큼 쌓인 문제는 다음 판부터 내지 않는다 (npm run reported 로 확인)
+// 대결 중 '이 문제 이상해요' 신고가 이만큼 쌓이면 Gemini로 자동 점검한다.
+//   문제없으면 신고를 0으로 되돌리고, 틀렸으면 창고에서 뺀다. 점검이 끝날 때까지는 대결에 내지 않는다.
 // 신고 횟수는 서로 다른 판(방)에서 받은 것만 센다 — 한 판에서 여러 명이 신고해도 1번.
-export const REPORT_HIDE_AT = 3;
+export const REPORT_CHECK_AT = 10;
 
 // 점수: 맞히면 기본 500점 + 남은 시간 비율만큼 최대 500점. 틀리거나 안 풀면 0점.
 export const SCORE_BASE = 500;

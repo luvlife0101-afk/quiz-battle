@@ -6,7 +6,7 @@ import { Server } from 'socket.io';
 import { RoomManager } from '../game/roomManager.js';
 import { pickQuestions } from '../game/questionPicker.js';
 import { reportQuestion } from '../db/questionStore.js';
-import { TIMING, ROOM_CREATE_LIMIT, publicRules } from '../game/rules.js';
+import { TIMING, ROOM_CREATE_LIMIT, REPORT_CHECK_AT, publicRules } from '../game/rules.js';
 import { RateLimiter, clientKey } from './rateLimit.js';
 import { ROOT } from '../config.js';
 
@@ -46,7 +46,10 @@ async function serveStatic(req, res) {
  * @param db     문제 창고 (openDb 결과)
  * @param timing 시간 설정 (테스트에서 짧게)
  */
-export function createGameServer({ db, timing = TIMING, log = console.log, roomCreateLimit = ROOM_CREATE_LIMIT }) {
+/**
+ * @param reportChecker 신고 자동 점검기 (없으면 점검하지 않음 — 신고 쌓인 문제는 대결에서 빠진 채로)
+ */
+export function createGameServer({ db, timing = TIMING, log = console.log, roomCreateLimit = ROOM_CREATE_LIMIT, reportChecker = null }) {
   const createLimiter = new RateLimiter(roomCreateLimit);
   const httpServer = http.createServer((req, res) => {
     serveStatic(req, res).catch(() => res.writeHead(500).end());
@@ -58,8 +61,9 @@ export function createGameServer({ db, timing = TIMING, log = console.log, roomC
       getQuestions: (category) => pickQuestions(db, undefined, category),
       broadcast: (event, data) => io.to(code).emit(event, data),
       onReport: (questionId) => {
-        reportQuestion(db, questionId);
-        log(`🚩 문제 #${questionId} 신고됨 (npm run reported 로 확인)`);
+        const count = reportQuestion(db, questionId);
+        log(`🚩 문제 #${questionId} 신고됨 (${count}번째)`);
+        if (count >= REPORT_CHECK_AT) reportChecker?.request();
       },
       timing,
     }),

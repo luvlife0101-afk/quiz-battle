@@ -9,6 +9,9 @@ import { seedIfEmpty } from '../db/backup.js';
 import { countQuestions } from '../game/questionPicker.js';
 import { QUESTIONS_PER_GAME } from '../game/rules.js';
 import { createGameServer } from '../server/gameServer.js';
+import { ReportChecker } from '../server/reportChecker.js';
+import { createGeminiClient } from '../factory/geminiClient.js';
+import { REPORT_CHECK_AT } from '../game/rules.js';
 
 const port = Number.parseInt(process.env.PORT ?? '3000', 10) || 3000;
 const host = process.env.HOST || undefined; // 컨테이너(noltr)에서는 0.0.0.0
@@ -23,7 +26,15 @@ if (n === 0) {
   process.exit(1);
 }
 
-const server = createGameServer({ db });
+// 신고 자동 점검: Gemini 키와 채점 모델이 있을 때만 (없으면 신고 쌓인 문제는 대결에서 빠진 채로)
+let reportChecker = null;
+if (config.apiKey && config.checkModel) {
+  reportChecker = new ReportChecker({
+    db,
+    makeClient: () => createGeminiClient({ apiKey: config.apiKey, model: config.checkModel, intervalMs: config.callIntervalMs }),
+  });
+}
+const server = createGameServer({ db, reportChecker });
 server.httpServer.on('error', (e) => {
   if (e.code === 'EADDRINUSE') console.log(`⛔ ${port}번 포트를 이미 다른 프로그램이 쓰고 있습니다. 이미 서버가 켜져 있는지 확인하세요.`);
   else console.log(`⛔ 서버 오류: ${e.message}`);
@@ -40,11 +51,16 @@ const lan = Object.values(networkInterfaces())
 console.log(`🎮 퀴즈 대결 서버가 켜졌습니다 (창고 문제 ${n}개, 한 판 ${QUESTIONS_PER_GAME}문제)`);
 console.log(`   이 컴퓨터에서:  http://localhost:${port}`);
 if (lan.length) console.log(`   같은 와이파이:  ${lan.join('  ')}`);
+console.log(reportChecker
+  ? `   🔎 신고 ${REPORT_CHECK_AT}번 쌓인 문제는 ${config.checkModel}로 자동 점검합니다`
+  : `   ⏸️ Gemini 키가 없어 신고 자동 점검은 꺼져 있습니다 (신고 ${REPORT_CHECK_AT}번 쌓인 문제는 대결에서 빠짐)`);
 console.log('   끄려면 이 창에서 Ctrl+C');
+reportChecker?.start();
 
 // Ctrl+C(SIGINT) 또는 컨테이너·서비스 종료(SIGTERM) 때 깔끔하게 끈다
 const shutdown = async () => {
   console.log('\n👋 서버를 끕니다.');
+  reportChecker?.stop();
   await server.close();
   db.close();
   process.exit(0);

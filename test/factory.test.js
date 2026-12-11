@@ -17,6 +17,8 @@ import { decideDifficulty, rescueDifficultyRejects } from '../src/factory/rescue
 import { redact } from '../src/config.js';
 import { buildGeneratePrompt, HARD_GUIDE } from '../src/factory/prompts.js';
 import { exportStore, importStore, seedIfEmpty } from '../src/db/backup.js';
+import { checkReported } from '../src/factory/reportCheck.js';
+import { REPORT_CHECK_AT } from '../src/game/rules.js';
 
 // ───────── 가짜 문제 데이터 ─────────
 const Q = (category, question, choices, answer_index, explanation = '테스트용 가짜 해설입니다.', difficulty = 'easy') => ({
@@ -547,6 +549,58 @@ describe('어려움 문제 출제 지시', () => {
     assert.ok(hard.includes(HARD_GUIDE) && /모나리자/.test(hard));
     assert.ok(!normal.includes(HARD_GUIDE));
     assert.match(hard, /정확히 3개/);
+  });
+});
+
+describe('신고 자동 점검', () => {
+  const setup = () => {
+    const db = openDb(':memory:');
+    const ok = insertQuestion(db, prepareCandidate(G1), 'lite', 'lite');
+    const wrong = insertQuestion(db, prepareCandidate(AI_WRONG), 'lite', 'lite');
+    const few = insertQuestion(db, prepareCandidate(S1), 'lite', 'lite');
+    const set = db.prepare('UPDATE questions SET report_count = ? WHERE id = ?');
+    set.run(REPORT_CHECK_AT, ok);
+    set.run(REPORT_CHECK_AT + 2, wrong);
+    set.run(REPORT_CHECK_AT - 1, few); // 아직 기준 미만 → 점검 안 함
+    return { db, ok, wrong, few };
+  };
+
+  test(`신고 ${REPORT_CHECK_AT}번: 문제없으면 신고 초기화, 틀리면 창고에서 뺌, 기준 미만은 그대로`, async () => {
+    const { db, ok, wrong, few } = setup();
+    const genai = fakeGenai({ answers: answerMap(G1, AI_WRONG), wrongOn: [AI_WRONG.question] });
+    const { client } = await makeClient(genai, { model: 'flash' });
+    const s = await checkReported({ db, client, log: quiet });
+    assert.deepEqual([s.total, s.cleared, s.removed], [2, 1, 1]);
+    assert.equal(genai.calls.length, 1);
+    assert.ok(!genai.calls[0].contents.includes(S1.question));
+    const get = (id) => db.prepare('SELECT report_count, checked_by FROM questions WHERE id = ?').get(id);
+    assert.deepEqual({ ...get(ok) }, { report_count: 0, checked_by: 'flash' });
+    assert.equal(get(wrong), undefined); // 창고에서 빠짐
+    assert.equal(get(few).report_count, REPORT_CHECK_AT - 1);
+    const [rej] = recentRejected(db, 5);
+    assert.equal(rej.reason_code, '정답불일치');
+    assert.match(rej.reason_detail, new RegExp(`신고 ${REPORT_CHECK_AT + 2}번 → 자동 점검 flash`));
+    // 다시 돌려도 더 할 것이 없음
+    assert.equal((await checkReported({ db, client, log: quiet })).total, 0);
+  });
+
+  test('난이도만 안 맞으면 난이도를 고치고 신고 초기화', async () => {
+    const { db, ok } = setup();
+    const genai = fakeGenai({ answers: answerMap(G1, AI_WRONG), difficultyOn: { [G1.question]: 'normal' } });
+    const { client } = await makeClient(genai, { model: 'flash' });
+    const s = await checkReported({ db, client, log: quiet });
+    assert.equal(s.relabeled, 1);
+    const row = db.prepare('SELECT report_count, difficulty FROM questions WHERE id = ?').get(ok);
+    assert.deepEqual({ ...row }, { report_count: 0, difficulty: 'normal' });
+  });
+
+  test('한도 초과면 아무것도 안 바뀌고 (대결에서 빠진 채로) 다음에 다시', async () => {
+    const { db } = setup();
+    const daily = Object.assign(new Error('quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier'), { status: 429 });
+    const { client } = await makeClient(fakeGenai({ failPlan: () => daily }), { model: 'flash' });
+    const s = await checkReported({ db, client, log: quiet });
+    assert.match(s.stoppedReason, /하루 요청 수/);
+    assert.equal(db.prepare('SELECT COUNT(*) n FROM questions WHERE report_count >= ?').get(REPORT_CHECK_AT).n, 2);
   });
 });
 

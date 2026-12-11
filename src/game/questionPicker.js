@@ -2,14 +2,14 @@
 //  - 난이도별 개수는 ROUND_PLAN 대로. 덜 나온 문제(used 가 작은 것)부터, 같으면 무작위.
 //  - 어떤 난이도가 모자라면 다른 난이도에서 채운다.
 //  - 고른 문제는 used 를 1 올린다 (다음 판에 덜 나오게).
-//  - 신고가 REPORT_HIDE_AT 번 쌓인 문제는 내지 않는다.
+//  - 신고가 REPORT_CHECK_AT 번 쌓인 문제는 점검이 끝날 때까지 내지 않는다.
 //  - 분야를 고른 방이면 그 분야에서만 고르고, 그 분야 문제가 모자랄 때만 다른 분야에서 채운다.
-import { ROUND_PLAN, REPORT_HIDE_AT } from './rules.js';
+import { ROUND_PLAN, REPORT_CHECK_AT } from './rules.js';
 
 // $ids = 이미 고른 번호들, $diff = 난이도(없으면 아무거나), $cat = 분야(없으면 아무거나), $n = 개수
 const SELECT = `SELECT id, question, choices, answer_index, explanation, difficulty, category
   FROM questions
-  WHERE report_count < ${REPORT_HIDE_AT} AND id NOT IN (SELECT value FROM json_each($ids))
+  WHERE report_count < ${REPORT_CHECK_AT} AND id NOT IN (SELECT value FROM json_each($ids))
     AND ($diff IS NULL OR difficulty = $diff) AND ($cat IS NULL OR category = $cat)
   ORDER BY used ASC, random() LIMIT $n`;
 
