@@ -674,7 +674,7 @@
       "model": "gemini-3.8-flash",
       "checked_by": "gemini-3.8-flash",
       "created_at": "2026-12-10 14:43:47",
-      "used": 1,
+      "used": 2,
       "report_count": 0
     },
     {
@@ -1073,7 +1073,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": "gemini-3.8-flash",
       "created_at": "2026-12-10 14:44:39",
-      "used": 1,
+      "used": 2,
       "report_count": 0
     },
     {
@@ -1220,7 +1220,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": "gemini-3.8-flash",
       "created_at": "2026-12-10 14:45:05",
-      "used": 1,
+      "used": 2,
       "report_count": 0
     },
     {
@@ -2081,7 +2081,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": "gemini-3.8-flash",
       "created_at": "2026-12-11 09:03:48",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -2102,7 +2102,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": "gemini-3.8-flash",
       "created_at": "2026-12-11 09:13:29",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -2123,7 +2123,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": "gemini-3.8-flash",
       "created_at": "2026-12-11 09:13:29",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -2270,7 +2270,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": "gemini-3.8-flash",
       "created_at": "2026-12-11 09:13:57",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -2417,7 +2417,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": "gemini-3.8-flash",
       "created_at": "2026-12-11 09:18:31",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -2438,7 +2438,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": "gemini-3.8-flash",
       "created_at": "2026-12-11 09:18:32",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -2501,7 +2501,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": "gemini-3.8-flash",
       "created_at": "2026-12-11 09:19:35",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -2543,7 +2543,7 @@
       "model": "gemini-3.8-flash",
       "checked_by": null,
       "created_at": "2026-12-11 09:38:48",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -2858,7 +2858,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": null,
       "created_at": "2026-12-11 09:38:49",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -2879,7 +2879,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": null,
       "created_at": "2026-12-11 09:38:49",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -3257,7 +3257,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": null,
       "created_at": "2026-12-11 09:38:50",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -3278,7 +3278,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": null,
       "created_at": "2026-12-11 09:38:50",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -3320,7 +3320,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": null,
       "created_at": "2026-12-11 09:38:50",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -3509,7 +3509,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": null,
       "created_at": "2026-12-11 09:38:50",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -3698,7 +3698,7 @@
       "model": "gemini-3.6-flash",
       "checked_by": "gemini-3.5-flash",
       "created_at": "2026-12-11 09:46:27",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -3950,7 +3950,7 @@
       "model": "gemini-3.6-flash",
       "checked_by": "gemini-3.5-flash",
       "created_at": "2026-12-11 09:48:51",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -3971,7 +3971,7 @@
       "model": "gemini-3.6-flash",
       "checked_by": "gemini-3.5-flash",
       "created_at": "2026-12-11 09:48:51",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
