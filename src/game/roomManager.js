@@ -6,7 +6,7 @@
 // '방 나가기'를 직접 누르면 바로 지운다.
 import { randomBytes } from 'node:crypto';
 import { Room } from './room.js';
-import { RECONNECT_GRACE_MS } from './rules.js';
+import { RECONNECT_GRACE_MS, cleanCategory } from './rules.js';
 
 const realClock = { now: () => Date.now(), setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout: (t) => clearTimeout(t) };
 const randomToken = () => randomBytes(18).toString('base64url'); // 남이 짐작할 수 없는 입장권
@@ -31,10 +31,11 @@ export class RoomManager {
     }
   }
 
-  create(socketId, nick) {
+  create(socketId, nick, category = null) {
     this.leave(socketId);
     const code = this.newCode();
     const room = new Room({ code, ...this.makeRoomDeps(code) });
+    room.category = cleanCategory(category);
     const playerId = this.newId();
     const res = room.addPlayer(playerId, nick);
     if (res.error) {

@@ -53,7 +53,7 @@ export function createGameServer({ db, timing = TIMING, log = console.log }) {
 
   const manager = new RoomManager({
     makeRoomDeps: (code) => ({
-      getQuestions: () => pickQuestions(db),
+      getQuestions: (category) => pickQuestions(db, undefined, category),
       broadcast: (event, data) => io.to(code).emit(event, data),
       onReport: (questionId) => {
         reportQuestion(db, questionId);
@@ -80,8 +80,8 @@ export function createGameServer({ db, timing = TIMING, log = console.log }) {
     };
 
     socket.on('create_room', (data, ack) => {
-      const res = manager.create(socket.id, data?.nick);
-      if (res.ok) log(`🏠 방 ${res.code} 생성 (방 ${manager.rooms.size}개)`);
+      const res = manager.create(socket.id, data?.nick, data?.category);
+      if (res.ok) log(`🏠 방 ${res.code} 생성 · ${manager.rooms.get(res.code).category ?? '랜덤'} (방 ${manager.rooms.size}개)`);
       enter(res, ack);
     });
     socket.on('join_room', (data, ack) => enter(manager.join(socket.id, data?.code, data?.nick), ack));
@@ -107,6 +107,10 @@ export function createGameServer({ db, timing = TIMING, log = console.log }) {
       const s = mine();
       reply(ack, s ? s.room.answer(s.playerId, data?.choice) : { error: '방에 들어가 있지 않습니다.' });
     });
+    socket.on('set_category', (data, ack) => {
+      const s = mine();
+      reply(ack, s ? s.room.setCategory(s.playerId, data?.category) : { error: '방에 들어가 있지 않습니다.' });
+    });
     socket.on('report', (data, ack) => {
       const s = mine();
       reply(ack, s ? s.room.report(s.playerId, data?.index) : { error: '방에 들어가 있지 않습니다.' });
@@ -126,8 +130,11 @@ export function createGameServer({ db, timing = TIMING, log = console.log }) {
     listen: (port, host) => new Promise((resolve) => httpServer.listen(port, host, () => resolve(httpServer.address().port))),
     close: () =>
       new Promise((resolve) => {
-        manager.dispose();
-        io.close(() => resolve());
+        // 연결을 먼저 끊고 나서 정리한다 (거꾸로 하면 끊기는 순간 '1분 자리 맡아 두기' 타이머가 새로 걸려 1분간 안 꺼짐)
+        io.close(() => {
+          manager.dispose();
+          resolve();
+        });
       }),
   };
 }

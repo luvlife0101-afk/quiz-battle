@@ -4,6 +4,10 @@
   const socket = io();
   const LETTERS = ['1', '2', '3', '4'];
   const DIFF = { easy: '쉬움', normal: '보통', hard: '어려움' };
+  const CAT_ICON = { 역사: '📜', 과학: '🔬', 지리: '🌏', '문화·예술': '🎨', 스포츠: '⚽', 생활상식: '💡' };
+  const catLabel = (c) => (c ? `${CAT_ICON[c] ?? ''} ${c}`.trim() : '🎲 랜덤');
+  let categories = []; // 서버 규칙에서 받음
+  let homeCategory = localStorage.getItem('quiz-category') || null;
 
   let me = null; // 내 id
   let room = null; // 서버가 보낸 방 상태
@@ -97,7 +101,7 @@
   }
   $('btn-create').onclick = () => {
     if (!nick()) return setError('home-error', '닉네임을 입력하세요.');
-    socket.emit('create_room', { nick: nick() }, (res) => entered(res, 'home-error'));
+    socket.emit('create_room', { nick: nick(), category: homeCategory }, (res) => entered(res, 'home-error'));
   };
   $('btn-join').onclick = () => {
     if (!nick()) return setError('home-error', '닉네임을 입력하세요.');
@@ -132,14 +136,39 @@
     setTimeout(() => ($('btn-copy').textContent = '초대 링크 복사'), 2000);
   };
 
+  /** 분야 고르기 버튼들: 🎲 랜덤 + 분야 6개 */
+  function renderCats(box, selected, onPick) {
+    box.replaceChildren();
+    for (const c of [null, ...categories]) {
+      const b = el('button', '', catLabel(c));
+      b.type = 'button';
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', String(c === selected));
+      b.onclick = () => onPick(c);
+      box.append(b);
+    }
+  }
+  function renderHomeCats() {
+    if (homeCategory && !categories.includes(homeCategory)) homeCategory = null;
+    renderCats($('home-cats'), homeCategory, (c) => {
+      homeCategory = c;
+      if (c) localStorage.setItem('quiz-category', c);
+      else localStorage.removeItem('quiz-category');
+      renderHomeCats();
+    });
+  }
+
   // ───── 첫 화면 '게임 방법' (숫자는 서버 규칙 파일에서 받음) ─────
   socket.on('rules', (r) => {
+    categories = r.categories ?? [];
+    renderHomeCats();
     const plan = r.plan.map((p) => `${DIFF[p.difficulty] ?? p.difficulty} ${p.count}`).join(' · ');
     const lines = [
       [`${r.minPlayers}~${r.maxPlayers}명`, '이 4자리 방 번호로 모여서 대결해요.'],
       [`한 판 ${r.total}문제`, ` (${plan}), 쉬운 문제부터 나와요.`],
       [`문제당 ${r.questionSec}초`, '. 모두 답을 고르면 바로 정답이 공개돼요.'],
       [`맞히면 ${r.scoreBase}~${r.scoreMax}점`, '. 빨리 맞힐수록 점수가 높아요. 틀리거나 시간이 지나면 0점.'],
+      ['분야를 고를 수 있어요', '. 🎲 랜덤은 모든 분야가 섞여 나와요. 방장은 대기실에서 분야를 바꿀 수 있어요.'],
       ['점수가 가장 높은 사람이 1등', '! 방장이 "한 판 더"를 누르면 같은 방에서 다시 해요.'],
     ];
     const ul = $('rules-list');
@@ -206,6 +235,12 @@
       ul.append(li);
     }
     const isHost = room.hostId === me;
+    $('lobby-cat-name').textContent = catLabel(room.category);
+    $('lobby-cats').hidden = !isHost;
+    if (isHost)
+      renderCats($('lobby-cats'), room.category ?? null, (c) =>
+        socket.emit('set_category', { category: c }, (res) => setError('lobby-error', res?.error))
+      );
     $('btn-start').hidden = !isHost;
     $('btn-start').disabled = room.players.length < 2;
     $('lobby-hint').textContent =

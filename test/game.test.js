@@ -60,8 +60,8 @@ function makeRoom(questions = [Q(1), Q(2)]) {
   return { room, clock, events, last };
 }
 
-function fillDb(db, perDifficulty = { easy: 4, normal: 5, hard: 4 }) {
-  let n = 0;
+function fillDb(db, perDifficulty = { easy: 4, normal: 5, hard: 4 }, category = '과학') {
+  let n = db.prepare('SELECT COUNT(*) AS n FROM questions').get().n;
   for (const [difficulty, count] of Object.entries(perDifficulty)) {
     for (let i = 0; i < count; i++) {
       n++;
@@ -71,7 +71,7 @@ function fillDb(db, perDifficulty = { easy: 4, normal: 5, hard: 4 }) {
         answer_index: 0,
         explanation: `테스트 해설 ${n}`,
         difficulty,
-        category: '과학',
+        category,
       };
       insertQuestion(db, prepareCandidate(q), 'test', 'test');
     }
@@ -150,6 +150,30 @@ describe('문제 고르기', () => {
     const qs = pickQuestions(db);
     assert.equal(qs.length, 10);
     assert.equal(qs.filter((q) => q.difficulty === 'hard').length, 1);
+  });
+
+  test('분야를 고르면 그 분야에서만, 쉬운 것부터', () => {
+    const db = openDb(':memory:');
+    fillDb(db, { easy: 4, normal: 5, hard: 4 }, '역사');
+    fillDb(db, { easy: 4, normal: 5, hard: 4 }, '과학');
+    const qs = pickQuestions(db, undefined, '역사');
+    assert.equal(qs.length, 10);
+    assert.ok(qs.every((q) => q.category === '역사'));
+    assert.deepEqual(qs.map((q) => q.difficulty), ['easy', 'easy', 'easy', 'normal', 'normal', 'normal', 'normal', 'hard', 'hard', 'hard']);
+    // 랜덤(null)은 분야 구분 없이
+    assert.equal(pickQuestions(db, undefined, null).length, 10);
+  });
+
+  test('고른 분야가 모자라면 같은 분야 다른 난이도 → 그래도 모자라면 다른 분야로 채움', () => {
+    const db = openDb(':memory:');
+    fillDb(db, { easy: 6, normal: 1, hard: 0 }, '스포츠'); // 스포츠 7문제뿐
+    fillDb(db, { easy: 5, normal: 5, hard: 5 }, '지리');
+    const qs = pickQuestions(db, undefined, '스포츠');
+    assert.equal(qs.length, 10);
+    assert.equal(new Set(qs.map((q) => q.id)).size, 10);
+    assert.equal(qs.filter((q) => q.category === '스포츠').length, 7);
+    const order = { easy: 0, normal: 1, hard: 2 };
+    assert.ok(qs.every((q, i) => i === 0 || order[qs[i - 1].difficulty] <= order[q.difficulty]), '쉬운 것부터');
   });
 });
 
@@ -293,6 +317,41 @@ describe('방 번호 관리', () => {
     m.leave('p3');
     assert.equal(m.rooms.has(a.code), false);
     assert.equal(m.rooms.size, 1);
+  });
+});
+
+describe('분야 고르기', () => {
+  test('방장만, 게임 중이 아닐 때만 바꿈. 없는 분야는 랜덤. 시작할 때 분야로 문제를 받음', () => {
+    const asked = [];
+    const clock = fakeClock();
+    const room = new Room({
+      code: '1234',
+      getQuestions: (category) => (asked.push(category), [Q(1), Q(2)]),
+      broadcast: () => {},
+      timing: TIMING,
+      clock,
+    });
+    room.addPlayer('a', '철수');
+    room.addPlayer('b', '영희');
+    assert.equal(room.publicState().category, null);
+    assert.match(room.setCategory('b', '역사').error, /방장만/);
+    assert.ok(room.setCategory('a', '역사').ok);
+    assert.equal(room.publicState().category, '역사');
+    assert.ok(room.setCategory('a', '없는분야').ok);
+    assert.equal(room.category, null);
+    room.setCategory('a', '지리');
+    room.start('a');
+    assert.deepEqual(asked, ['지리']);
+    assert.match(room.setCategory('a', '역사').error, /게임 중/);
+  });
+
+  test('방 만들 때 분야 지정', () => {
+    const mgr = new RoomManager({ makeRoomDeps: () => ({ getQuestions: () => [], broadcast: () => {}, timing: TIMING, clock: fakeClock() }) });
+    const a = mgr.create('s1', '철수', '스포츠');
+    assert.equal(mgr.rooms.get(a.code).category, '스포츠');
+    const b = mgr.create('s2', '영희', '<script>');
+    assert.equal(mgr.rooms.get(b.code).category, null);
+    mgr.dispose();
   });
 });
 
@@ -456,6 +515,7 @@ describe('실제 서버로 대결 한 판', () => {
       assert.deepEqual([rules.minPlayers, rules.maxPlayers, rules.total, rules.scoreBase, rules.scoreMax], [2, 4, 10, 500, 1000]);
       assert.equal(rules.questionSec, 0); // 이 테스트는 문제당 0.4초로 돌리므로 0초로 반올림
       assert.deepEqual(rules.plan.map((p) => p.count), [3, 4, 3]);
+      assert.deepEqual(rules.categories, ['역사', '과학', '지리', '문화·예술', '스포츠', '생활상식']);
 
       const made = await call(A, 'create_room', { nick: '철수' });
       assert.ok(made.ok);

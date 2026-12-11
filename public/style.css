@@ -150,6 +150,27 @@ button.link { border: none; background: none; color: var(--muted); text-decorati
 .rules ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; line-height: 1.5; font-size: 14px; color: #d9d2ff; }
 .rules b { color: var(--cyan); }
 
+/* ───── 분야 고르기 ───── */
+.cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.cats[hidden] { display: none; }
+.cats button {
+  font-size: 14px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #d9d2ff;
+  background: rgba(0, 0, 0, 0.3);
+}
+.cats button[aria-checked="true"] {
+  color: #fff;
+  border-color: transparent;
+  background: linear-gradient(90deg, var(--pink), var(--violet));
+  box-shadow: 0 0 14px rgba(255, 61, 154, 0.45);
+}
+.lobby-cat { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.lobby-cat .cats { justify-content: center; }
+.cat-name { color: var(--gold); margin-left: 6px; }
+
 /* ───── 대기실 ───── */
 .big-code {
   font-size: 64px;

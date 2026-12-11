@@ -3,7 +3,7 @@
 // 정답 번호는 정답 공개 때에만 밖으로 내보낸다 (문제를 낼 때는 숨김).
 // 연결이 끊긴 사람은 자리를 지운 게 아니라 '끊김'으로 표시만 한다 (다시 들어오면 그대로 이어서).
 // 언제 자리를 완전히 지울지는 방 관리(roomManager)가 정한다.
-import { MIN_PLAYERS, MAX_PLAYERS, TIMING, scoreFor, cleanNickname } from './rules.js';
+import { MIN_PLAYERS, MAX_PLAYERS, TIMING, scoreFor, cleanNickname, cleanCategory } from './rules.js';
 
 const realClock = { now: () => Date.now(), setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout: (t) => clearTimeout(t) };
 
@@ -15,6 +15,7 @@ export class Room {
    */
   constructor({ code, getQuestions, broadcast, onReport = () => {}, timing = TIMING, clock = realClock }) {
     Object.assign(this, { code, getQuestions, broadcast, onReport, timing, clock });
+    this.category = null; // null = 🎲 랜덤, 아니면 분야 이름
     this.reports = new Set(); // '문제번호:사람' — 한 사람이 같은 문제를 여러 번 신고하지 못하게
     this.players = new Map(); // id → { id, nick, score, answer, connected }
     this.hostId = null;
@@ -92,12 +93,21 @@ export class Room {
     return [...this.players.values()].filter((p) => p.connected).length;
   }
 
+  /** 분야 바꾸기: 방장만, 게임 중이 아닐 때만 */
+  setCategory(byId, category) {
+    if (byId !== this.hostId) return { error: '방장만 분야를 바꿀 수 있습니다.' };
+    if (this.phase !== 'lobby' && this.phase !== 'finished') return { error: '게임 중에는 바꿀 수 없습니다.' };
+    this.category = cleanCategory(category);
+    this.sendState();
+    return { ok: true };
+  }
+
   // ───── 진행 ─────
   start(byId) {
     if (byId !== this.hostId) return { error: '방장만 시작할 수 있습니다.' };
     if (this.phase !== 'lobby' && this.phase !== 'finished') return { error: '이미 진행 중입니다.' };
     if (this.connectedCount() < MIN_PLAYERS) return { error: `${MIN_PLAYERS}명 이상 모여야 시작할 수 있습니다.` };
-    const questions = this.getQuestions();
+    const questions = this.getQuestions(this.category);
     if (!questions.length) return { error: '창고에 문제가 없습니다. 먼저 npm run make 로 문제를 만드세요.' };
     this.questions = questions;
     this.index = -1;
@@ -220,6 +230,7 @@ export class Room {
       code: this.code,
       phase: this.phase,
       hostId: this.hostId,
+      category: this.category,
       index: this.index,
       total: this.questions.length,
       players: [...this.players.values()].map((p) => ({

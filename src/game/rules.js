@@ -1,5 +1,11 @@
 // 대결 규칙 (숫자만 바꾸면 게임 규칙이 바뀐다)
 import { findBadWord } from './nicknameFilter.js';
+import { CATEGORIES } from '../quiz/rules.js';
+
+/** 방의 분야: null = 🎲 랜덤(모든 분야 섞어서), 아니면 분야 이름 하나 */
+export function cleanCategory(c) {
+  return CATEGORIES.includes(c) ? c : null;
+}
 
 export const MIN_PLAYERS = 2;
 export const MAX_PLAYERS = 4;
@@ -55,5 +61,6 @@ export function publicRules(timing = TIMING) {
     questionSec: Math.round(timing.questionMs / 1000),
     scoreBase: SCORE_BASE,
     scoreMax: SCORE_BASE + SCORE_SPEED,
+    categories: CATEGORIES,
   };
 }

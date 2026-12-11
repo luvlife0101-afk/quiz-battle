@@ -20,6 +20,9 @@
       <label class="field">닉네임
         <input id="nick" maxlength="10" placeholder="예) 개붕이" autocomplete="off">
       </label>
+      <div class="field">문제 분야
+        <div id="home-cats" class="cats" role="radiogroup" aria-label="문제 분야"></div>
+      </div>
       <button id="btn-create" class="primary">새 방 만들기</button>
       <div class="or">또는</div>
       <div class="join-row">
@@ -38,6 +41,10 @@
       <p class="muted">방 번호</p>
       <div id="lobby-code" class="big-code">----</div>
       <button id="btn-copy" class="small">초대 링크 복사</button>
+      <div class="lobby-cat">
+        <p class="muted">문제 분야 <b id="lobby-cat-name" class="cat-name">🎲 랜덤</b></p>
+        <div id="lobby-cats" class="cats" role="radiogroup" aria-label="문제 분야" hidden></div>
+      </div>
       <ul id="lobby-players" class="players"></ul>
       <p id="lobby-hint" class="muted"></p>
       <button id="btn-start" class="primary" hidden>게임 시작</button>
