@@ -20,6 +20,8 @@ export const config = {
   model: (process.env.GEMINI_MODEL ?? '').trim(),
   // 채점(AI 교차 채점·재채점)만 다른 모델로 할 때. 비워두면 GEMINI_MODEL 과 같은 모델로 채점.
   checkModel: (process.env.GEMINI_CHECK_MODEL ?? '').trim() || (process.env.GEMINI_MODEL ?? '').trim(),
+  // (선택) 어려움(hard) 문제만 다른(더 똑똑한) 모델로 출제할 때. 비워두면 GEMINI_MODEL 로 출제.
+  hardModel: (process.env.GEMINI_HARD_MODEL ?? '').trim() || (process.env.GEMINI_MODEL ?? '').trim(),
   // .env 에 GEMINI_CHECK_MODEL 을 직접 적었는지 (재검수는 이게 있어야 함)
   checkModelSet: (process.env.GEMINI_CHECK_MODEL ?? '').trim() !== '',
   dbPath: process.env.QUIZ_DB_PATH || path.join(ROOT, 'data', 'quiz.db'),

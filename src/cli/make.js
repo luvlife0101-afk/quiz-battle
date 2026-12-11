@@ -1,4 +1,6 @@
 // 명령어: 문제 만들기   예) npm run make -- easy 10
+//   모델을 이번만 바꾸려면:  npm run make -- hard 10 --gen=gemini-3.6-flash --check=gemini-3.5-flash
+//   (어려움은 .env 의 GEMINI_HARD_MODEL 이 있으면 그 모델로 출제)
 import { config, redact } from '../config.js';
 import { openDb } from '../db/index.js';
 import { DIFFICULTIES, MAX_PER_RUN } from '../quiz/rules.js';
@@ -23,7 +25,9 @@ function printSummary(s) {
 }
 
 async function main() {
-  const [diffArg, countArg] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  const flag = (name) => args.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3).trim() || null;
+  const [diffArg, countArg] = args.filter((a) => !a.startsWith('--'));
   const difficulty = String(diffArg ?? '').toLowerCase();
   if (!DIFFICULTIES.includes(difficulty)) {
     console.log('사용법: npm run make -- <난이도> <개수>');
@@ -53,15 +57,18 @@ async function main() {
     return;
   }
 
+  const genModel = flag('gen') || (difficulty === 'hard' ? config.hardModel : config.model);
+  const checkModel = flag('check') || config.checkModel;
+
   const db = openDb(config.dbPath);
   const opts = { apiKey: config.apiKey, intervalMs: config.callIntervalMs };
-  const client = await createGeminiClient({ ...opts, model: config.model });
+  const client = await createGeminiClient({ ...opts, model: genModel });
   // 채점 모델이 다르면 따로 만든다 (한도가 모델별로 따로라서 호출 간격도 따로 관리)
-  const checkClient =
-    config.checkModel === config.model ? client : await createGeminiClient({ ...opts, model: config.checkModel });
+  const checkClient = checkModel === genModel ? client : await createGeminiClient({ ...opts, model: checkModel });
 
   console.log(`🏭 문제 공장 시작 — 난이도 ${difficulty}, 목표 ${count}개`);
-  console.log(`   출제 모델 ${config.model} / 채점 모델 ${config.checkModel}`);
+  console.log(`   출제 모델 ${genModel} / 채점 모델 ${checkModel}`);
+  if (genModel === checkModel) console.log('   ⚠️ 출제와 채점이 같은 모델입니다. 자기가 낸 문제를 자기가 채점하면 실수를 덜 잡습니다.');
   console.log(`   (무료 한도 보호를 위해 Gemini 호출 사이에 ${Math.round(config.callIntervalMs / 1000)}초씩 쉽니다)`);
 
   const summary = {};

@@ -44,6 +44,9 @@ GEMINI_CHECK_MODEL=gemini-3.8-flash
 - `GEMINI_MODEL`은 **출제**, `GEMINI_CHECK_MODEL`은 **채점** 모델입니다. 위처럼 두면
   하루 한도가 넉넉한 Flash-Lite가 문제를 많이 내고, 정확한 Flash가 채점만 맡습니다 (권장).
 - `GEMINI_CHECK_MODEL`을 비우거나 줄을 지우면 출제 모델이 채점까지 합니다.
+- (선택) `GEMINI_HARD_MODEL=gemini-3.6-flash` 처럼 적으면 **어려움 문제만** 그 모델이 출제합니다.
+  Lite가 낸 어려움 문제는 "너무 쉽다"로 대부분 탈락했지만, 3.6-flash는 10개 중 10개가 통과했습니다 (2026-12-11).
+  모델마다 하루 한도가 따로라서, 채점 모델과 다른 모델을 쓰면 채점 한도를 아낄 수 있습니다.
 - `.env`는 git에 올라가지 않습니다(`.gitignore`에 등록됨). 키를 다른 파일·메신저에 붙여넣지 마세요.
 - `.env.example`은 값이 빈 견본입니다.
 
@@ -56,6 +59,7 @@ GEMINI_CHECK_MODEL=gemini-3.8-flash
 | 하고 싶은 일 | 명령어 | 설명 |
 |---|---|---|
 | 문제 만들기 | `npm run make -- easy 10` | 난이도(easy/normal/hard)와 개수. **한 번에 최대 30개** |
+| | `npm run make -- hard 10 --gen=gemini-3.6-flash --check=gemini-3.5-flash` | 이번 한 번만 출제(`--gen`)·채점(`--check`) 모델을 바꿈. 채점 모델의 하루 한도를 다 썼을 때 다른 모델로 이어서 만들 수 있음 |
 | 창고 현황 | `npm run stats` | 난이도별 저장 수·미사용 수, 탈락 수와 탈락 이유별 개수 |
 | 샘플 보기 | `npm run sample` | 난이도별로 3개씩 무작위로 정답·해설까지 보기 |
 | | `npm run sample -- 5` | 난이도별 5개씩 |

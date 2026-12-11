@@ -42,6 +42,19 @@ ${difficultyLines}
 [분야]
 ${categoryLines}`;
 
+// 어려움 문제는 "너무 쉽다"로 탈락하는 일이 많아서, 무엇이 어려움인지 구체적으로 알려준다.
+// (예시는 실제로 채점에서 "hard치고 너무 쉽다"고 판정된 주제들)
+export const HARD_GUIDE = `[어려움(hard) 문제 만드는 법 — 꼭 지켜라]
+- 누구나 아는 대표 사실·이름·작품·용어는 hard가 아니다. 이런 건 normal 이하로 판정되어 버려진다.
+  너무 쉬웠던 예: 모나리자를 그린 화가, 인상주의 미술 사조, 체스의 체크메이트, 탁구 한 세트 점수(11점),
+  나일강의 고대 문명(이집트), 3·1 운동, 산화제의 뜻, 지진 규모(리히터)
+- 한 단계 더 깊이 묻는다: 대표 사실 뒤에 있는 구체적인 인물·연도·장소·작품·용어·원리,
+  잘 알려지지 않았지만 백과사전으로 확실히 확인되는 사실.
+- 오답 보기 3개도 같은 시대·같은 분야의 실제 이름·용어로 골라, 아는 사람만 정답을 고를 수 있게 한다.
+  엉뚱해서 바로 지울 수 있는 보기는 넣지 마라.
+- 질문 문장에 정답을 짐작할 단서(정답 이름의 일부, 뜻풀이, 연상되는 낱말)를 넣지 마라.
+- 어렵더라도 정답은 하나이고 확실해야 한다. 학설이 갈리거나 자료마다 다른 것은 내지 마라.`;
+
 export function buildGeneratePrompt({ difficulty, quotas, avoid }) {
   const quotaText = Object.entries(quotas)
     .filter(([, n]) => n > 0)
@@ -53,7 +66,9 @@ export function buildGeneratePrompt({ difficulty, quotas, avoid }) {
     : '(아직 없음)';
   return `난이도 "${difficulty}" (${DIFFICULTY_GUIDE[difficulty]}) 문제를 정확히 ${total}개 만들어라.
 분야 배분: ${quotaText}
-
+${difficulty === 'hard' ? `
+${HARD_GUIDE}
+` : ''}
 이미 창고에 있는 문제들이다. 아래와 같은 주제·비슷한 질문·같은 정답은 피하라:
 ${avoidText}
 

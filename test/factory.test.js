@@ -15,6 +15,7 @@ import { reviewStored } from '../src/factory/review.js';
 import { distributeCategories } from '../src/factory/generator.js';
 import { decideDifficulty, rescueDifficultyRejects } from '../src/factory/rescue.js';
 import { redact } from '../src/config.js';
+import { buildGeneratePrompt, HARD_GUIDE } from '../src/factory/prompts.js';
 
 // ───────── 가짜 문제 데이터 ─────────
 const Q = (category, question, choices, answer_index, explanation = '테스트용 가짜 해설입니다.', difficulty = 'easy') => ({
@@ -534,6 +535,17 @@ describe('난이도만 틀린 문제는 맞는 난이도로 저장', () => {
       [S1.question, 'easy', 'gen', null],
     ]);
     assert.equal(db.prepare('SELECT COUNT(*) AS n FROM rejected').get().n, 3);
+  });
+});
+
+describe('어려움 문제 출제 지시', () => {
+  test('어려움 요청에만 "어려움 만드는 법"(너무 쉬웠던 예 포함)을 붙임', () => {
+    const quotas = { 역사: 2, 과학: 1 };
+    const hard = buildGeneratePrompt({ difficulty: 'hard', quotas, avoid: [] });
+    const normal = buildGeneratePrompt({ difficulty: 'normal', quotas, avoid: [] });
+    assert.ok(hard.includes(HARD_GUIDE) && /모나리자/.test(hard));
+    assert.ok(!normal.includes(HARD_GUIDE));
+    assert.match(hard, /정확히 3개/);
   });
 });
 
