@@ -269,3 +269,18 @@ npm run serve
 
 ### 아직 없는 것 (다음에 할 일 후보)
 - 인터넷(클라우드 서버)에 올려서 다른 동네 친구와 하기
+
+## 7. noltr에 올리기 (Docker)
+
+[noltr](https://noltr.bat.sarl) 게임 서비스의 [외부 게임 가이드](https://github.com/mo0ooo/noltr-guide) 규칙에 맞춰 두었습니다.
+
+| 파일 | 내용 |
+|---|---|
+| `noltr.json` | 목록에 보이는 이름·설명, 포트 3000, 메모리 256m, 오래 남길 폴더 `/data` |
+| `Dockerfile` | Node 22(alpine)로 대결 서버만 켬. 창고는 `/data/quiz.db` |
+| `.dockerignore` | 키(`.env`)·창고·터널 프로그램이 이미지에 들어가지 않게 막음 |
+
+- 처음 켤 때 `/data`의 창고가 비어 있으면 `backup/quiz-store.json`으로 **자동으로 채웁니다**. 이미 문제가 있으면 건드리지 않습니다.
+- 대결 서버는 Gemini 키가 필요 없습니다. 문제 만들기(`npm run make`)는 이 컴퓨터에서만 합니다.
+- 새 문제를 noltr에 반영하려면, noltr 쪽 `/data` 창고는 그대로 남기 때문에 운영자와 따로 이야기해야 합니다. 새 커밋만 올리면 코드만 바뀝니다.
+- 검사: 가이드의 `ext-check.mjs`로 `node ext-check.mjs .` (Docker 필요. 없으면 `--no-run`으로 규칙만 검사).

@@ -16,7 +16,7 @@ import { distributeCategories } from '../src/factory/generator.js';
 import { decideDifficulty, rescueDifficultyRejects } from '../src/factory/rescue.js';
 import { redact } from '../src/config.js';
 import { buildGeneratePrompt, HARD_GUIDE } from '../src/factory/prompts.js';
-import { exportStore, importStore } from '../src/db/backup.js';
+import { exportStore, importStore, seedIfEmpty } from '../src/db/backup.js';
 
 // ───────── 가짜 문제 데이터 ─────────
 const Q = (category, question, choices, answer_index, explanation = '테스트용 가짜 해설입니다.', difficulty = 'easy') => ({
@@ -568,6 +568,18 @@ describe('창고 백업·복원', () => {
     assert.deepEqual(exportStore(copy), data);
     assert.match(importStore(copy, data).error, /비어 있지 않습니다/);
     assert.match(importStore(openDb(':memory:'), { hello: 1 }).error, /백업 파일이 아닙니다/);
+  });
+
+  test('새 서버: 빈 창고만 백업으로 채우고, 문제가 있거나 백업이 없으면 그대로', () => {
+    const src = openDb(':memory:');
+    insertQuestion(src, prepareCandidate(G1), 'gen', 'chk');
+    const data = exportStore(src);
+
+    const fresh = openDb(':memory:');
+    assert.equal(seedIfEmpty(fresh, () => data), 1);
+    assert.equal(seedIfEmpty(fresh, () => data), 0); // 두 번째는 이미 차 있어서 안 함
+    assert.equal(fresh.prepare('SELECT COUNT(*) AS n FROM questions').get().n, 1);
+    assert.equal(seedIfEmpty(openDb(':memory:'), () => { throw new Error('파일 없음'); }), 0);
   });
 });
 

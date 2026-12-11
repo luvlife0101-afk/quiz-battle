@@ -55,3 +55,20 @@ export function importStore(db, data) {
   }
   return { ok: true, questions: data.questions.length, rejected: data.rejected.length };
 }
+
+/**
+ * 창고가 완전히 비어 있으면 백업 파일로 채운다 (새 서버에 처음 올렸을 때용).
+ * 문제가 하나라도 있으면 아무것도 하지 않는다. 돌려주는 값: 채운 문제 수 (안 채웠으면 0)
+ */
+export function seedIfEmpty(db, readBackup) {
+  const n = db.prepare('SELECT COUNT(*) AS n FROM questions').get().n;
+  if (n > 0) return 0;
+  let data;
+  try {
+    data = readBackup();
+  } catch {
+    return 0; // 백업 파일이 없거나 못 읽으면 그냥 넘어간다
+  }
+  const res = importStore(db, data);
+  return res.ok ? res.questions : 0;
+}
