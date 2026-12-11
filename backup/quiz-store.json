@@ -1,8 +1,8 @@
 {
   "version": 1,
   "counts": {
-    "questions": 199,
-    "rejected": 91
+    "questions": 243,
+    "rejected": 87
   },
   "questions": [
     {
@@ -695,7 +695,7 @@
       "model": "gemini-3.8-flash",
       "checked_by": "gemini-3.8-flash",
       "created_at": "2026-12-10 14:43:47",
-      "used": 1,
+      "used": 2,
       "report_count": 0
     },
     {
@@ -905,7 +905,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": "gemini-3.8-flash",
       "created_at": "2026-12-10 14:44:13",
-      "used": 1,
+      "used": 2,
       "report_count": 0
     },
     {
@@ -2837,7 +2837,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": null,
       "created_at": "2026-12-11 09:38:49",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -3089,7 +3089,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": null,
       "created_at": "2026-12-11 09:38:50",
-      "used": 1,
+      "used": 2,
       "report_count": 0
     },
     {
@@ -3341,7 +3341,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": null,
       "created_at": "2026-12-11 09:38:50",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -3446,7 +3446,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": null,
       "created_at": "2026-12-11 09:38:50",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -3488,7 +3488,7 @@
       "model": "gemini-3.5-flash-lite",
       "checked_by": null,
       "created_at": "2026-12-11 09:38:50",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -3656,7 +3656,7 @@
       "model": "gemini-3.6-flash",
       "checked_by": "gemini-3.5-flash",
       "created_at": "2026-12-11 09:46:27",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -3782,7 +3782,7 @@
       "model": "gemini-3.6-flash",
       "checked_by": "gemini-3.5-flash",
       "created_at": "2026-12-11 09:47:40",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -4013,7 +4013,7 @@
       "model": "gemini-3.6-flash",
       "checked_by": "gemini-3.5-flash",
       "created_at": "2026-12-11 09:48:51",
-      "used": 0,
+      "used": 1,
       "report_count": 0
     },
     {
@@ -4181,6 +4181,930 @@
       "model": "gemini-3.6-flash",
       "checked_by": "gemini-3.5-flash",
       "created_at": "2026-12-11 09:50:13",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 233,
+      "question": "신라 문무왕 대에 당나라의 세력을 한반도에서 몰아내고 삼국 통일을 완수하는 결정적 계기가 된 전투는?",
+      "choices": [
+        "황산벌 전투",
+        "평양성 전투",
+        "매소성 전투",
+        "백강 전투"
+      ],
+      "answer_index": 2,
+      "explanation": "매소성 전투와 기벌포 전투의 승리로 신라는 당나라 군대를 축출하고 삼국 통일을 이룩했습니다.",
+      "difficulty": "normal",
+      "category": "역사",
+      "question_norm": "신라문무왕대에당나라의세력을한반도에서몰아내고삼국통일을완수하는결정적계기가된전투는",
+      "answer_norm": "매소성전투",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 11:55:00",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 234,
+      "question": "일반 상대성 이론에서 질량을 가진 물체 때문에 시공간이 휘어지면서 빛이 꺾이는 현상을 무엇이라 하는가?",
+      "choices": [
+        "중력 렌즈 현상",
+        "도플러 효과",
+        "체렌코프 복사",
+        "콤프턴 산란"
+      ],
+      "answer_index": 0,
+      "explanation": "거대한 천체의 강한 중력장이 빛을 굴절시키는 현상을 중력 렌즈 현상이라고 합니다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "일반상대성이론에서질량을가진물체때문에시공간이휘어지면서빛이꺾이는현상을무엇이라하는가",
+      "answer_norm": "중력렌즈현상",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 11:55:00",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 235,
+      "question": "양자역학에서 입자의 위치와 운동량을 동시에 정확하게 측정하는 것이 원리적으로 불가능하다는 법칙은?",
+      "choices": [
+        "파울리 배타 원리",
+        "하이젠베르크 불확정성 원리",
+        "열역학 제2법칙",
+        "앙페르 법칙"
+      ],
+      "answer_index": 1,
+      "explanation": "하이젠베르크의 불확정성 원리는 미시 세계의 본질적 한계를 설명하는 양자역학의 핵심 원리입니다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "양자역학에서입자의위치와운동량을동시에정확하게측정하는것이원리적으로불가능하다는법칙은",
+      "answer_norm": "하이젠베르크불확정성원리",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 11:55:00",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 236,
+      "question": "아프리카 대륙과 유럽 대륙 사이에 위치하며, 지중해와 대서양을 연결하는 좁은 해협의 이름은?",
+      "choices": [
+        "지브롤터 해협",
+        "말라카 해협",
+        "호르무즈 해협",
+        "보스포루스 해협"
+      ],
+      "answer_index": 0,
+      "explanation": "지브롤터 해협은 이베리아반도와 북아프리카 사이에 위치하여 대서양과 지중해를 잇는 요충지입니다.",
+      "difficulty": "normal",
+      "category": "지리",
+      "question_norm": "아프리카대륙과유럽대륙사이에위치하며지중해와대서양을연결하는좁은해협의이름은",
+      "answer_norm": "지브롤터해협",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 11:55:00",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 237,
+      "question": "스페인의 화가 프란시스코 고야가 만년에 자신의 저택 벽면에 그려 넣은, 어둡고 기괴한 분위기의 연작 벽화들을 통틀어 이르는 말은?",
+      "choices": [
+        "푸른 시기",
+        "장미 회화",
+        "황금 시대",
+        "검은 그림"
+      ],
+      "answer_index": 3,
+      "explanation": "고야는 말년에 정신적 고통을 반영하여 식인 괴물 사투르누스 등이 포함된 어둡고 충격적인 검은 그림을 남겼습니다.",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "question_norm": "스페인의화가프란시스코고야가만년에자신의저택벽면에그려넣은어둡고기괴한분위기의연작벽화들을통틀어이르는말은",
+      "answer_norm": "검은그림",
+      "model": "gemini-3.5-flash-lite",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 11:55:00",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 238,
+      "question": "1215년 영국의 존 왕이 귀족들의 요구에 따라 마그나 카르타(대헌장)를 승인한 장소는 어디일까요?",
+      "choices": [
+        "캔터베리",
+        "요크",
+        "옥스퍼드",
+        "러니미드"
+      ],
+      "answer_index": 3,
+      "explanation": "존 왕은 1215년 템스강 가의 초원 러니미드에서 귀족들과 만나 마그나 카르타를 승인했습니다.",
+      "difficulty": "hard",
+      "category": "역사",
+      "question_norm": "1215년영국의존왕이귀족들의요구에따라마그나카르타대헌장를승인한장소",
+      "answer_norm": "러니미드",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 11:55:10",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 239,
+      "question": "1901년 ABO식 혈액형을 발견해 훗날 노벨 생리의학상을 받은 오스트리아 출신 과학자는 누구일까요?",
+      "choices": [
+        "에밀 폰 베링",
+        "카를 란트슈타이너",
+        "루이 파스퇴르",
+        "로베르트 코흐"
+      ],
+      "answer_index": 1,
+      "explanation": "카를 란트슈타이너는 1901년 ABO식 혈액형을 발견했고, 이 공로로 1930년 노벨 생리의학상을 받았습니다.",
+      "difficulty": "normal",
+      "category": "과학",
+      "question_norm": "1901년abo식혈액형을발견해훗날노벨생리의학상을받은오스트리아출신과학자",
+      "answer_norm": "카를란트슈타이너",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 11:55:10",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 240,
+      "question": "빛이 두 물질의 경계면에서 모두 반사되는 '전반사'가 일어나려면 빛은 어떻게 진행해야 할까요?",
+      "choices": [
+        "진공에서 물질 속으로",
+        "굴절률이 같은 두 물질 사이로",
+        "굴절률이 작은 곳에서 큰 곳으로",
+        "굴절률이 큰 곳에서 작은 곳으로"
+      ],
+      "answer_index": 3,
+      "explanation": "전반사는 굴절률이 큰 물질에서 작은 물질로 빛이 나갈 때, 입사각이 임계각보다 크면 일어납니다. 광섬유가 이 원리를 씁니다.",
+      "difficulty": "hard",
+      "category": "과학",
+      "question_norm": "빛이두물질의경계면에서모두반사되는전반사가일어나려면빛은어떻게진행해야할까요",
+      "answer_norm": "굴절률이큰곳에서작은곳으로",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 11:55:10",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 241,
+      "question": "바다와 접하지 않은 내륙국 가운데 국토 면적이 가장 넓은 나라는 어디일까요?",
+      "choices": [
+        "몽골",
+        "카자흐스탄",
+        "볼리비아",
+        "차드"
+      ],
+      "answer_index": 1,
+      "explanation": "카자흐스탄은 면적 약 272만㎢로 세계 9위이며, 내륙국 중 가장 넓습니다. 카스피해는 바다가 아닌 호수로 봅니다.",
+      "difficulty": "hard",
+      "category": "지리",
+      "question_norm": "바다와접하지않은내륙국가운데국토면적이가장넓은나라",
+      "answer_norm": "카자흐스탄",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 11:55:10",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 242,
+      "question": "안데스산맥의 최고봉이자 아메리카 대륙에서 가장 높은 산인 아콩카과산은 어느 나라에 있을까요?",
+      "choices": [
+        "칠레",
+        "볼리비아",
+        "페루",
+        "아르헨티나"
+      ],
+      "answer_index": 3,
+      "explanation": "아콩카과산(약 6,961m)은 칠레 국경과 가까운 아르헨티나 멘도사주에 있습니다.",
+      "difficulty": "hard",
+      "category": "지리",
+      "question_norm": "안데스산맥의최고봉이자아메리카대륙에서가장높은산인아콩카과산은어느나라에있을까요",
+      "answer_norm": "아르헨티나",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 11:55:10",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 243,
+      "question": "베토벤 교향곡 제9번 '합창' 4악장의 가사가 된 시 「환희의 송가」를 쓴 독일 시인은 누구일까요?",
+      "choices": [
+        "프리드리히 횔덜린",
+        "요한 볼프강 폰 괴테",
+        "하인리히 하이네",
+        "프리드리히 실러"
+      ],
+      "answer_index": 3,
+      "explanation": "베토벤은 프리드리히 실러가 1785년에 쓴 시 「환희의 송가」를 교향곡 9번 4악장의 합창 가사로 썼습니다.",
+      "difficulty": "hard",
+      "category": "문화·예술",
+      "question_norm": "베토벤교향곡제9번합창4악장의가사가된시환희의송가를쓴독일시인",
+      "answer_norm": "프리드리히실러",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 11:55:10",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 244,
+      "question": "추사 김정희가 제주도 유배 중 제자 이상적의 변함없는 의리에 감사하며 그려 준 그림은 무엇일까요?",
+      "choices": [
+        "인왕제색도",
+        "몽유도원도",
+        "세한도",
+        "금강전도"
+      ],
+      "answer_index": 2,
+      "explanation": "세한도(1844)는 김정희가 제주 유배 중 책을 구해 보내 준 제자 이상적에게 그려 준 그림입니다.",
+      "difficulty": "normal",
+      "category": "문화·예술",
+      "question_norm": "추사김정희가제주도유배중제자이상적의변함없는의리에감사하며그려준그림",
+      "answer_norm": "세한도",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 11:55:10",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 245,
+      "question": "테니스 4대 메이저 대회 가운데 붉은 흙으로 된 클레이 코트에서 열리는 대회는 무엇일까요?",
+      "choices": [
+        "프랑스 오픈",
+        "US 오픈",
+        "윔블던",
+        "호주 오픈"
+      ],
+      "answer_index": 0,
+      "explanation": "프랑스 오픈(롤랑가로스)은 클레이 코트, 윔블던은 잔디 코트, US 오픈과 호주 오픈은 하드 코트에서 열립니다.",
+      "difficulty": "normal",
+      "category": "스포츠",
+      "question_norm": "테니스4대메이저대회가운데붉은흙으로된클레이코트에서열리는대회",
+      "answer_norm": "프랑스오픈",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 11:55:10",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 246,
+      "question": "비율을 나타내는 단위 '할·푼·리'에서 '1리'를 소수로 나타내면 얼마일까요?",
+      "choices": [
+        "0.01",
+        "0.1",
+        "0.001",
+        "0.0001"
+      ],
+      "answer_index": 2,
+      "explanation": "1할은 0.1, 1푼은 0.01, 1리는 0.001입니다. 예를 들어 타율 3할 2푼 5리는 0.325입니다.",
+      "difficulty": "normal",
+      "category": "생활상식",
+      "question_norm": "비율을나타내는단위할푼리에서1리를소수로나타내면얼마",
+      "answer_norm": "0001",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 11:55:10",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 247,
+      "question": "단군왕검이 세웠다고 전해지는 우리 역사 최초의 국가는 어디일까요?",
+      "choices": [
+        "고구려",
+        "부여",
+        "고조선",
+        "신라"
+      ],
+      "answer_index": 2,
+      "explanation": "『삼국유사』에 따르면 단군왕검이 우리 역사 최초의 국가인 고조선을 세웠습니다.",
+      "difficulty": "easy",
+      "category": "역사",
+      "question_norm": "단군왕검이세웠다고전해지는우리역사최초의국가",
+      "answer_norm": "고조선",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:25:42",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 248,
+      "question": "1592년 일본이 조선을 침략하면서 시작되어 7년 동안 이어진 전쟁은 무엇일까요?",
+      "choices": [
+        "임진왜란",
+        "정묘호란",
+        "병자호란",
+        "병인양요"
+      ],
+      "answer_index": 0,
+      "explanation": "임진왜란은 1592년 일본의 침략으로 시작되어 1598년까지 이어졌습니다. 병자호란은 청나라의 침략입니다.",
+      "difficulty": "easy",
+      "category": "역사",
+      "question_norm": "1592년일본이조선을침략하면서시작되어7년동안이어진전쟁",
+      "answer_norm": "임진왜란",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:25:42",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 249,
+      "question": "1945년 8월 15일 우리나라가 일제의 식민 지배에서 벗어난 것을 기념하는 국경일은?",
+      "choices": [
+        "제헌절",
+        "광복절",
+        "개천절",
+        "삼일절"
+      ],
+      "answer_index": 1,
+      "explanation": "광복절은 1945년 8월 15일 해방을 기념하는 날로, '빛을 되찾았다'는 뜻입니다.",
+      "difficulty": "easy",
+      "category": "역사",
+      "question_norm": "1945년8월15일우리나라가일제의식민지배에서벗어난것을기념하는국경일은",
+      "answer_norm": "광복절",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:25:42",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 250,
+      "question": "고대 이집트에서 파라오의 무덤으로 지은 거대한 사각뿔 모양의 건축물은 무엇일까요?",
+      "choices": [
+        "지구라트",
+        "피라미드",
+        "콜로세움",
+        "파르테논 신전"
+      ],
+      "answer_index": 1,
+      "explanation": "피라미드는 고대 이집트 왕(파라오)의 무덤으로, 기자의 쿠푸왕 피라미드가 가장 유명합니다.",
+      "difficulty": "easy",
+      "category": "역사",
+      "question_norm": "고대이집트에서파라오의무덤으로지은거대한사각뿔모양의건축물",
+      "answer_norm": "피라미드",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:25:42",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 251,
+      "question": "1909년 중국 하얼빈역에서 이토 히로부미를 저격한 독립운동가는 누구일까요?",
+      "choices": [
+        "유관순",
+        "김구",
+        "윤봉길",
+        "안중근"
+      ],
+      "answer_index": 3,
+      "explanation": "안중근 의사는 1909년 10월 26일 하얼빈역에서 이토 히로부미를 저격했습니다.",
+      "difficulty": "easy",
+      "category": "역사",
+      "question_norm": "1909년중국하얼빈역에서이토히로부미를저격한독립운동가",
+      "answer_norm": "안중근",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:25:42",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 252,
+      "question": "사람의 몸에서 펌프처럼 뛰며 온몸으로 피를 내보내는 기관은 무엇일까요?",
+      "choices": [
+        "콩팥",
+        "심장",
+        "위",
+        "간"
+      ],
+      "answer_index": 1,
+      "explanation": "심장은 쉬지 않고 수축과 이완을 되풀이하며 혈액을 온몸으로 보냅니다.",
+      "difficulty": "easy",
+      "category": "과학",
+      "question_norm": "사람의몸에서펌프처럼뛰며온몸으로피를내보내는기관",
+      "answer_norm": "심장",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:25:42",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 253,
+      "question": "태양계의 8개 행성 가운데 크기가 가장 큰 행성은 무엇일까요?",
+      "choices": [
+        "지구",
+        "해왕성",
+        "토성",
+        "목성"
+      ],
+      "answer_index": 3,
+      "explanation": "목성은 태양계에서 가장 큰 행성으로, 지름이 지구의 약 11배입니다.",
+      "difficulty": "easy",
+      "category": "과학",
+      "question_norm": "태양계의8개행성가운데크기가가장큰행성",
+      "answer_norm": "목성",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:25:42",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 254,
+      "question": "수소 원자 2개와 산소 원자 1개로 이루어진 물의 화학식은 무엇일까요?",
+      "choices": [
+        "CO2",
+        "H2O",
+        "O2",
+        "NaCl"
+      ],
+      "answer_index": 1,
+      "explanation": "물 분자는 수소(H) 2개와 산소(O) 1개로 이루어져 H2O로 씁니다.",
+      "difficulty": "easy",
+      "category": "과학",
+      "question_norm": "수소원자2개와산소원자1개로이루어진물의화학식",
+      "answer_norm": "h2o",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:25:42",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 255,
+      "question": "개미나 나비 같은 곤충은 다리가 모두 몇 개일까요?",
+      "choices": [
+        "4개",
+        "10개",
+        "8개",
+        "6개"
+      ],
+      "answer_index": 3,
+      "explanation": "곤충은 몸이 머리·가슴·배로 나뉘고, 가슴에 다리 3쌍(6개)이 붙어 있습니다. 거미는 다리가 8개라 곤충이 아닙니다.",
+      "difficulty": "easy",
+      "category": "과학",
+      "question_norm": "개미나나비같은곤충은다리가모두",
+      "answer_norm": "6개",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:25:42",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 256,
+      "question": "무지개의 일곱 빛깔 가운데 가장 바깥쪽(위쪽)에 보이는 색은 무엇일까요?",
+      "choices": [
+        "노란색",
+        "파란색",
+        "보라색",
+        "빨간색"
+      ],
+      "answer_index": 3,
+      "explanation": "보통의 무지개는 바깥쪽부터 빨강, 주황, 노랑, 초록, 파랑, 남색, 보라 순서로 보입니다.",
+      "difficulty": "easy",
+      "category": "과학",
+      "question_norm": "무지개의일곱빛깔가운데가장바깥쪽위쪽에보이는색",
+      "answer_norm": "빨간색",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:25:42",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 257,
+      "question": "제주도 한가운데 솟아 있으며 꼭대기에 백록담이라는 분화구 호수가 있는 산은?",
+      "choices": [
+        "설악산",
+        "지리산",
+        "한라산",
+        "백두산"
+      ],
+      "answer_index": 2,
+      "explanation": "한라산은 제주도 중앙의 화산으로, 정상에 백록담이 있습니다. 백두산 정상의 호수는 천지입니다.",
+      "difficulty": "easy",
+      "category": "지리",
+      "question_norm": "제주도한가운데솟아있으며꼭대기에백록담이라는분화구호수가있는산은",
+      "answer_norm": "한라산",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:08",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 258,
+      "question": "일본의 수도는 어디일까요?",
+      "choices": [
+        "교토",
+        "오사카",
+        "삿포로",
+        "도쿄"
+      ],
+      "answer_index": 3,
+      "explanation": "일본의 수도는 도쿄입니다. 교토는 옛 수도였습니다.",
+      "difficulty": "easy",
+      "category": "지리",
+      "question_norm": "일본의수도",
+      "answer_norm": "도쿄",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:08",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 259,
+      "question": "히말라야산맥에 있으며 해발 약 8,849m로 세계에서 가장 높은 산은 무엇일까요?",
+      "choices": [
+        "킬리만자로산",
+        "K2",
+        "에베레스트산",
+        "몽블랑"
+      ],
+      "answer_index": 2,
+      "explanation": "에베레스트산은 네팔과 중국(티베트) 국경에 있는 세계 최고봉입니다.",
+      "difficulty": "easy",
+      "category": "지리",
+      "question_norm": "히말라야산맥에있으며해발약8849m로세계에서가장높은산",
+      "answer_norm": "에베레스트산",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:08",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 260,
+      "question": "아프리카 북부에 펼쳐져 있는, 극지방을 빼면 세계에서 가장 넓은 사막은?",
+      "choices": [
+        "아타카마 사막",
+        "칼라하리 사막",
+        "고비 사막",
+        "사하라 사막"
+      ],
+      "answer_index": 3,
+      "explanation": "사하라 사막은 아프리카 북부에 있는 세계 최대의 더운 사막입니다.",
+      "difficulty": "easy",
+      "category": "지리",
+      "question_norm": "아프리카북부에펼쳐져있는극지방을빼면세계에서가장넓은사막은",
+      "answer_norm": "사하라사막",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:08",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 261,
+      "question": "서울 도심을 동쪽에서 서쪽으로 가로질러 흐르는 강은 무엇일까요?",
+      "choices": [
+        "영산강",
+        "낙동강",
+        "한강",
+        "금강"
+      ],
+      "answer_index": 2,
+      "explanation": "한강은 서울을 가로질러 서해로 흘러갑니다. 낙동강은 영남 지방을 흐르는 강입니다.",
+      "difficulty": "easy",
+      "category": "지리",
+      "question_norm": "서울도심을동쪽에서서쪽으로가로질러흐르는강",
+      "answer_norm": "한강",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:08",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 262,
+      "question": "음력 8월 15일에 송편을 빚고 차례를 지내는 우리나라의 명절은 무엇일까요?",
+      "choices": [
+        "단오",
+        "한식",
+        "추석",
+        "설날"
+      ],
+      "answer_index": 2,
+      "explanation": "추석(한가위)은 음력 8월 15일로, 햅쌀로 송편을 빚어 차례를 지냅니다.",
+      "difficulty": "easy",
+      "category": "문화·예술",
+      "question_norm": "음력8월15일에송편을빚고차례를지내는우리나라의명절",
+      "answer_norm": "추석",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:08",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 263,
+      "question": "고전 소설 「춘향전」에서 성춘향과 사랑을 맺는 남자 주인공은 누구일까요?",
+      "choices": [
+        "이몽룡",
+        "홍길동",
+        "변학도",
+        "방자"
+      ],
+      "answer_index": 0,
+      "explanation": "남원 부사의 아들 이몽룡이 춘향과 사랑을 맺습니다. 변학도는 춘향을 괴롭히는 새 사또입니다.",
+      "difficulty": "easy",
+      "category": "문화·예술",
+      "question_norm": "고전소설춘향전에서성춘향과사랑을맺는남자주인공",
+      "answer_norm": "이몽룡",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:08",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 264,
+      "question": "귀가 들리지 않게 된 뒤에도 「운명」 교향곡 등을 작곡한 독일의 작곡가는?",
+      "choices": [
+        "모차르트",
+        "쇼팽",
+        "베토벤",
+        "바흐"
+      ],
+      "answer_index": 2,
+      "explanation": "베토벤은 청력을 잃어 가면서도 교향곡 제5번 「운명」, 제9번 「합창」 등을 남겼습니다.",
+      "difficulty": "easy",
+      "category": "문화·예술",
+      "question_norm": "귀가들리지않게된뒤에도운명교향곡등을작곡한독일의작곡가는",
+      "answer_norm": "베토벤",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:08",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 265,
+      "question": "얼굴에 탈을 쓰고 춤과 노래, 대사로 이야기를 펼치는 우리 전통 공연은?",
+      "choices": [
+        "판소리",
+        "탈춤",
+        "사물놀이",
+        "강강술래"
+      ],
+      "answer_index": 1,
+      "explanation": "탈춤은 탈을 쓰고 춤과 재담으로 양반을 풍자하기도 하는 전통 공연입니다. 하회 별신굿 탈놀이가 유명합니다.",
+      "difficulty": "easy",
+      "category": "문화·예술",
+      "question_norm": "얼굴에탈을쓰고춤과노래대사로이야기를펼치는우리전통공연은",
+      "answer_norm": "탈춤",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:08",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 266,
+      "question": "거짓말을 할 때마다 코가 길어지는 나무 인형이 주인공인 동화는 무엇일까요?",
+      "choices": [
+        "오즈의 마법사",
+        "피터 팬",
+        "걸리버 여행기",
+        "피노키오"
+      ],
+      "answer_index": 3,
+      "explanation": "「피노키오」는 이탈리아 작가 카를로 콜로디의 동화로, 피노키오는 거짓말을 하면 코가 길어집니다.",
+      "difficulty": "easy",
+      "category": "문화·예술",
+      "question_norm": "거짓말을할때마다코가길어지는나무인형이주인공인동화",
+      "answer_norm": "피노키오",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:08",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 267,
+      "question": "우리나라에서 시작된 올림픽 정식 종목으로, 화려한 발차기 기술이 특징인 무술은?",
+      "choices": [
+        "유도",
+        "태권도",
+        "가라테",
+        "씨름"
+      ],
+      "answer_index": 1,
+      "explanation": "태권도는 우리나라 고유의 무술로, 2000년 시드니 올림픽부터 정식 종목이 되었습니다.",
+      "difficulty": "easy",
+      "category": "스포츠",
+      "question_norm": "우리나라에서시작된올림픽정식종목으로화려한발차기기술이특징인무술은",
+      "answer_norm": "태권도",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:54",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 268,
+      "question": "야구에서 타자가 친 공이 외야 담장을 넘어가 한 번에 홈까지 들어오는 것은?",
+      "choices": [
+        "홈런",
+        "볼넷",
+        "도루",
+        "번트"
+      ],
+      "answer_index": 0,
+      "explanation": "홈런은 타구가 담장을 넘어가 타자가 모든 베이스를 돌아 득점하는 것입니다.",
+      "difficulty": "easy",
+      "category": "스포츠",
+      "question_norm": "야구에서타자가친공이외야담장을넘어가한번에홈까지들어오는것은",
+      "answer_norm": "홈런",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:54",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 269,
+      "question": "골프에서 티샷 한 번 만에 공을 홀컵에 넣는 것을 무엇이라고 할까요?",
+      "choices": [
+        "이글",
+        "보기",
+        "버디",
+        "홀인원"
+      ],
+      "answer_index": 3,
+      "explanation": "홀인원은 첫 타로 공을 홀에 넣는 것입니다. 버디는 기준 타수보다 1타 적게 마친 것입니다.",
+      "difficulty": "easy",
+      "category": "스포츠",
+      "question_norm": "골프에서티샷한번만에공을홀컵에넣는것을무엇이라고할까요",
+      "answer_norm": "홀인원",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:54",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 270,
+      "question": "하계 올림픽은 보통 몇 년마다 한 번씩 열릴까요?",
+      "choices": [
+        "5년",
+        "2년",
+        "4년",
+        "3년"
+      ],
+      "answer_index": 2,
+      "explanation": "하계 올림픽은 4년마다 열립니다. 동계 올림픽도 4년마다 열리며 하계와 2년씩 엇갈립니다.",
+      "difficulty": "easy",
+      "category": "스포츠",
+      "question_norm": "하계올림픽은보통몇년마다한번씩열릴까요",
+      "answer_norm": "4년",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:54",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 271,
+      "question": "씨름에서 선수들이 허리와 다리에 둘러 매고 서로 붙잡는 천은 무엇일까요?",
+      "choices": [
+        "샅바",
+        "두건",
+        "띠",
+        "도복"
+      ],
+      "answer_index": 0,
+      "explanation": "씨름 선수는 허리와 허벅지에 샅바를 매고, 상대의 샅바를 잡은 채 경기를 시작합니다.",
+      "difficulty": "easy",
+      "category": "스포츠",
+      "question_norm": "씨름에서선수들이허리와다리에둘러매고서로붙잡는천",
+      "answer_norm": "샅바",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:54",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 272,
+      "question": "도둑을 보거나 범죄 피해를 당했을 때 경찰에 신고하는 전화번호는 몇 번일까요?",
+      "choices": [
+        "119",
+        "120",
+        "114",
+        "112"
+      ],
+      "answer_index": 3,
+      "explanation": "범죄 신고는 경찰 112번입니다. 119는 화재·구급, 114는 전화번호 안내입니다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "도둑을보거나범죄피해를당했을때경찰에신고하는전화번호",
+      "answer_norm": "112",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:54",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 273,
+      "question": "무게 단위에서 1킬로그램(kg)은 몇 그램(g)일까요?",
+      "choices": [
+        "1,000g",
+        "10,000g",
+        "10g",
+        "100g"
+      ],
+      "answer_index": 0,
+      "explanation": "'킬로(k)'는 1,000배를 뜻하므로 1kg은 1,000g입니다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "무게단위에서1킬로그램kg",
+      "answer_norm": "1000g",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:54",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 274,
+      "question": "먹고 난 그릇을 씻는 일을 뜻하는 낱말 가운데 맞춤법이 올바른 것은 무엇일까요?",
+      "choices": [
+        "설걷이",
+        "설거찌",
+        "설거지",
+        "설겆이"
+      ],
+      "answer_index": 2,
+      "explanation": "표준어는 '설거지'입니다. '설겆이'는 1988년 맞춤법 개정 전의 옛 표기입니다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "먹고난그릇을씻는일을뜻하는낱말가운데맞춤법이올바른것",
+      "answer_norm": "설거지",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:54",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 275,
+      "question": "김치를 담글 때 배추를 소금이나 소금물에 담가 숨을 죽이는 일을 무엇이라고 할까요?",
+      "choices": [
+        "절이기",
+        "데치기",
+        "무치기",
+        "볶기"
+      ],
+      "answer_index": 0,
+      "explanation": "배추를 소금에 절이면 수분이 빠져 숨이 죽고 간이 배어 양념이 잘 버무려집니다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "김치를담글때배추를소금이나소금물에담가숨을죽이는일을무엇이라고할까요",
+      "answer_norm": "절이기",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:54",
+      "used": 0,
+      "report_count": 0
+    },
+    {
+      "id": 276,
+      "question": "웃어른께 '밥 드세요'를 높여 말할 때 '밥' 대신 쓰는 높임말은 무엇일까요?",
+      "choices": [
+        "반찬",
+        "끼니",
+        "진지",
+        "수라"
+      ],
+      "answer_index": 2,
+      "explanation": "'진지'는 밥의 높임말입니다. '수라'는 임금에게 올리는 밥을 가리키는 말입니다.",
+      "difficulty": "easy",
+      "category": "생활상식",
+      "question_norm": "웃어른께밥드세요를높여말할때밥대신쓰는높임말",
+      "answer_norm": "진지",
+      "model": "claude-opus-5-5",
+      "checked_by": "gemini-3.6-flash",
+      "created_at": "2026-12-11 13:27:54",
       "used": 0,
       "report_count": 0
     }
@@ -6029,8 +6953,8 @@
       "difficulty": "hard",
       "category": "역사",
       "stage": "ai_check",
-      "reason_code": "채점못함",
-      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
+      "reason_code": "정답애매",
+      "reason_detail": "[재채점] 정답애매: 정답이 하나가 아니거나 애매함 (AI 의견: 환국은 정권이 급격히 교체되는 정국 변동 현상이지 제도 개혁이 아니며 탕평책은 영조와 정조의 대표적 정책입니다.) / 사실오류: 질문·보기에 사실과 다른 내용이 있음 (AI 의견: 환국은 정권이 급격히 교체되는 정국 변동 현상이지 제도 개혁이 아니며 탕평책은 영조와 정조의 대표적 정책입니다.)",
       "model": "gemini-3.5-flash-lite",
       "created_at": "2026-12-11 09:19:41"
     },
@@ -6053,128 +6977,8 @@
       "difficulty": "hard",
       "category": "역사",
       "stage": "ai_check",
-      "reason_code": "채점못함",
-      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
-      "model": "gemini-3.5-flash-lite",
-      "created_at": "2026-12-11 09:19:41"
-    },
-    {
-      "id": 140,
-      "raw_json": {
-        "question": "신라 문무왕 대에 당나라의 세력을 한반도에서 몰아내고 삼국 통일을 완수하는 결정적 계기가 된 전투는?",
-        "choices": [
-          "평양성 전투",
-          "매소성 전투",
-          "백강 전투",
-          "황산벌 전투"
-        ],
-        "answer_index": 1,
-        "explanation": "매소성 전투와 기벌포 전투의 승리로 신라는 당나라 군대를 축출하고 삼국 통일을 이룩했습니다.",
-        "difficulty": "hard",
-        "category": "역사"
-      },
-      "question": "신라 문무왕 대에 당나라의 세력을 한반도에서 몰아내고 삼국 통일을 완수하는 결정적 계기가 된 전투는?",
-      "difficulty": "hard",
-      "category": "역사",
-      "stage": "ai_check",
-      "reason_code": "채점못함",
-      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
-      "model": "gemini-3.5-flash-lite",
-      "created_at": "2026-12-11 09:19:41"
-    },
-    {
-      "id": 141,
-      "raw_json": {
-        "question": "일반 상대성 이론에서 질량을 가진 물체 때문에 시공간이 휘어지면서 빛이 꺾이는 현상을 무엇이라 하는가?",
-        "choices": [
-          "콤프턴 산란",
-          "체렌코프 복사",
-          "도플러 효과",
-          "중력 렌즈 현상"
-        ],
-        "answer_index": 3,
-        "explanation": "거대한 천체의 강한 중력장이 빛을 굴절시키는 현상을 중력 렌즈 현상이라고 합니다.",
-        "difficulty": "hard",
-        "category": "과학"
-      },
-      "question": "일반 상대성 이론에서 질량을 가진 물체 때문에 시공간이 휘어지면서 빛이 꺾이는 현상을 무엇이라 하는가?",
-      "difficulty": "hard",
-      "category": "과학",
-      "stage": "ai_check",
-      "reason_code": "채점못함",
-      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
-      "model": "gemini-3.5-flash-lite",
-      "created_at": "2026-12-11 09:19:41"
-    },
-    {
-      "id": 142,
-      "raw_json": {
-        "question": "양자역학에서 입자의 위치와 운동량을 동시에 정확하게 측정하는 것이 원리적으로 불가능하다는 법칙은?",
-        "choices": [
-          "열역학 제2법칙",
-          "파울리 배타 원리",
-          "앙페르 법칙",
-          "하이젠베르크 불확정성 원리"
-        ],
-        "answer_index": 3,
-        "explanation": "하이젠베르크의 불확정성 원리는 미시 세계의 본질적 한계를 설명하는 양자역학의 핵심 원리입니다.",
-        "difficulty": "hard",
-        "category": "과학"
-      },
-      "question": "양자역학에서 입자의 위치와 운동량을 동시에 정확하게 측정하는 것이 원리적으로 불가능하다는 법칙은?",
-      "difficulty": "hard",
-      "category": "과학",
-      "stage": "ai_check",
-      "reason_code": "채점못함",
-      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
-      "model": "gemini-3.5-flash-lite",
-      "created_at": "2026-12-11 09:19:41"
-    },
-    {
-      "id": 143,
-      "raw_json": {
-        "question": "아프리카 대륙과 유럽 대륙 사이에 위치하며, 지중해와 대서양을 연결하는 좁은 해협의 이름은?",
-        "choices": [
-          "말라카 해협",
-          "지브롤터 해협",
-          "호르무즈 해협",
-          "보스포루스 해협"
-        ],
-        "answer_index": 1,
-        "explanation": "지브롤터 해협은 이베리아반도와 북아프리카 사이에 위치하여 대서양과 지중해를 잇는 요충지입니다.",
-        "difficulty": "hard",
-        "category": "지리"
-      },
-      "question": "아프리카 대륙과 유럽 대륙 사이에 위치하며, 지중해와 대서양을 연결하는 좁은 해협의 이름은?",
-      "difficulty": "hard",
-      "category": "지리",
-      "stage": "ai_check",
-      "reason_code": "채점못함",
-      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
-      "model": "gemini-3.5-flash-lite",
-      "created_at": "2026-12-11 09:19:41"
-    },
-    {
-      "id": 144,
-      "raw_json": {
-        "question": "스페인의 화가 프란시스코 고야가 만년에 자신의 저택 벽면에 그려 넣은, 어둡고 기괴한 분위기의 연작 벽화들을 통틀어 이르는 말은?",
-        "choices": [
-          "푸른 시기",
-          "검은 그림",
-          "황금 시대",
-          "장미 회화"
-        ],
-        "answer_index": 1,
-        "explanation": "고야는 말년에 정신적 고통을 반영하여 식인 괴물 사투르누스 등이 포함된 어둡고 충격적인 검은 그림을 남겼습니다.",
-        "difficulty": "hard",
-        "category": "문화·예술"
-      },
-      "question": "스페인의 화가 프란시스코 고야가 만년에 자신의 저택 벽면에 그려 넣은, 어둡고 기괴한 분위기의 연작 벽화들을 통틀어 이르는 말은?",
-      "difficulty": "hard",
-      "category": "문화·예술",
-      "stage": "ai_check",
-      "reason_code": "채점못함",
-      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
+      "reason_code": "정답애매",
+      "reason_detail": "[재채점] 정답애매: 정답이 하나가 아니거나 애매함 (AI 의견: 3번 보기의 명칭이 교정도감이 아닌 교정도가니로 잘못 표기되었습니다.) / 사실오류: 질문·보기에 사실과 다른 내용이 있음 (AI 의견: 3번 보기의 명칭이 교정도감이 아닌 교정도가니로 잘못 표기되었습니다.)",
       "model": "gemini-3.5-flash-lite",
       "created_at": "2026-12-11 09:19:41"
     },
@@ -6196,9 +7000,9 @@
       "question": "근대 5종 경기에 포함되지 않는 종목은 무엇인가?",
       "difficulty": "hard",
       "category": "스포츠",
-      "stage": "ai_check",
-      "reason_code": "채점못함",
-      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
+      "stage": "duplicate",
+      "reason_code": "중복-비슷한질문",
+      "reason_detail": "[재채점] 중복-비슷한질문: 유사도 84% — 창고 #196 「근대 5종 경기에 포함되지 않는 스포츠 종목은 무엇인가?」",
       "model": "gemini-3.5-flash-lite",
       "created_at": "2026-12-11 09:19:41"
     },
@@ -6221,8 +7025,8 @@
       "difficulty": "hard",
       "category": "스포츠",
       "stage": "ai_check",
-      "reason_code": "채점못함",
-      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
+      "reason_code": "정답불일치",
+      "reason_detail": "[재채점] 정답불일치: AI는 \"플립 점프\", 출제 정답은 \"살코 점프\"",
       "model": "gemini-3.5-flash-lite",
       "created_at": "2026-12-11 09:19:41"
     },
@@ -6245,8 +7049,8 @@
       "difficulty": "hard",
       "category": "스포츠",
       "stage": "ai_check",
-      "reason_code": "채점못함",
-      "reason_detail": "채점못함: 채점 중 Gemini 호출 중단: gemini-3.8-flash의 오늘 무료 한도(하루 요청 수)를 다 썼습니다. 내일 다시 실행하세요.",
+      "reason_code": "정답애매",
+      "reason_detail": "[재채점] 정답애매: 정답이 하나가 아니거나 애매함 (AI 의견: 한 이닝 동안 공 3개로 세 타자를 아웃시키는 것은 3구 이닝이라 부르며 보기 중 정답이 없습니다.) / 사실오류: 질문·보기에 사실과 다른 내용이 있음 (AI 의견: 한 이닝 동안 공 3개로 세 타자를 아웃시키는 것은 3구 이닝이라 부르며 보기 중 정답이 없습니다.)",
       "model": "gemini-3.5-flash-lite",
       "created_at": "2026-12-11 09:19:41"
     },
@@ -6369,6 +7173,30 @@
       "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #120 「조정 경기에서 배의 방향을 조종하고 전체 선수들의 박자와 호흡을 맞추는 역할을 하는 사람은?」",
       "model": "gemini-3.6-flash",
       "created_at": "2026-12-11 09:49:11"
+    },
+    {
+      "id": 153,
+      "raw_json": {
+        "question": "임진왜란 때 이순신 함대가 거북선을 처음으로 실전에 투입한 해전은 무엇일까요?",
+        "choices": [
+          "명량해전",
+          "한산도대첩",
+          "사천해전",
+          "옥포해전"
+        ],
+        "answer_index": 2,
+        "explanation": "1592년 음력 5월 29일 사천해전에서 거북선이 처음 출전했습니다. 첫 승리인 옥포해전 때는 아직 참전하지 않았습니다.",
+        "difficulty": "hard",
+        "category": "역사"
+      },
+      "question": "임진왜란 때 이순신 함대가 거북선을 처음으로 실전에 투입한 해전은 무엇일까요?",
+      "difficulty": "hard",
+      "category": "역사",
+      "stage": "duplicate",
+      "reason_code": "중복-같은정답·분야",
+      "reason_detail": "중복-같은정답·분야: 정답·분야가 같은 문제: 창고 #141 「조선 시대에 임진왜란 중 이순신 장군이 거북선을 처음으로 실전 배치하여 대승을 거둔 첫 해전은?」",
+      "model": "claude-opus-5-5",
+      "created_at": "2026-12-11 11:53:57"
     }
   ]
 }
