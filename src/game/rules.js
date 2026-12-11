@@ -30,7 +30,8 @@ export const TIMING = {
 export const RECONNECT_GRACE_MS = 60000;
 
 // 대결 중 '이 문제 이상해요' 신고가 이만큼 쌓인 문제는 다음 판부터 내지 않는다 (npm run reported 로 확인)
-export const REPORT_HIDE_AT = 2;
+// 신고 횟수는 서로 다른 판(방)에서 받은 것만 센다 — 한 판에서 여러 명이 신고해도 1번.
+export const REPORT_HIDE_AT = 3;
 
 // 점수: 맞히면 기본 500점 + 남은 시간 비율만큼 최대 500점. 틀리거나 안 풀면 0점.
 export const SCORE_BASE = 500;

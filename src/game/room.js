@@ -17,6 +17,7 @@ export class Room {
     Object.assign(this, { code, getQuestions, broadcast, onReport, timing, clock });
     this.category = null; // null = 🎲 랜덤, 아니면 분야 이름
     this.reports = new Set(); // '문제번호:사람' — 한 사람이 같은 문제를 여러 번 신고하지 못하게
+    this.reportedIndexes = new Set(); // 이번 판에서 창고에 신고를 올린 문제 — 한 방(한 판)은 문제당 1번만 센다
     this.players = new Map(); // id → { id, nick, score, answer, connected }
     this.hostId = null;
     this.phase = 'lobby';
@@ -112,6 +113,7 @@ export class Room {
     this.questions = questions;
     this.index = -1;
     this.reports.clear();
+    this.reportedIndexes.clear();
     for (const p of this.players.values()) Object.assign(p, { score: 0, answer: null });
     this.phase = 'countdown';
     this.countdownEndsAt = this.clock.now() + this.timing.countdownMs;
@@ -154,7 +156,10 @@ export class Room {
     return { ok: true };
   }
 
-  /** '이 문제 이상해요' 신고: 정답이 공개된 문제만, 한 사람당 한 번 */
+  /**
+   * '이 문제 이상해요' 신고: 정답이 공개된 문제만, 한 사람당 한 번.
+   * 창고의 신고 횟수는 한 판에 문제당 1번만 올린다 (한 사람이 창 여러 개로 같은 방에 들어와 신고해도 1번).
+   */
   report(id, index) {
     if (!this.players.has(id)) return { error: '방에 없는 사람입니다.' };
     if (!Number.isInteger(index) || index < 0 || index >= this.questions.length) return { error: '신고할 문제가 없습니다.' };
@@ -163,7 +168,10 @@ export class Room {
     const key = `${index}:${id}`;
     if (this.reports.has(key)) return { error: '이미 신고했어요.' };
     this.reports.add(key);
-    this.onReport(this.questions[index].id);
+    if (!this.reportedIndexes.has(index)) {
+      this.reportedIndexes.add(index);
+      this.onReport(this.questions[index].id);
+    }
     return { ok: true };
   }
 

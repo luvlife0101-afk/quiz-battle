@@ -356,7 +356,7 @@ describe('분야 고르기', () => {
 });
 
 describe('문제 신고', () => {
-  test('정답이 공개된 문제만, 한 사람당 한 번 신고 → 창고 기록용 알림', () => {
+  test('정답이 공개된 문제만, 한 사람당 한 번 신고 → 창고에는 한 판에 문제당 1번만 알림', () => {
     const reported = [];
     const clock = fakeClock();
     const room = new Room({
@@ -381,17 +381,24 @@ describe('문제 신고', () => {
     assert.match(room.report('x', 0).error, /방에 없는/);
     clock.advance(5000 + 10000); // 2번 공개
     assert.ok(room.report('a', 1).ok);
-    assert.deepEqual(reported, [11, 11, 12]); // 문제의 창고 번호로 알림
+    assert.deepEqual(reported, [11, 12]); // 문제의 창고 번호로 알림. 같은 판에서 b가 또 신고한 11은 안 셈
+    // 같은 방에서 다시 한 판: 새 판이니 다시 1번 셀 수 있음
+    clock.advance(5000 + 10000);
+    assert.ok(room.start('a').ok);
+    clock.advance(3000 + 10000);
+    assert.ok(room.report('b', 0).ok);
+    assert.deepEqual(reported, [11, 12, 11]);
   });
 
-  test('창고: 신고 횟수 기록·목록·지우기, 2번 쌓인 문제는 대결에 안 나옴', () => {
+  test('창고: 신고 횟수 기록·목록·지우기, 3번 쌓인 문제는 대결에 안 나옴', () => {
     const db = openDb(':memory:');
     fillDb(db, { easy: 4, normal: 4, hard: 3 });
     const target = db.prepare("SELECT id FROM questions WHERE difficulty = 'easy' ORDER BY id LIMIT 1").get().id;
     reportQuestion(db, target);
     assert.deepEqual(reportedQuestions(db).map((q) => [q.id, q.report_count]), [[target, 1]]);
     reportQuestion(db, target);
-    for (let i = 0; i < 5; i++) assert.ok(!pickQuestions(db).some((q) => q.id === target), '신고 2번이면 빠져야 함');
+    reportQuestion(db, target);
+    for (let i = 0; i < 5; i++) assert.ok(!pickQuestions(db).some((q) => q.id === target), '신고 3번이면 빠져야 함');
     assert.ok(clearReports(db, target));
     assert.equal(reportedQuestions(db).length, 0);
   });
@@ -549,8 +556,8 @@ describe('실제 서버로 대결 한 판', () => {
       // 끝난 뒤 '이 문제 이상해요' 신고 → 창고에 기록
       assert.ok((await call(A, 'report', { index: 0 })).ok);
       assert.match((await call(A, 'report', { index: 0 })).error, /이미/);
-      assert.ok((await call(B, 'report', { index: 0 })).ok);
-      assert.equal(reportedQuestions(db)[0].report_count, 2);
+      assert.ok((await call(B, 'report', { index: 0 })).ok); // 같은 판의 두 번째 신고: 받아는 주지만
+      assert.equal(reportedQuestions(db)[0].report_count, 1); // 창고에는 1번만 (창 두 개로 지우기 방지)
 
       // 한 명이 끊기면 자리는 남고 '연결 끊김'으로 표시됨
       const update = new Promise((res) => A.once('room', res));
