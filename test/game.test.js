@@ -609,6 +609,117 @@ describe('끊겼다 다시 들어오기', () => {
 });
 
 // ───── 진짜 서버 + 가짜 플레이어 2명 ─────
+describe('공개 방', () => {
+  test('목록: 공개 + 대기 중 + 자리 남은 방만, 사람 많은 방 먼저. 공개 켜기/끄기는 방장만', () => {
+    const clock = fakeClock();
+    let n = 0;
+    const m = new RoomManager({
+      makeRoomDeps: () => ({ getQuestions: () => [Q(1), Q(2)], broadcast: () => {}, timing: TIMING, clock }),
+      clock,
+      newId: () => `id${++n}`,
+    });
+    const pub = m.create('s1', '철수', '과학', true);
+    const priv = m.create('s2', '영희');
+    assert.deepEqual(m.publicRooms(), [{ code: pub.code, host: '철수', category: '과학', players: 1, maxPlayers: 4 }]);
+    assert.equal(m.rooms.get(priv.code).isPublic, false);
+
+    // 사람이 더 많은 공개 방이 먼저
+    const pub2 = m.create('s3', '민수', null, true);
+    m.join('s4', pub2.code, '지수');
+    assert.deepEqual(m.publicRooms().map((r) => r.code), [pub2.code, pub.code]);
+
+    // 방장만 공개를 바꿈. 비공개로 바꾸면 목록에서 빠지지만 방 번호로는 들어올 수 있음
+    const room2 = m.rooms.get(pub2.code);
+    assert.match(room2.setPublic('id5', false).error, /방장만/);
+    assert.ok(room2.setPublic(room2.hostId, false).ok);
+    assert.deepEqual(m.publicRooms().map((r) => r.code), [pub.code]);
+    assert.ok(m.join('s5', pub2.code, '하나').ok);
+    room2.setPublic(room2.hostId, true);
+
+    // 꽉 찬 방은 빠짐
+    m.join('s6', pub2.code, '둘');
+    assert.deepEqual(m.publicRooms().map((r) => r.code), [pub.code]);
+
+    // 게임 중인 방은 빠지고, 끝나면 다시 보임
+    const room1 = m.rooms.get(pub.code);
+    m.join('s7', pub.code, '셋');
+    assert.ok(room1.start(room1.hostId).ok);
+    assert.deepEqual(m.publicRooms(), []);
+    room1.phase = 'finished';
+    assert.deepEqual(m.publicRooms().map((r) => r.code), [pub.code]);
+
+    // 모두 연결이 끊긴 방은 빠짐
+    m.disconnect('s1');
+    m.disconnect('s7');
+    assert.deepEqual(m.publicRooms(), []);
+
+    // 목록 개수 제한
+    assert.equal(m.publicRooms(0).length, 0);
+  });
+
+  test('실제 서버: 첫 화면에서 목록을 받고, 공개 방이 생기면·차면·시작하면 목록이 바뀜', async () => {
+    const db = openDb(':memory:');
+    fillDb(db);
+    const server = createGameServer({ db, timing: { countdownMs: 5000, questionMs: 5000, revealMs: 50 }, log: () => {}, listDelayMs: 20 });
+    const port = await server.listen(0, '127.0.0.1');
+    const url = `http://127.0.0.1:${port}`;
+    const opts = { transports: ['websocket'], forceNew: true };
+    const [A, B, W] = [connect(url, opts), connect(url, opts), connect(url, opts)];
+    const call = (s, ev, data) => new Promise((res) => s.emit(ev, data, res));
+    const lists = [];
+    W.on('public_rooms', (l) => lists.push(l));
+    const nextList = (pred) =>
+      new Promise((res, rej) => {
+        const t = setTimeout(() => rej(new Error('목록이 오지 않음')), 2000);
+        const check = (l) => {
+          if (!pred(l)) return;
+          clearTimeout(t);
+          W.off('public_rooms', check);
+          res(l);
+        };
+        W.on('public_rooms', check);
+      });
+    try {
+      assert.deepEqual((await call(W, 'watch_rooms')).rooms, []);
+
+      // 비공개 방은 목록에 안 나옴 → 공개 방을 만들면 나옴
+      await call(B, 'create_room', { nick: '영희' });
+      const made = await call(A, 'create_room', { nick: '철수', category: '역사', isPublic: true });
+      const l1 = await nextList((l) => l.length === 1);
+      assert.deepEqual(l1, [{ code: made.code, host: '철수', category: '역사', players: 1, maxPlayers: 4 }]);
+      assert.equal(lists.flat().some((r) => r.host === '영희'), false);
+
+      // 목록에서 보고 들어가면: 들어간 사람은 목록을 더 받지 않고, 다른 사람 목록엔 인원이 늘어남
+      const C = connect(url, opts);
+      await call(C, 'watch_rooms');
+      const cGot = [];
+      C.on('public_rooms', (l) => cGot.push(l));
+      assert.ok((await call(C, 'join_room', { code: made.code, nick: '민수' })).ok);
+      await nextList((l) => l[0]?.players === 2);
+      const cBefore = cGot.length;
+
+      // 방장이 시작하면 목록에서 빠짐
+      assert.ok((await call(A, 'start_game')).ok);
+      await nextList((l) => l.length === 0);
+      assert.equal(cGot.length, cBefore, '방에 들어간 사람에게는 목록을 보내지 않음');
+      C.close();
+
+      // 대기실에서 방장이 공개로 바꾸면 나옴 (방장 아닌 사람은 못 바꿈)
+      const B2 = connect(url, opts);
+      assert.ok((await call(B2, 'join_room', { code: [...server.manager.rooms.values()].find((r) => !r.isPublic).code, nick: '지수' })).ok);
+      assert.match((await call(B2, 'set_public', { isPublic: true })).error, /방장만/);
+      assert.ok((await call(B, 'set_public', { isPublic: true })).ok);
+      const l2 = await nextList((l) => l.length === 1);
+      assert.equal(l2[0].host, '영희');
+      B2.close();
+    } finally {
+      for (const s of [A, B, W]) s.close();
+      await server.close();
+      db.close();
+    }
+  });
+});
+
 describe('실제 서버로 대결 한 판', () => {
   test('방 만들기 → 입장 → 시작 → 10문제 → 결과 (빨리 맞힌 사람이 1등)', async () => {
     const db = openDb(':memory:');

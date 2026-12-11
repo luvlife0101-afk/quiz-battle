@@ -16,6 +16,7 @@ export class Room {
   constructor({ code, getQuestions, broadcast, onReport = () => {}, timing = TIMING, clock = realClock }) {
     Object.assign(this, { code, getQuestions, broadcast, onReport, timing, clock });
     this.category = null; // null = 🎲 랜덤, 아니면 분야 이름
+    this.isPublic = false; // true = 첫 화면 '공개 방' 목록에 보여서 아무나 들어올 수 있음
     this.reports = new Set(); // '문제번호:사람' — 한 사람이 같은 문제를 여러 번 신고하지 못하게
     this.reportedIndexes = new Set(); // 이번 판에서 창고에 신고를 올린 문제 — 한 방(한 판)은 문제당 1번만 센다
     this.players = new Map(); // id → { id, nick, score, answer, connected }
@@ -101,6 +102,30 @@ export class Room {
     this.category = cleanCategory(category);
     this.sendState();
     return { ok: true };
+  }
+
+  /** 공개 방 켜기/끄기: 방장만. 꺼도 방 번호를 아는 사람은 그대로 들어올 수 있다 */
+  setPublic(byId, isPublic) {
+    if (byId !== this.hostId) return { error: '방장만 바꿀 수 있습니다.' };
+    this.isPublic = isPublic === true;
+    this.sendState();
+    return { ok: true };
+  }
+
+  /** 공개 방 목록에 올릴 수 있나: 공개 + 게임 중 아님(대기실·결과) + 자리 남음 + 연결된 사람 있음 */
+  isListed() {
+    return this.isPublic && (this.phase === 'lobby' || this.phase === 'finished') && this.players.size < MAX_PLAYERS && this.connectedCount() > 0;
+  }
+
+  /** 공개 방 목록 한 줄 (방 번호·방장 닉네임·분야·인원만) */
+  listing() {
+    return {
+      code: this.code,
+      host: this.players.get(this.hostId)?.nick ?? '',
+      category: this.category,
+      players: this.players.size,
+      maxPlayers: MAX_PLAYERS,
+    };
   }
 
   // ───── 진행 ─────
@@ -239,6 +264,7 @@ export class Room {
       phase: this.phase,
       hostId: this.hostId,
       category: this.category,
+      isPublic: this.isPublic,
       index: this.index,
       total: this.questions.length,
       players: [...this.players.values()].map((p) => ({

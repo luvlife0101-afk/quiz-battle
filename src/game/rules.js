@@ -31,6 +31,8 @@ export const RECONNECT_GRACE_MS = 60000;
 
 // 서버 보호: 동시에 열려 있을 수 있는 방의 최대 수 (방 번호는 4자리라 9000개가 한계)
 export const MAX_ROOMS = 1000;
+// 첫 화면 '공개 방' 목록에 한 번에 보여 주는 방 수
+export const PUBLIC_LIST_MAX = 20;
 // 서버 보호: 한 곳(IP)에서 1분에 만들 수 있는 방 수
 export const ROOM_CREATE_LIMIT = { max: 10, windowMs: 60000 };
 

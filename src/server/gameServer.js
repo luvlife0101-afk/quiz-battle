@@ -49,17 +49,39 @@ async function serveStatic(req, res) {
 /**
  * @param reportChecker 신고 자동 점검기 (없으면 점검하지 않음 — 신고 쌓인 문제는 대결에서 빠진 채로)
  */
-export function createGameServer({ db, timing = TIMING, log = console.log, roomCreateLimit = ROOM_CREATE_LIMIT, reportChecker = null }) {
+export function createGameServer({ db, timing = TIMING, log = console.log, roomCreateLimit = ROOM_CREATE_LIMIT, reportChecker = null, listDelayMs = 300 }) {
   const createLimiter = new RateLimiter(roomCreateLimit);
   const httpServer = http.createServer((req, res) => {
     serveStatic(req, res).catch(() => res.writeHead(500).end());
   });
   const io = new Server(httpServer, { maxHttpBufferSize: 10_000 });
 
+  // ───── 첫 화면 '공개 방' 목록 ─────
+  // 첫 화면을 보고 있는 사람은 LIST_CHANNEL에 들어가 있다 (방에 들어가면 자동으로 빠짐).
+  // 방이 바뀔 때마다 바로 보내지 않고 잠깐 모았다가, 목록이 실제로 달라졌을 때만 한 번 보낸다.
+  const LIST_CHANNEL = 'public-room-list';
+  let listTimer = null;
+  let lastList = '[]';
+  const roomsChanged = () => {
+    if (listTimer) return;
+    listTimer = setTimeout(() => {
+      listTimer = null;
+      const list = manager.publicRooms();
+      const json = JSON.stringify(list);
+      if (json === lastList) return;
+      lastList = json;
+      io.to(LIST_CHANNEL).emit('public_rooms', list);
+    }, listDelayMs);
+  };
+
   const manager = new RoomManager({
+    onRoomsChanged: roomsChanged,
     makeRoomDeps: (code) => ({
       getQuestions: (category) => pickQuestions(db, undefined, category),
-      broadcast: (event, data) => io.to(code).emit(event, data),
+      broadcast: (event, data) => {
+        io.to(code).emit(event, data);
+        if (event === 'room') roomsChanged(); // 인원·진행 단계·분야·공개 여부가 바뀜
+      },
       onReport: (questionId) => {
         const count = reportQuestion(db, questionId);
         log(`🚩 문제 #${questionId} 신고됨 (${count}번째)`);
@@ -97,8 +119,11 @@ export function createGameServer({ db, timing = TIMING, log = console.log, roomC
 
     on('create_room', (data, ack) => {
       if (!createLimiter.allow(clientKey(socket))) return reply(ack, { error: '방을 너무 자주 만들었어요. 1분 뒤에 다시 해 주세요.' });
-      const res = manager.create(socket.id, data?.nick, data?.category);
-      if (res.ok) log(`🏠 방 ${res.code} 생성 · ${manager.rooms.get(res.code).category ?? '랜덤'} (방 ${manager.rooms.size}개)`);
+      const res = manager.create(socket.id, data?.nick, data?.category, data?.isPublic === true);
+      if (res.ok) {
+        const r = manager.rooms.get(res.code);
+        log(`🏠 방 ${res.code} 생성 · ${r.category ?? '랜덤'}${r.isPublic ? ' · 공개' : ''} (방 ${manager.rooms.size}개)`);
+      }
       enter(res, ack);
     });
     on('join_room', (data, ack) => enter(manager.join(socket.id, data?.code, data?.nick), ack));
@@ -128,6 +153,17 @@ export function createGameServer({ db, timing = TIMING, log = console.log, roomC
       const s = mine();
       reply(ack, s ? s.room.setCategory(s.playerId, data?.category) : { error: '방에 들어가 있지 않습니다.' });
     });
+    on('set_public', (data, ack) => {
+      const s = mine();
+      reply(ack, s ? s.room.setPublic(s.playerId, data?.isPublic) : { error: '방에 들어가 있지 않습니다.' });
+    });
+    // 첫 화면에 들어오면 공개 방 목록을 받기 시작 (방에 들어가면 joinChannel이 자동으로 뺌)
+    on('watch_rooms', (_data, ack) => {
+      if (!manager.roomOf(socket.id)) socket.join(LIST_CHANNEL);
+      const list = manager.publicRooms();
+      socket.emit('public_rooms', list);
+      reply(ack, { ok: true, rooms: list });
+    });
     on('report', (data, ack) => {
       const s = mine();
       reply(ack, s ? s.room.report(s.playerId, data?.index) : { error: '방에 들어가 있지 않습니다.' });
@@ -137,7 +173,10 @@ export function createGameServer({ db, timing = TIMING, log = console.log, roomC
       if (code) socket.leave(code);
       reply(ack, { ok: true });
     });
-    socket.on('disconnect', () => manager.disconnect(socket.id)); // 자리는 잠시 맡아 둠
+    socket.on('disconnect', () => {
+      manager.disconnect(socket.id); // 자리는 잠시 맡아 둠
+      roomsChanged(); // 끊긴 사람만 남은 공개 방은 목록에서 빠짐
+    });
   });
 
   return {
@@ -149,6 +188,7 @@ export function createGameServer({ db, timing = TIMING, log = console.log, roomC
       new Promise((resolve) => {
         // 연결을 먼저 끊고 나서 정리한다 (거꾸로 하면 끊기는 순간 '1분 자리 맡아 두기' 타이머가 새로 걸려 1분간 안 꺼짐)
         io.close(() => {
+          clearTimeout(listTimer);
           manager.dispose();
           resolve();
         });

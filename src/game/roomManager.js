@@ -6,7 +6,7 @@
 // '방 나가기'를 직접 누르면 바로 지운다.
 import { randomBytes } from 'node:crypto';
 import { Room } from './room.js';
-import { RECONNECT_GRACE_MS, MAX_ROOMS, cleanCategory } from './rules.js';
+import { RECONNECT_GRACE_MS, MAX_ROOMS, PUBLIC_LIST_MAX, cleanCategory } from './rules.js';
 
 const realClock = { now: () => Date.now(), setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout: (t) => clearTimeout(t) };
 const randomToken = () => randomBytes(18).toString('base64url'); // 남이 짐작할 수 없는 입장권
@@ -16,8 +16,8 @@ export class RoomManager {
   /**
    * @param makeRoomDeps (code) => Room 에 넘길 { getQuestions, broadcast, timing, clock }
    */
-  constructor({ makeRoomDeps, random = Math.random, clock = realClock, graceMs = RECONNECT_GRACE_MS, newToken = randomToken, newId = randomId, maxRooms = MAX_ROOMS }) {
-    Object.assign(this, { makeRoomDeps, random, clock, graceMs, newToken, newId });
+  constructor({ makeRoomDeps, random = Math.random, clock = realClock, graceMs = RECONNECT_GRACE_MS, newToken = randomToken, newId = randomId, maxRooms = MAX_ROOMS, onRoomsChanged = () => {} }) {
+    Object.assign(this, { makeRoomDeps, random, clock, graceMs, newToken, newId, onRoomsChanged });
     this.maxRooms = Math.min(maxRooms, 9000); // 4자리 번호(1000~9999)는 9000개뿐
     this.rooms = new Map(); // code → Room
     this.sessions = new Map(); // token → { code, playerId, socketId, graceTimer }
@@ -35,7 +35,7 @@ export class RoomManager {
     return null;
   }
 
-  create(socketId, nick, category = null) {
+  create(socketId, nick, category = null, isPublic = false) {
     // 지금 내가 혼자 있는 방은 나가면 없어지니, 그만큼은 빼고 센다
     const mine = this.sessionOf(socketId);
     const freed = mine && mine.room.players.size === 1 ? 1 : 0;
@@ -45,6 +45,7 @@ export class RoomManager {
     if (!code) return { error: '지금 열린 방이 너무 많아요. 잠시 뒤에 다시 만들어 주세요.' };
     const room = new Room({ code, ...this.makeRoomDeps(code) });
     room.category = cleanCategory(category);
+    room.isPublic = isPublic === true;
     const playerId = this.newId();
     const res = room.addPlayer(playerId, nick);
     if (res.error) {
@@ -120,8 +121,20 @@ export class RoomManager {
     this.clock.clearTimeout(s.graceTimer);
     if (s.socketId) this.bySocket.delete(s.socketId);
     const room = this.rooms.get(s.code);
-    if (room && room.removePlayer(s.playerId)) this.rooms.delete(s.code);
+    if (room && room.removePlayer(s.playerId)) {
+      this.rooms.delete(s.code);
+      this.onRoomsChanged(); // 방이 없어짐 → 공개 방 목록도 바뀔 수 있음
+    }
     return s.code;
+  }
+
+  /** 첫 화면 '공개 방' 목록: 들어갈 수 있는 방만, 사람이 많은 방(곧 시작할 방) 먼저 */
+  publicRooms(limit = PUBLIC_LIST_MAX) {
+    return [...this.rooms.values()]
+      .filter((r) => r.isListed())
+      .sort((a, b) => b.players.size - a.players.size)
+      .slice(0, limit)
+      .map((r) => r.listing());
   }
 
   /** 이 연결이 들어가 있는 방과 그 안에서의 사람 번호 */

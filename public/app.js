@@ -86,6 +86,10 @@
   const urlCode = new URLSearchParams(location.search).get('room');
   if (urlCode) $('code').value = urlCode;
 
+  // 공개 방 체크: 처음엔 켜 두고, 마지막 선택을 기억
+  $('public-room').checked = localStorage.getItem('quiz-public') !== '0';
+  $('public-room').onchange = () => localStorage.setItem('quiz-public', $('public-room').checked ? '1' : '0');
+
   function nick() {
     const v = $('nick').value.trim();
     localStorage.setItem('quiz-nick', v);
@@ -101,14 +105,40 @@
   }
   $('btn-create').onclick = () => {
     if (!nick()) return setError('home-error', '닉네임을 입력하세요.');
-    socket.emit('create_room', { nick: nick(), category: homeCategory }, (res) => entered(res, 'home-error'));
+    socket.emit('create_room', { nick: nick(), category: homeCategory, isPublic: $('public-room').checked }, (res) => entered(res, 'home-error'));
   };
   $('btn-join').onclick = () => {
     if (!nick()) return setError('home-error', '닉네임을 입력하세요.');
     const code = $('code').value.trim();
     if (!/^\d{4}$/.test(code)) return setError('home-error', '방 번호 4자리를 입력하세요.');
-    socket.emit('join_room', { code, nick: nick() }, (res) => entered(res, 'home-error'));
+    joinCode(code);
   };
+  function joinCode(code) {
+    if (!nick()) return setError('home-error', '닉네임을 입력하세요.');
+    socket.emit('join_room', { code, nick: nick() }, (res) => entered(res, 'home-error'));
+  }
+
+  // ───── 첫 화면 '공개 방' 목록 (서버가 바뀔 때마다 보내 줌) ─────
+  const watchRooms = () => socket.emit('watch_rooms', null, () => {});
+  socket.on('public_rooms', (list) => {
+    const ul = $('room-list');
+    ul.replaceChildren();
+    if (!list.length) {
+      ul.append(el('li', 'empty', '지금 기다리는 공개 방이 없어요. 공개 방을 만들고 기다려 보세요!'));
+      return;
+    }
+    for (const r of list) {
+      const li = el('li');
+      const info = el('span', 'info');
+      info.append(el('b', '', `${r.host}님의 방`), el('small', '', `${catLabel(r.category)} · ${r.players}/${r.maxPlayers}명`));
+      const b = el('button', '', '들어가기');
+      b.type = 'button';
+      b.onclick = () => joinCode(r.code);
+      li.append(info, b);
+      ul.append(li);
+    }
+  });
+
   $('code').addEventListener('keydown', (e) => e.key === 'Enter' && $('btn-join').click());
   $('nick').addEventListener('keydown', (e) => e.key === 'Enter' && ($('code').value ? $('btn-join') : $('btn-create')).click());
 
@@ -120,9 +150,12 @@
     current = null;
     history.replaceState(null, '', location.pathname);
     show('home');
+    watchRooms();
   }
   $('btn-leave').onclick = leave;
   $('btn-leave2').onclick = leave;
+  $('btn-public').onclick = () =>
+    socket.emit('set_public', { isPublic: !room?.isPublic }, (res) => setError('lobby-error', res?.error));
   $('btn-start').onclick = () => socket.emit('start_game', null, (res) => setError('lobby-error', res?.error));
   $('btn-again').onclick = () => socket.emit('start_game', null, (res) => setError('result-error', res?.error));
   $('btn-copy').onclick = async () => {
@@ -164,7 +197,7 @@
     renderHomeCats();
     const plan = r.plan.map((p) => `${DIFF[p.difficulty] ?? p.difficulty} ${p.count}`).join(' · ');
     const lines = [
-      [`${r.minPlayers}~${r.maxPlayers}명`, '이 4자리 방 번호로 모여서 대결해요.'],
+      [`${r.minPlayers}~${r.maxPlayers}명`, '이 친구의 방 번호로 모이거나, 공개 방에 들어가 대결해요.'],
       [`한 판 ${r.total}문제`, ` (${plan}), 쉬운 문제부터 나와요.`],
       [`문제당 ${r.questionSec}초`, '. 모두 답을 고르면 바로 정답이 공개돼요.'],
       [`맞히면 ${r.scoreBase}~${r.scoreMax}점`, '. 빨리 맞힐수록 점수가 높아요. 틀리거나 시간이 지나면 0점.'],
@@ -185,7 +218,7 @@
     $('conn').textContent = '연결됨';
     $('conn').className = 'conn ok';
     const saved = loadSession();
-    if (!saved) return;
+    if (!saved) return watchRooms();
     // 들어가 있던 방이 있으면 같은 자리로 돌아가기 (새로고침·잠깐 끊김 뒤)
     socket.emit('resume', saved, (res) => {
       $('banner').hidden = true;
@@ -198,6 +231,7 @@
       clearSession();
       room = null;
       show('home');
+      watchRooms();
       setError('home-error', res?.error || '방에 다시 들어가지 못했습니다.');
     });
   });
@@ -241,11 +275,18 @@
       renderCats($('lobby-cats'), room.category ?? null, (c) =>
         socket.emit('set_category', { category: c }, (res) => setError('lobby-error', res?.error))
       );
+    $('lobby-public-name').textContent = room.isPublic
+      ? '🌐 공개 방 (첫 화면 목록에 보여요)'
+      : '🔒 친구만 (방 번호로만 들어올 수 있어요)';
+    $('btn-public').hidden = !isHost;
+    $('btn-public').textContent = room.isPublic ? '🔒 친구만 들어오게 바꾸기' : '🌐 공개 방으로 바꾸기';
     $('btn-start').hidden = !isHost;
     $('btn-start').disabled = room.players.length < 2;
     $('lobby-hint').textContent =
       room.players.length < 2
-        ? '친구에게 방 번호를 알려주세요. 2명 이상 모이면 시작할 수 있어요.'
+        ? room.isPublic
+          ? '공개 방 목록에 올라가 있어요. 누군가 들어와 2명이 되면 시작할 수 있어요.'
+          : '친구에게 방 번호를 알려주세요. 2명 이상 모이면 시작할 수 있어요.'
         : isHost
           ? `${room.players.length}명 모였어요. 준비되면 시작하세요.`
           : '방장이 시작하기를 기다리는 중…';

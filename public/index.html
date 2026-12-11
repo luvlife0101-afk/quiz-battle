@@ -23,8 +23,16 @@
       <div class="field">문제 분야
         <div id="home-cats" class="cats" role="radiogroup" aria-label="문제 분야"></div>
       </div>
+      <label class="check">
+        <input type="checkbox" id="public-room">
+        <span><b>🌐 공개 방으로 만들기</b><small>누구나 아래 목록에서 보고 들어올 수 있어요</small></span>
+      </label>
       <button id="btn-create" class="primary">새 방 만들기</button>
-      <div class="or">또는</div>
+      <div class="room-list-box">
+        <h2>🌐 지금 기다리는 공개 방</h2>
+        <ul id="room-list" class="room-list"><li class="empty">불러오는 중…</li></ul>
+      </div>
+      <div class="or">또는 친구의 방 번호로</div>
       <div class="join-row">
         <input id="code" inputmode="numeric" maxlength="4" placeholder="방 번호 4자리" autocomplete="off">
         <button id="btn-join">들어가기</button>
@@ -41,6 +49,10 @@
       <p class="muted">방 번호</p>
       <div id="lobby-code" class="big-code">----</div>
       <button id="btn-copy" class="small">초대 링크 복사</button>
+      <div class="lobby-public">
+        <p id="lobby-public-name" class="muted">🔒 친구만 (방 번호로만 들어올 수 있어요)</p>
+        <button id="btn-public" class="small" hidden>🌐 공개 방으로 바꾸기</button>
+      </div>
       <div class="lobby-cat">
         <p class="muted">문제 분야 <b id="lobby-cat-name" class="cat-name">🎲 랜덤</b></p>
         <div id="lobby-cats" class="cats" role="radiogroup" aria-label="문제 분야" hidden></div>

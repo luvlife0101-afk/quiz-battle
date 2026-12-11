@@ -141,6 +141,21 @@ button.link { border: none; background: none; color: var(--muted); text-decorati
 .join-row input { letter-spacing: 8px; text-align: center; font-weight: 800; font-size: 22px; }
 .join-row input::placeholder { letter-spacing: 2px; font-size: 15px; font-weight: 500; }
 .join-row button { white-space: nowrap; background: rgba(34, 211, 238, 0.15); border-color: rgba(34, 211, 238, 0.5); }
+/* 공개 방 */
+.check { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--panel-line); background: rgba(0, 0, 0, 0.25); cursor: pointer; }
+.check input { width: 22px; height: 22px; flex: none; padding: 0; accent-color: var(--cyan); cursor: pointer; }
+.check span { display: flex; flex-direction: column; gap: 2px; }
+.check small { color: var(--muted); font-size: 13px; font-weight: 500; }
+.room-list-box { background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(34, 211, 238, 0.35); border-radius: var(--radius); padding: 14px 16px; }
+.room-list-box h2 { font-size: 15px; margin: 0 0 10px; color: var(--cyan); letter-spacing: 1px; }
+.room-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.room-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(255, 255, 255, 0.06); animation: rise 0.3s ease-out; }
+.room-list .info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.room-list .info b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.room-list .info small { color: var(--muted); font-size: 13px; }
+.room-list li button { padding: 8px 14px; font-size: 14px; white-space: nowrap; background: rgba(34, 211, 238, 0.15); border-color: rgba(34, 211, 238, 0.5); }
+.room-list li.empty { justify-content: center; color: var(--muted); font-size: 14px; text-align: center; animation: none; }
+.lobby-public { display: flex; flex-direction: column; gap: 8px; align-items: center; }
 .error { color: var(--bad); min-height: 1em; margin: 0; font-weight: 700; text-align: center; }
 .muted { color: var(--muted); margin: 0; text-align: center; }
 
