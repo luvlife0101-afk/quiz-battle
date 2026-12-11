@@ -6,7 +6,7 @@
 // '방 나가기'를 직접 누르면 바로 지운다.
 import { randomBytes } from 'node:crypto';
 import { Room } from './room.js';
-import { RECONNECT_GRACE_MS, cleanCategory } from './rules.js';
+import { RECONNECT_GRACE_MS, MAX_ROOMS, cleanCategory } from './rules.js';
 
 const realClock = { now: () => Date.now(), setTimeout: (f, ms) => setTimeout(f, ms), clearTimeout: (t) => clearTimeout(t) };
 const randomToken = () => randomBytes(18).toString('base64url'); // 남이 짐작할 수 없는 입장권
@@ -16,24 +16,33 @@ export class RoomManager {
   /**
    * @param makeRoomDeps (code) => Room 에 넘길 { getQuestions, broadcast, timing, clock }
    */
-  constructor({ makeRoomDeps, random = Math.random, clock = realClock, graceMs = RECONNECT_GRACE_MS, newToken = randomToken, newId = randomId }) {
+  constructor({ makeRoomDeps, random = Math.random, clock = realClock, graceMs = RECONNECT_GRACE_MS, newToken = randomToken, newId = randomId, maxRooms = MAX_ROOMS }) {
     Object.assign(this, { makeRoomDeps, random, clock, graceMs, newToken, newId });
+    this.maxRooms = Math.min(maxRooms, 9000); // 4자리 번호(1000~9999)는 9000개뿐
     this.rooms = new Map(); // code → Room
     this.sessions = new Map(); // token → { code, playerId, socketId, graceTimer }
     this.bySocket = new Map(); // socketId → token
   }
 
+  /** 빈 방 번호. 남은 번호가 없으면 null (예외를 던지면 서버가 꺼지므로 던지지 않는다) */
   newCode() {
-    if (this.rooms.size >= 9000) throw new Error('방이 너무 많습니다.');
-    for (;;) {
+    if (this.rooms.size >= 9000) return null;
+    for (let i = 0; i < 100; i++) {
       const code = String(1000 + Math.floor(this.random() * 9000)); // 1000~9999
       if (!this.rooms.has(code)) return code;
     }
+    for (let n = 1000; n <= 9999; n++) if (!this.rooms.has(String(n))) return String(n); // 운이 나쁘면 차례로 찾기
+    return null;
   }
 
   create(socketId, nick, category = null) {
+    // 지금 내가 혼자 있는 방은 나가면 없어지니, 그만큼은 빼고 센다
+    const mine = this.sessionOf(socketId);
+    const freed = mine && mine.room.players.size === 1 ? 1 : 0;
+    if (this.rooms.size - freed >= this.maxRooms) return { error: '지금 열린 방이 너무 많아요. 잠시 뒤에 다시 만들어 주세요.' };
     this.leave(socketId);
     const code = this.newCode();
+    if (!code) return { error: '지금 열린 방이 너무 많아요. 잠시 뒤에 다시 만들어 주세요.' };
     const room = new Room({ code, ...this.makeRoomDeps(code) });
     room.category = cleanCategory(category);
     const playerId = this.newId();

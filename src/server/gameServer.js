@@ -6,7 +6,8 @@ import { Server } from 'socket.io';
 import { RoomManager } from '../game/roomManager.js';
 import { pickQuestions } from '../game/questionPicker.js';
 import { reportQuestion } from '../db/questionStore.js';
-import { TIMING, publicRules } from '../game/rules.js';
+import { TIMING, ROOM_CREATE_LIMIT, publicRules } from '../game/rules.js';
+import { RateLimiter, clientKey } from './rateLimit.js';
 import { ROOT } from '../config.js';
 
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -45,7 +46,8 @@ async function serveStatic(req, res) {
  * @param db     문제 창고 (openDb 결과)
  * @param timing 시간 설정 (테스트에서 짧게)
  */
-export function createGameServer({ db, timing = TIMING, log = console.log }) {
+export function createGameServer({ db, timing = TIMING, log = console.log, roomCreateLimit = ROOM_CREATE_LIMIT }) {
+  const createLimiter = new RateLimiter(roomCreateLimit);
   const httpServer = http.createServer((req, res) => {
     serveStatic(req, res).catch(() => res.writeHead(500).end());
   });
@@ -66,6 +68,16 @@ export function createGameServer({ db, timing = TIMING, log = console.log }) {
   io.on('connection', (socket) => {
     socket.emit('rules', publicRules(timing)); // 첫 화면 '게임 방법' 안내용
     const reply = (ack, value) => typeof ack === 'function' && ack(value);
+    // 처리 중 예상 못 한 오류가 나도 서버 전체가 꺼지지 않게: 오류를 기록하고 그 사람에게만 실패로 답한다
+    const on = (event, handler) =>
+      socket.on(event, (data, ack) => {
+        try {
+          handler(data, ack);
+        } catch (e) {
+          log(`⚠️ ${event} 처리 중 오류: ${e?.message ?? e}`);
+          reply(ack, { error: '서버에서 문제가 생겼어요. 잠시 뒤 다시 해 주세요.' });
+        }
+      });
     const joinChannel = (code) => {
       for (const r of socket.rooms) if (r !== socket.id) socket.leave(r);
       socket.join(code);
@@ -79,15 +91,16 @@ export function createGameServer({ db, timing = TIMING, log = console.log }) {
       manager.roomOf(socket.id)?.sendState(); // 방 입장 직후 본인에게도 상태가 가도록
     };
 
-    socket.on('create_room', (data, ack) => {
+    on('create_room', (data, ack) => {
+      if (!createLimiter.allow(clientKey(socket))) return reply(ack, { error: '방을 너무 자주 만들었어요. 1분 뒤에 다시 해 주세요.' });
       const res = manager.create(socket.id, data?.nick, data?.category);
       if (res.ok) log(`🏠 방 ${res.code} 생성 · ${manager.rooms.get(res.code).category ?? '랜덤'} (방 ${manager.rooms.size}개)`);
       enter(res, ack);
     });
-    socket.on('join_room', (data, ack) => enter(manager.join(socket.id, data?.code, data?.nick), ack));
+    on('join_room', (data, ack) => enter(manager.join(socket.id, data?.code, data?.nick), ack));
 
     // 새로고침·잠깐 끊김 뒤 같은 자리로 돌아오기
-    socket.on('resume', (data, ack) => {
+    on('resume', (data, ack) => {
       const res = manager.resume(socket.id, data?.token, data?.code);
       if (!res.ok) return reply(ack, res);
       if (res.replacedSocketId) io.sockets.sockets.get(res.replacedSocketId)?.leave(res.code);
@@ -99,23 +112,23 @@ export function createGameServer({ db, timing = TIMING, log = console.log }) {
     });
 
     const mine = () => manager.sessionOf(socket.id);
-    socket.on('start_game', (_data, ack) => {
+    on('start_game', (_data, ack) => {
       const s = mine();
       reply(ack, s ? s.room.start(s.playerId) : { error: '방에 들어가 있지 않습니다.' });
     });
-    socket.on('answer', (data, ack) => {
+    on('answer', (data, ack) => {
       const s = mine();
       reply(ack, s ? s.room.answer(s.playerId, data?.choice) : { error: '방에 들어가 있지 않습니다.' });
     });
-    socket.on('set_category', (data, ack) => {
+    on('set_category', (data, ack) => {
       const s = mine();
       reply(ack, s ? s.room.setCategory(s.playerId, data?.category) : { error: '방에 들어가 있지 않습니다.' });
     });
-    socket.on('report', (data, ack) => {
+    on('report', (data, ack) => {
       const s = mine();
       reply(ack, s ? s.room.report(s.playerId, data?.index) : { error: '방에 들어가 있지 않습니다.' });
     });
-    socket.on('leave_room', (_data, ack) => {
+    on('leave_room', (_data, ack) => {
       const code = manager.leave(socket.id);
       if (code) socket.leave(code);
       reply(ack, { ok: true });

@@ -29,6 +29,11 @@ export const TIMING = {
 // 연결이 끊긴 사람의 자리를 맡아 두는 시간. 이 안에 다시 들어오면 점수·방장 그대로 이어서.
 export const RECONNECT_GRACE_MS = 60000;
 
+// 서버 보호: 동시에 열려 있을 수 있는 방의 최대 수 (방 번호는 4자리라 9000개가 한계)
+export const MAX_ROOMS = 1000;
+// 서버 보호: 한 곳(IP)에서 1분에 만들 수 있는 방 수
+export const ROOM_CREATE_LIMIT = { max: 10, windowMs: 60000 };
+
 // 대결 중 '이 문제 이상해요' 신고가 이만큼 쌓인 문제는 다음 판부터 내지 않는다 (npm run reported 로 확인)
 // 신고 횟수는 서로 다른 판(방)에서 받은 것만 센다 — 한 판에서 여러 명이 신고해도 1번.
 export const REPORT_HIDE_AT = 3;

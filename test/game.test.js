@@ -10,6 +10,7 @@ import { pickQuestions } from '../src/game/questionPicker.js';
 import { Room } from '../src/game/room.js';
 import { RoomManager } from '../src/game/roomManager.js';
 import { createGameServer } from '../src/server/gameServer.js';
+import { RateLimiter, clientKey } from '../src/server/rateLimit.js';
 
 // ───── 도우미 ─────
 function fakeClock() {
@@ -320,6 +321,48 @@ describe('방 번호 관리', () => {
   });
 });
 
+describe('서버 보호', () => {
+  const deps = () => ({ getQuestions: () => [], broadcast: () => {}, timing: TIMING, clock: fakeClock() });
+
+  test('방이 상한에 닿으면 예외 대신 안내 (서버가 꺼지지 않음), 혼자 있던 방을 바꾸는 건 허용', () => {
+    const m = new RoomManager({ makeRoomDeps: deps, maxRooms: 3 });
+    for (const s of ['a', 'b', 'c']) assert.ok(m.create(s, '사람').ok);
+    assert.match(m.create('d', '사람').error, /너무 많아요/);
+    assert.equal(m.rooms.size, 3);
+    assert.ok(m.create('a', '사람').ok); // a가 혼자 있던 방은 없어지니 새로 만들 수 있음
+    assert.equal(m.rooms.size, 3);
+  });
+
+  test('방 번호 9000개가 다 차도 예외 없이 null', () => {
+    const m = new RoomManager({ makeRoomDeps: deps, maxRooms: 99999 });
+    assert.equal(m.maxRooms, 9000);
+    for (let n = 1000; n <= 9999; n++) m.rooms.set(String(n), {});
+    assert.equal(m.newCode(), null);
+    m.rooms.delete('5555');
+    assert.equal(m.newCode(), '5555'); // 무작위로 못 찾아도 차례로 찾음
+    assert.ok(m.create('y', '사람').ok); // 마지막 번호로 방이 만들어짐
+    assert.match(m.create('z', '사람').error, /너무 많아요/); // 이제 꽉 참
+  });
+
+  test('1분에 정해진 수까지만 허락, 시간이 지나면 다시 허락, 곳마다 따로 셈', () => {
+    let t = 0;
+    const lim = new RateLimiter({ max: 2, windowMs: 60000, now: () => t });
+    assert.ok(lim.allow('1.1.1.1'));
+    assert.ok(lim.allow('1.1.1.1'));
+    assert.equal(lim.allow('1.1.1.1'), false);
+    assert.ok(lim.allow('2.2.2.2'));
+    t = 60001;
+    assert.ok(lim.allow('1.1.1.1'));
+  });
+
+  test('접속한 곳: 프록시를 믿을 때만 X-Forwarded-For 맨 뒤 주소', () => {
+    const sock = { handshake: { address: '10.0.0.1', headers: { 'x-forwarded-for': '9.9.9.9, 203.0.113.7' } } };
+    assert.equal(clientKey(sock, true), '203.0.113.7'); // 맨 앞(9.9.9.9)은 접속자가 꾸밀 수 있어 안 씀
+    assert.equal(clientKey(sock, false), '10.0.0.1');
+    assert.equal(clientKey({ handshake: { address: '10.0.0.2', headers: {} } }, true), '10.0.0.2');
+  });
+});
+
 describe('분야 고르기', () => {
   test('방장만, 게임 중이 아닐 때만 바꿈. 없는 분야는 랜덤. 시작할 때 분야로 문제를 받음', () => {
     const asked = [];
@@ -567,6 +610,30 @@ describe('실제 서버로 대결 한 판', () => {
     } finally {
       A.disconnect();
       B.disconnect();
+      await server.close();
+      db.close();
+    }
+  });
+
+  test('한 곳에서 방을 너무 자주 만들면 거절, 서버는 계속 동작', async () => {
+    const db = openDb(':memory:');
+    fillDb(db);
+    const server = createGameServer({ db, log: () => {}, roomCreateLimit: { max: 2, windowMs: 60000 } });
+    const port = await server.listen(0, '127.0.0.1');
+    const url = `http://127.0.0.1:${port}`;
+    const opts = { transports: ['websocket'], forceNew: true };
+    const socks = [connect(url, opts), connect(url, opts), connect(url, opts)];
+    const call = (s, ev, data) => new Promise((res) => s.emit(ev, data, res));
+    try {
+      assert.ok((await call(socks[0], 'create_room', { nick: '하나' })).ok);
+      assert.ok((await call(socks[1], 'create_room', { nick: '둘' })).ok);
+      // 같은 곳(127.0.0.1)에서 연결을 새로 열어도 세 번째는 거절
+      assert.match((await call(socks[2], 'create_room', { nick: '셋' })).error, /너무 자주/);
+      // 입장은 그대로 됨
+      const code = [...server.manager.rooms.keys()][0];
+      assert.ok((await call(socks[2], 'join_room', { code, nick: '셋' })).ok);
+    } finally {
+      for (const s of socks) s.close();
       await server.close();
       db.close();
     }
