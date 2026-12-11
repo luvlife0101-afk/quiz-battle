@@ -11,6 +11,10 @@ function printSummary(s) {
   const rejTotal = Object.values(rej).reduce((a, b) => a + b, 0);
   console.log('\n──────── 결과 ────────');
   console.log(`✅ 저장: ${s.saved}개 / 목표 ${s.target}개`);
+  if (s.relabeled > 0) {
+    const by = Object.entries(s.relabeledByDifficulty).map(([d, n]) => `${d} ${n}`).join(', ');
+    console.log(`↪️ 난이도만 달라서 다른 난이도로 저장: ${s.relabeled}개 (${by})`);
+  }
   console.log(`❌ 탈락: ${rejTotal}개 (${Object.entries(rej).map(([k, v]) => `${STAGE_LABEL[k]} ${v}`).join(', ')})`);
   if (s.checkCalls != null) console.log(`📡 Gemini 호출: 출제 ${s.genCalls}번 + 채점 ${s.checkCalls}번`);
   else if (s.calls != null) console.log(`📡 Gemini 호출: ${s.calls}번`);

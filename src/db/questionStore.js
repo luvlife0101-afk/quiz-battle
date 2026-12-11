@@ -71,6 +71,25 @@ export function pendingRechecks(db, limit) {
     });
 }
 
+/** 되살리기 후보: AI 채점에서 '난이도불일치' 하나만으로 탈락한 문제 */
+export function difficultyOnlyRejects(db) {
+  return db
+    .prepare(
+      `SELECT id, raw_json, model, difficulty, reason_detail FROM rejected
+       WHERE stage = 'ai_check' AND reason_code = '난이도불일치' AND reason_detail NOT LIKE '% / %' ORDER BY id`
+    )
+    .all()
+    .map((r) => {
+      let raw = null;
+      try {
+        raw = JSON.parse(r.raw_json);
+      } catch {
+        raw = null;
+      }
+      return { id: r.id, raw, model: r.model, difficulty: r.difficulty, detail: r.reason_detail };
+    });
+}
+
 export function countPendingRechecks(db) {
   const marks = RECHECK_REASON_CODES.map(() => '?').join(', ');
   return db.prepare(`SELECT COUNT(*) AS n FROM rejected WHERE reason_code IN (${marks})`).get(...RECHECK_REASON_CODES).n;
@@ -94,6 +113,11 @@ export function promoteRejected(db, rejectedId, q, model = null, checkedBy = nul
     db.exec('ROLLBACK');
     throw e;
   }
+}
+
+/** 재검수에서 난이도만 안 맞은 문제: 맞는 난이도로 바꾸고 채점 완료 표시 */
+export function relabelQuestion(db, id, difficulty, checkModel) {
+  db.prepare('UPDATE questions SET difficulty = ?, checked_by = ? WHERE id = ?').run(difficulty, checkModel, id);
 }
 
 /** 재검수 대상: 지정한 채점 모델의 채점을 아직 안 받은 저장 문제 (오래된 것부터) */

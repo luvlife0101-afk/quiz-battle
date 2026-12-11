@@ -64,10 +64,11 @@ export async function recheckPending({ db, client, log = console.log, limit = MA
 
     for (const { row, cand } of items) {
       const v = verdicts.get(cand);
-      if (!v.ok) {
+      if (!v.ok && !v.relabel) {
         fail(row, 'ai_check', v.reasons);
         continue;
       }
+      if (v.relabel) cand.difficulty = v.relabel; // 난이도만 틀렸으면 맞는 난이도로 저장
       try {
         const id = promoteRejected(db, row.id, cand, row.model, client.model ?? null);
         summary.saved++;

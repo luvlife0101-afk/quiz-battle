@@ -15,6 +15,7 @@
     "recheck": "node --disable-warning=ExperimentalWarning src/cli/recheck.js",
     "review": "node --disable-warning=ExperimentalWarning src/cli/review.js",
     "reported": "node --disable-warning=ExperimentalWarning src/cli/reported.js",
+    "rescue": "node --disable-warning=ExperimentalWarning src/cli/rescue.js",
     "serve": "node --disable-warning=ExperimentalWarning src/cli/serve.js",
     "test": "node --disable-warning=ExperimentalWarning --test --test-reporter=spec test/factory.test.js test/game.test.js"
   },

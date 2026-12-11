@@ -39,6 +39,8 @@ export async function runFactory({ db, client, checkClient = client, difficulty,
     target,
     saved: 0,
     savedIds: [],
+    relabeled: 0, // 난이도만 달라서 다른 난이도로 저장한 문제 (목표 개수에는 안 셈)
+    relabeledByDifficulty: {},
     generated: 0,
     rejected: { code_check: 0, duplicate: 0, ai_check: 0 },
     stoppedReason: null,
@@ -56,7 +58,8 @@ export async function runFactory({ db, client, checkClient = client, difficulty,
   };
 
   try {
-    while (summary.saved < target) {
+    const full = () => summary.saved + summary.relabeled >= MAX_PER_RUN; // 한 번 실행에 저장은 모두 합쳐 30개까지
+    while (summary.saved < target && !full()) {
       if (summary.generated >= maxCandidates) {
         summary.stoppedReason = `후보를 ${summary.generated}개 만들었지만 목표를 못 채워 멈춤 (탈락이 많음)`;
         break;
@@ -128,16 +131,24 @@ export async function runFactory({ db, client, checkClient = client, difficulty,
       // ── 저장 ──
       for (const c of pending) {
         const v = verdicts.get(c);
-        if (!v.ok) {
+        // 난이도만 틀렸으면 버리지 않고 AI가 맞다고 본 난이도로 저장 (자리가 없으면 탈락함에 남겨 rescue 로 살릴 수 있게)
+        if (!v.ok && !(v.relabel && !full())) {
           reject(c, 'ai_check', v.reasons);
           continue;
         }
-        if (summary.saved >= target) break;
+        if (v.ok && (summary.saved >= target || full())) continue; // 목표를 채웠으면 남은 통과 문제는 저장하지 않음 (예전과 같음)
+        const q = v.ok ? c : { ...c, difficulty: v.relabel };
         try {
-          const id = insertQuestion(db, c, model, checkModel);
-          summary.saved++;
-          summary.savedIds.push(id);
-          log(`  ✅ 저장 #${id} [${c.category}] ${short(c.question)}`);
+          const id = insertQuestion(db, q, model, checkModel);
+          if (v.ok) {
+            summary.saved++;
+            summary.savedIds.push(id);
+            log(`  ✅ 저장 #${id} [${c.category}] ${short(c.question)}`);
+          } else {
+            summary.relabeled++;
+            summary.relabeledByDifficulty[v.relabel] = (summary.relabeledByDifficulty[v.relabel] ?? 0) + 1;
+            log(`  ↪️ 난이도 바꿔 저장 #${id} [${c.difficulty}→${v.relabel}/${c.category}] ${short(c.question)}`);
+          }
         } catch (e) {
           if (/UNIQUE/i.test(e.message)) reject(c, 'duplicate', [{ code: '중복-같은질문', detail: '저장 직전 같은 문제 발견' }]);
           else throw e;

@@ -13,6 +13,7 @@ import { runFactory } from '../src/factory/pipeline.js';
 import { recheckPending } from '../src/factory/recheck.js';
 import { reviewStored } from '../src/factory/review.js';
 import { distributeCategories } from '../src/factory/generator.js';
+import { decideDifficulty, rescueDifficultyRejects } from '../src/factory/rescue.js';
 import { redact } from '../src/config.js';
 
 // ───────── 가짜 문제 데이터 ─────────
@@ -145,7 +146,7 @@ describe('창고(DB) 저장', () => {
 
 // ───────── 가짜 Gemini ─────────
 // 출제 요청이면 준비된 문제 묶음을 돌려주고, 채점 요청이면 프롬프트를 읽어서 정답 사전대로 푼다.
-function fakeGenai({ batches = [], answers = {}, wrongOn = [], factErrorOn = [], failPlan = () => null }) {
+function fakeGenai({ batches = [], answers = {}, wrongOn = [], factErrorOn = [], difficultyOn = {}, failPlan = () => null }) {
   const calls = [];
   return {
     calls,
@@ -162,9 +163,11 @@ function fakeGenai({ batches = [], answers = {}, wrongOn = [], factErrorOn = [],
             let pick = opts.indexOf(answers[question]);
             if (wrongOn.includes(question)) pick = (pick + 1) % 4;
             const factError = factErrorOn.includes(question);
+            const given = b.match(/지정 난이도: (\w+)/)[1];
+            const suggested = difficultyOn[question] ?? given; // difficultyOn: 이 문제는 이 난이도가 맞다고 판정
             return {
-              id, chosen_number: pick + 1, single_answer: true, time_sensitive: false, difficulty_fits: true,
-              fact_error: factError, note: factError ? '전제가 틀림(가짜)' : '',
+              id, chosen_number: pick + 1, single_answer: true, time_sensitive: false, difficulty_fits: suggested === given,
+              suggested_difficulty: suggested, fact_error: factError, note: factError ? '전제가 틀림(가짜)' : '',
             };
           });
           return { text: JSON.stringify({ results }) };
@@ -465,6 +468,72 @@ describe('재채점 (채점못함 문제 살리기)', () => {
     assert.match(s.stoppedReason, /하루 요청 수/);
     assert.equal(recentRejected(db, 10).filter((r) => r.reason_code === '채점못함').length, 3);
     assert.equal(db.prepare('SELECT COUNT(*) n FROM questions').get().n, 0);
+  });
+});
+
+describe('난이도만 틀린 문제는 맞는 난이도로 저장', () => {
+  test('출제: 난이도만 틀리면 AI가 본 난이도로 저장 (목표 개수에는 안 셈), 다른 문제도 있으면 탈락', async () => {
+    const db = openDb(':memory:');
+    const genai = fakeGenai({
+      batches: [[H1], [A1], [G1]], // 한 번에 필요한 만큼(1개)만 쓰므로 한 묶음에 하나씩
+      answers: answerMap(H1, A1, G1),
+      difficultyOn: { [H1.question]: 'normal', [A1.question]: 'normal' },
+      factErrorOn: [A1.question],
+    });
+    const { client } = await makeClient(genai);
+    const s = await runFactory({ db, client, difficulty: 'easy', count: 1, log: quiet, rng: seededRng() });
+    assert.equal(s.saved, 1);
+    assert.equal(s.relabeled, 1);
+    assert.deepEqual(s.relabeledByDifficulty, { normal: 1 });
+    const rows = Object.fromEntries(db.prepare('SELECT question, difficulty FROM questions').all().map((r) => [r.question, r.difficulty]));
+    assert.deepEqual(rows, { [H1.question]: 'normal', [G1.question]: 'easy' });
+    const [rej] = recentRejected(db, 5);
+    assert.equal(rej.question, A1.question); // 난이도 + 사실오류 → 탈락
+    assert.match(genai.calls[1].config.systemInstruction, /suggested_difficulty/);
+  });
+
+  test('재검수: 난이도만 틀린 저장 문제는 빼지 않고 난이도만 바꿈', async () => {
+    const db = openDb(':memory:');
+    insertQuestion(db, prepareCandidate({ ...H1, difficulty: 'hard' }), 'lite', 'lite');
+    const genai = fakeGenai({ answers: answerMap(H1), difficultyOn: { [H1.question]: 'easy' } });
+    const { client } = await makeClient(genai, { model: 'flash' });
+    const s = await reviewStored({ db, client, log: quiet });
+    assert.deepEqual([s.passed, s.relabeled, s.removed], [0, 1, 0]);
+    assert.deepEqual({ ...db.prepare('SELECT difficulty, checked_by FROM questions').get() }, { difficulty: 'easy', checked_by: 'flash' });
+  });
+
+  test('되살리기: 난이도 판단', () => {
+    assert.equal(decideDifficulty('hard', '난이도불일치: hard 기준에 맞지 않음 (AI 의견: 대중적인 상식이라 너무 쉽습니다.)'), 'normal');
+    assert.equal(decideDifficulty('normal', '난이도불일치: normal 기준에 맞지 않음, AI 판단 easy'), 'easy');
+    assert.equal(decideDifficulty('easy', '(AI 의견: 전문적인 내용이라 어렵습니다.)'), 'normal');
+    assert.equal(decideDifficulty('easy', '(AI 의견: 너무 쉽습니다.)'), null); // 더 내려갈 곳 없음
+    assert.equal(decideDifficulty('hard', '난이도불일치: hard 기준에 맞지 않음'), null); // 의견 없음 → 애매
+  });
+
+  test('되살리기: 미리 보기는 아무것도 안 바꾸고, apply 때 옮김 (겹침·애매·다른 이유 섞인 것은 그대로)', () => {
+    const db = openDb(':memory:');
+    insertQuestion(db, prepareCandidate(G1), 'm', 'm');
+    const hard = (q) => ({ ...q, difficulty: 'hard' });
+    const tooEasy = [{ code: '난이도불일치', detail: 'hard 기준에 맞지 않음 (AI 의견: 초등학생도 아는 쉬운 문제입니다.)' }];
+    insertRejected(db, prepareCandidate(hard(H1)), 'ai_check', tooEasy, 'gen');
+    insertRejected(db, prepareCandidate(hard(S1)), 'ai_check', [{ code: '난이도불일치', detail: 'hard 기준에 맞지 않음, AI 판단 easy' }], 'gen');
+    insertRejected(db, prepareCandidate(hard(L1)), 'ai_check', [{ code: '난이도불일치', detail: 'hard 기준에 맞지 않음' }], 'gen'); // 애매
+    insertRejected(db, prepareCandidate(hard(A1)), 'ai_check', [...tooEasy, { code: '사실오류', detail: '틀림' }], 'gen'); // 다른 이유도 있음
+    insertRejected(db, prepareCandidate(hard(G1)), 'ai_check', tooEasy, 'gen'); // 창고와 겹침
+
+    const preview = rescueDifficultyRejects({ db, log: quiet });
+    assert.equal(preview.moved.length, 2);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM questions').get().n, 1);
+
+    const s = rescueDifficultyRejects({ db, apply: true, log: quiet });
+    assert.deepEqual(s.moved.map((m) => `${m.from}→${m.to}`), ['hard→normal', 'hard→easy']);
+    assert.deepEqual(s.skipped, { unclear: 1, codeCheck: 0, duplicate: 1 });
+    const rows = db.prepare('SELECT question, difficulty, model, checked_by FROM questions ORDER BY id').all();
+    assert.deepEqual(rows.slice(1).map((r) => [r.question, r.difficulty, r.model, r.checked_by]), [
+      [H1.question, 'normal', 'gen', null],
+      [S1.question, 'easy', 'gen', null],
+    ]);
+    assert.equal(db.prepare('SELECT COUNT(*) AS n FROM rejected').get().n, 3);
   });
 });
 

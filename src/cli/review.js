@@ -11,6 +11,7 @@ function printSummary(s) {
   if (!s || s.total == null) return;
   console.log('\n──────── 재검수 결과 ────────');
   console.log(`✅ 통과 (창고에 그대로): ${s.passed}개`);
+  if (s.relabeled) console.log(`↪️ 난이도만 바꿈 (창고에 그대로): ${s.relabeled}개`);
   console.log(`❌ 탈락함으로 이동: ${s.removed}개${s.removed ? ' → npm run rejected 로 이유 확인' : ''}`);
   if (s.calls != null) console.log(`📡 Gemini 호출: ${s.calls}번`);
   if (s.stoppedReason) console.log(`⛔ 중간에 멈춤: ${s.stoppedReason}`);

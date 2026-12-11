@@ -4,6 +4,7 @@
 // 해설은 정답을 알려주게 되므로 채점 AI에게 보여주지 않는다.
 import { buildCheckPrompt, CHECK_SCHEMA, CHECK_SYSTEM } from './prompts.js';
 import { BadResponseError } from './geminiClient.js';
+import { DIFFICULTIES } from '../quiz/rules.js';
 
 function shuffledOrder(rng) {
   const order = [0, 1, 2, 3];
@@ -16,7 +17,8 @@ function shuffledOrder(rng) {
 
 /**
  * @param candidates prepareCandidate() 결과 배열
- * @returns Map<candidate, {ok, reasons}>
+ * @returns Map<candidate, {ok, reasons, relabel}>
+ *   relabel: 난이도 하나만 안 맞고 나머지는 모두 괜찮을 때, AI가 맞다고 본 난이도 (그 난이도로 저장하면 됨). 아니면 null
  */
 export async function crossCheck(client, candidates, rng = Math.random) {
   // 채점용 사본: 정답·해설 없이, 보기 순서를 다시 섞는다.
@@ -63,8 +65,14 @@ function judge(it, r) {
   }
   if (r.single_answer !== true) reasons.push({ code: '정답애매', detail: `정답이 하나가 아니거나 애매함${note}` });
   if (r.time_sensitive !== false) reasons.push({ code: '시간민감', detail: `시간이 지나면 답이 바뀔 수 있음${note}` });
-  if (r.difficulty_fits !== true) reasons.push({ code: '난이도불일치', detail: `${c.difficulty} 기준에 맞지 않음${note}` });
+  const suggested = DIFFICULTIES.includes(r.suggested_difficulty) ? r.suggested_difficulty : null;
+  if (r.difficulty_fits !== true) {
+    const hint = suggested && suggested !== c.difficulty ? `, AI 판단 ${suggested}` : '';
+    reasons.push({ code: '난이도불일치', detail: `${c.difficulty} 기준에 맞지 않음${hint}${note}` });
+  }
   if (r.fact_error !== false) reasons.push({ code: '사실오류', detail: `질문·보기에 사실과 다른 내용이 있음${note}` });
 
-  return { ok: reasons.length === 0, reasons };
+  const onlyDifficulty = reasons.length === 1 && reasons[0].code === '난이도불일치';
+  const relabel = onlyDifficulty && suggested && suggested !== c.difficulty ? suggested : null;
+  return { ok: reasons.length === 0, reasons, relabel };
 }

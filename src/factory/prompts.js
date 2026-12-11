@@ -92,6 +92,8 @@ export const CHECK_SYSTEM = `너는 꼼꼼하고 엄격한 퀴즈 검수자다. 
 - single_answer: 정답이 딱 하나로 확실하면 true. 정답이 둘 이상이거나, 없거나, 학설에 따라 다르거나, 애매하면 false.
 - time_sensitive: 시간이 지나면 답이 바뀔 수 있으면 true (현직 인물, 기록, 가격, 인구, 순위, 개수 변화 등). 영원히 같은 답이면 false.
 - difficulty_fits: 지정 난이도 기준에 맞으면 true. 기준보다 확연히 쉽거나 어려우면 false.
+- suggested_difficulty: 아래 난이도 기준으로 볼 때 이 문제에 실제로 맞는 난이도 (easy / normal / hard 중 하나).
+  difficulty_fits 가 true 면 지정 난이도를 그대로 쓴다.
 - fact_error: 질문 문장이나 보기에 사실과 다른 내용이 하나라도 있으면 true. 정답을 고를 수 있더라도,
   질문이 깔고 있는 전제(사건의 장소·주체·연도·인물·수치 묘사 등)가 틀렸으면 true.
   예) "에디슨이 발명한 통신 기기로, 1876년 특허를 받은 것은?" → 그 해 전화기 특허는 벨이 받았으므로 true.
@@ -124,11 +126,12 @@ export const CHECK_SCHEMA = {
           single_answer: { type: 'boolean' },
           time_sensitive: { type: 'boolean' },
           difficulty_fits: { type: 'boolean' },
+          suggested_difficulty: { type: 'string', enum: ['easy', 'normal', 'hard'] },
           fact_error: { type: 'boolean' },
           note: { type: 'string' },
         },
-        required: ['id', 'chosen_number', 'single_answer', 'time_sensitive', 'difficulty_fits', 'fact_error', 'note'],
-        propertyOrdering: ['id', 'chosen_number', 'single_answer', 'time_sensitive', 'difficulty_fits', 'fact_error', 'note'],
+        required: ['id', 'chosen_number', 'single_answer', 'time_sensitive', 'difficulty_fits', 'suggested_difficulty', 'fact_error', 'note'],
+        propertyOrdering: ['id', 'chosen_number', 'single_answer', 'time_sensitive', 'difficulty_fits', 'suggested_difficulty', 'fact_error', 'note'],
       },
     },
   },
